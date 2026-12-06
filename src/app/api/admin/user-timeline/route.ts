@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireSuperAdmin } from '@/lib/auth';
 import { getUserTimeline } from '@/lib/audit';
 import { RETENTION_DAYS } from '@/lib/retention';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

@@ -49,25 +49,25 @@ export const DIALOG_THEME = {
 };
 
 export const STATUS_THEME: Record<string, { bg: string; text: string; border: string }> = {
-  WAITING_PAYMENT: { bg: 'rgba(245,158,11,0.15)', text: '#fbbf24', border: 'rgba(245,158,11,0.4)' },
-  PENDING_PAYMENT: { bg: 'rgba(245,158,11,0.15)', text: '#fbbf24', border: 'rgba(245,158,11,0.4)' },
-  AWAITING_PAYMENT: { bg: 'rgba(245,158,11,0.15)', text: '#fbbf24', border: 'rgba(245,158,11,0.4)' },
-  PENDING: { bg: 'rgba(251,146,60,0.15)', text: '#fb923c', border: 'rgba(251,146,60,0.4)' },
-  PAID: { bg: 'rgba(59,130,246,0.15)', text: '#60a5fa', border: 'rgba(59,130,246,0.4)' },
-  READY: { bg: 'rgba(16,185,129,0.15)', text: '#34d399', border: 'rgba(16,185,129,0.4)' },
-  SHIPPED: { bg: 'rgba(6,182,212,0.15)', text: '#22d3ee', border: 'rgba(6,182,212,0.4)' },
-  COMPLETED: { bg: 'rgba(34,197,94,0.15)', text: '#4ade80', border: 'rgba(34,197,94,0.4)' },
-  CANCELLED: { bg: 'rgba(239,68,68,0.15)', text: '#f87171', border: 'rgba(239,68,68,0.4)' },
-  REFUND_REQUESTED: { bg: 'rgba(124,58,237,0.15)', text: '#a78bfa', border: 'rgba(124,58,237,0.4)' },
-  REFUNDED: { bg: 'rgba(168,85,247,0.15)', text: '#c084fc', border: 'rgba(168,85,247,0.4)' },
+  WAITING_PAYMENT: { bg: 'rgba(245,158,11,0.15)', text: '#fbbf24', border: 'transparent' },
+  PENDING_PAYMENT: { bg: 'rgba(245,158,11,0.15)', text: '#fbbf24', border: 'transparent' },
+  AWAITING_PAYMENT: { bg: 'rgba(245,158,11,0.15)', text: '#fbbf24', border: 'transparent' },
+  PENDING: { bg: 'rgba(251,146,60,0.15)', text: '#fb923c', border: 'transparent' },
+  PAID: { bg: 'rgba(59,130,246,0.15)', text: '#60a5fa', border: 'transparent' },
+  READY: { bg: 'rgba(16,185,129,0.15)', text: '#34d399', border: 'transparent' },
+  SHIPPED: { bg: 'rgba(6,182,212,0.15)', text: '#22d3ee', border: 'transparent' },
+  COMPLETED: { bg: 'rgba(34,197,94,0.15)', text: '#4ade80', border: 'transparent' },
+  CANCELLED: { bg: 'rgba(239,68,68,0.15)', text: '#f87171', border: 'transparent' },
+  REFUND_REQUESTED: { bg: 'rgba(124,58,237,0.15)', text: '#a78bfa', border: 'transparent' },
+  REFUNDED: { bg: 'rgba(168,85,247,0.15)', text: '#c084fc', border: 'transparent' },
 };
 
 export const adminGlassCardSx = {
-  background: ADMIN_THEME.glass,
+  // Flat card: solid surface, neutral hairline, no blur (blur repaints on every scroll)
+  background: ADMIN_THEME.surface,
   border: `1px solid ${ADMIN_THEME.border}`,
-  borderRadius: '20px',
-  boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
-  backdropFilter: 'blur(20px)',
+  borderRadius: '16px',
+  boxShadow: 'none',
   color: ADMIN_THEME.text,
   // Keep overflow visible so MUI Select menus / datetime-local pickers are not clipped
 };
@@ -85,7 +85,7 @@ export const adminInputSx = {
     borderRadius: '12px',
     color: ADMIN_THEME.text,
     '& fieldset': { borderColor: ADMIN_THEME.border },
-    '&:hover fieldset': { borderColor: 'color-mix(in srgb, var(--primary) 40%, transparent)' },
+    '&:hover fieldset': { borderColor: 'color-mix(in srgb, var(--foreground) 25%, transparent)' },
     '&.Mui-focused fieldset': { borderColor: ADMIN_THEME.primary, boxShadow: '0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent)' },
   },
   '& .MuiInputLabel-root': { color: ADMIN_THEME.textSecondary },
@@ -102,7 +102,7 @@ export const adminInputSxCompact = {
     color: ADMIN_THEME.text,
     '&:hover': { bgcolor: ADMIN_THEME.cardHover },
     '& fieldset': { borderColor: ADMIN_THEME.border },
-    '&:hover fieldset': { borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)' },
+    '&:hover fieldset': { borderColor: 'color-mix(in srgb, var(--foreground) 25%, transparent)' },
     '&.Mui-focused fieldset': { borderColor: ADMIN_THEME.primary },
   },
   '& .MuiInputLabel-root': {
@@ -118,7 +118,7 @@ export const adminSelectSx = {
   backgroundColor: ADMIN_THEME.glassSoft,
   color: ADMIN_THEME.text,
   '& fieldset': { borderColor: ADMIN_THEME.border },
-  '&:hover fieldset': { borderColor: 'color-mix(in srgb, var(--primary) 35%, transparent)' },
+  '&:hover fieldset': { borderColor: 'color-mix(in srgb, var(--foreground) 25%, transparent)' },
   '&.Mui-focused fieldset': { borderColor: ADMIN_THEME.primary },
 };
 

@@ -375,7 +375,7 @@ export const DashboardView = React.memo(function DashboardView({
               key={t.label}
               type="button"
               onClick={() => (t.tab ? setActiveTab(t.tab) : goOrders())}
-              className="group flex items-center gap-3 rounded-xl border border-border p-3 text-left transition-colors hover:border-primary/40 hover:bg-accent/40"
+              className="group flex items-center gap-3 rounded-xl border border-border p-3 text-left transition-colors hover:border-foreground/20 hover:bg-accent/40"
             >
               <span className={cn('grid size-9 shrink-0 place-items-center rounded-lg [&_svg]:size-[18px]', t.tone)}>
                 {t.icon}
@@ -454,7 +454,6 @@ export const DashboardView = React.memo(function DashboardView({
           <ul className="flex flex-col gap-2">
             {distribution.map((d) => (
               <li key={d.key} className="flex items-center gap-2 text-sm">
-                <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: (STATUS_THEME[d.key] || STATUS_THEME.PENDING).text }} />
                 <span className="flex-1 truncate text-muted-foreground">{statusLabel(d.key, lang)}</span>
                 <span className="font-semibold tabular-nums">{d.count}</span>
                 <span className="w-10 text-right text-xs tabular-nums text-muted-foreground">

@@ -198,7 +198,6 @@ function OptimizedImageComponent({
     if (!img || loaded || !img.complete) return;
     if (img.naturalWidth > 0) handleLoad();
     else if (img.currentSrc) handleError();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per mounted source
   }, [src, isInView]);
 
   // Combined styles

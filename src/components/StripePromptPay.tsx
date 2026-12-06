@@ -211,7 +211,7 @@ export default function StripePromptPay({
 
       setQrCode(qr);
       setPhase('qr');
-    } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (err: any)   {
       if (!mountedRef.current) return;
       console.error('[StripePromptPay]', err);
       setErrorMsg(err?.message || t.payment.stripeError);

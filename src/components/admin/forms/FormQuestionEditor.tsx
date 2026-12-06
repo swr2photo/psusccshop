@@ -216,8 +216,8 @@ function PresetPicker({ onApply }: { onApply: (preset: FormOptionPreset) => void
         <button
           type="button"
           className={cn(
-            'inline-flex h-8 items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/5 px-3 text-[0.8rem] font-semibold text-primary transition-colors hover:border-primary/50 hover:bg-primary/10',
-            open && 'border-primary bg-primary/15',
+            'inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-primary/5 px-3 text-[0.8rem] font-semibold text-primary transition-colors hover:border-foreground/20 hover:bg-primary/10',
+            open && 'border-border bg-primary/15',
           )}
         >
           <Sparkles size={14} /> ชุดตัวเลือกสำเร็จรูป
@@ -991,7 +991,7 @@ export function QuestionEditor({
           placeholder="พิมพ์คำถาม เช่น ควรจัดทำเสื้อรุ่นปีนี้หรือไม่?"
           maxLength={FORM_LIMITS.maxTitle}
           aria-label="หัวข้อคำถาม"
-          className={cn('mb-2 h-11 text-[1rem] font-semibold', !q.title.trim() && 'border-warning/60')}
+          className={cn('mb-2 h-11 text-[1rem] font-semibold', !q.title.trim() && 'border-border')}
         />
         <Input
           value={q.description || ''}
@@ -1063,7 +1063,7 @@ export function QuestionEditor({
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[0.76rem] font-semibold transition-colors',
                 q.condition?.enabled || showCondition
-                  ? 'border-primary/40 bg-primary/10 text-primary'
+                  ? 'border-border bg-primary/10 text-primary'
                   : 'border-border bg-background text-muted-foreground hover:text-foreground',
               )}
             >
@@ -1078,7 +1078,7 @@ export function QuestionEditor({
                 className={cn(
                   'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[0.76rem] font-semibold transition-colors',
                   q.validation || showValidation
-                    ? 'border-primary/40 bg-primary/10 text-primary'
+                    ? 'border-border bg-primary/10 text-primary'
                     : 'border-border bg-background text-muted-foreground hover:text-foreground',
                 )}
               >

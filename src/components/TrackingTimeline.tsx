@@ -109,6 +109,7 @@ export default function TrackingTimeline({
       setLoading(false);
       setRefreshing(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `t` only shapes error text; re-fetching on language change is not wanted
   }, [trackingNumber, shippingProvider]);
 
   React.useEffect(() => {

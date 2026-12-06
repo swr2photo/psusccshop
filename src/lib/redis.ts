@@ -31,6 +31,7 @@ export function isRedisTemporarilyUnavailable(): boolean {
  */
 export function getRedisClient(): Redis | null {
   if (isRedisTemporarilyUnavailable()) return null;
+  if (_testClient !== undefined) return _testClient;
   if (_redis) return _redis;
   let url = process.env.UPSTASH_REDIS_REST_URL?.trim();
   const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
@@ -44,4 +45,17 @@ export function getRedisClient(): Redis | null {
 
   _redis = new Redis({ url, token });
   return _redis;
+}
+
+// ───────────── Test hooks (used only by *.test.ts) ─────────────
+let _testClient: Redis | null | undefined;
+
+/** Replace the Redis client in tests (pass a fake, `null` for "not configured", or `undefined` to restore). */
+export function __setRedisClientForTests(client: Partial<Redis> | null | undefined): void {
+  _testClient = client as Redis | null | undefined;
+}
+
+/** Close the circuit breaker between tests. */
+export function __resetRedisCircuitForTests(): void {
+  unavailableUntil = 0;
 }

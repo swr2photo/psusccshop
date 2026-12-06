@@ -231,7 +231,7 @@ export async function GET(req: NextRequest) {
       { status: 'error', message: 'Missing ref or search parameter' },
       { status: 400 }
     );
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Pickup API] Error:', error);
     return await secureJsonResponse(
       { status: 'error', message: error?.message || 'Failed to get pickup info' },
@@ -377,7 +377,7 @@ export async function POST(req: NextRequest) {
       { status: 'error', message: 'Invalid action' },
       { status: 400 }
     );
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Pickup API] Error:', error);
     return await secureJsonResponse(
       { status: 'error', message: error?.message || 'Failed to update pickup' },

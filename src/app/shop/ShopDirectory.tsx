@@ -5,9 +5,7 @@ import { apiFetch } from '@/lib/api-client';
 // Client component: lists all active shops as cards
 
 import React, { useState, useEffect } from 'react';
-import {
-  Box, Typography, Avatar, Chip, CircularProgress, Skeleton,
-} from '@mui/material';
+import { Box, Typography, Avatar, Chip, Skeleton } from '@mui/material';
 import { Store, ArrowLeft, Package, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 

@@ -5,7 +5,7 @@
 // - update-tracking: every run
 // - cleanup: once a day (UTC 00:00)
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import * as Sentry from '@sentry/nextjs';
 import { GET as cancelExpired } from './cancel-expired/route';
 import { GET as cleanup } from './cleanup/route';
@@ -13,7 +13,7 @@ import { GET as updateTracking } from './update-tracking/route';
 import { withCronMonitor } from '@/lib/sentry-cron';
 import { recordCronRun } from '@/lib/sentry-metrics';
 import { verifyCronAuth } from '@/lib/cron-auth';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

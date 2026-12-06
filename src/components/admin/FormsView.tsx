@@ -228,7 +228,7 @@ function FormEditor({
   return (
     <div className="mx-auto max-w-[820px]">
       {/* Sticky action bar */}
-      <div className="sticky top-0 z-30 -mx-2 mb-4 flex items-center gap-1.5 rounded-b-2xl bg-background/85 px-2 py-2 backdrop-blur-md sm:flex-wrap sm:gap-2 sm:py-2.5">
+      <div className="sticky top-0 z-30 -mx-2 mb-4 flex items-center gap-1.5 rounded-b-2xl bg-background px-2 py-2 sm:flex-wrap sm:gap-2 sm:py-2.5">
         <Button variant="ghost" onClick={onCancel} aria-label="ยกเลิก" className="px-2.5 sm:px-4"><ArrowLeft size={16} /> <span className="hidden sm:inline">ยกเลิก</span></Button>
         <div className="inline-flex rounded-xl bg-muted p-1">
           {([['edit', 'แก้ไข', PenLine], ['preview', 'ตัวอย่าง', Eye]] as const).map(([m, label, Icon]) => (
@@ -324,7 +324,7 @@ function FormEditor({
                             key={s}
                             type="button"
                             onClick={() => setForm({ ...form, status: s })}
-                            className={cn('rounded-xl border px-3 py-2.5 text-left transition-colors', form.status === s ? 'border-primary bg-primary/10' : 'border-border hover:bg-muted/60')}
+                            className={cn('rounded-xl border px-3 py-2.5 text-left transition-colors', form.status === s ? 'border-border bg-primary/10' : 'border-border hover:bg-muted/60')}
                           >
                             <span className="block text-[0.85rem] font-bold">{STATUS_LABEL[s]}</span>
                             <span className="block text-[0.72rem] text-muted-foreground">{STATUS_HINT[s]}</span>
@@ -572,7 +572,7 @@ export function FormsView({ showToast }: Props) {
             const pdpaOn = getFormPdpa(f).enabled;
             const rules = countFormRules(f);
             return (
-              <div key={f.id} className="rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/30">
+              <div key={f.id} className="rounded-2xl border border-border bg-card p-4 transition-colors hover:border-foreground/20">
                 <div className="flex items-start gap-3">
                   <FormBannerThumb banner={f.banner} className="h-14 w-24 sm:h-16 sm:w-28" />
                   <div className="min-w-0 flex-1">
@@ -597,7 +597,7 @@ export function FormsView({ showToast }: Props) {
                   <Button size="sm" variant="outline" onClick={() => setEditing(structuredClone(f))}><PenLine size={14} /> แก้ไข</Button>
                   <Button size="sm" variant="outline" onClick={() => void copyLink(f)}><Link2 size={14} /> คัดลอกลิงก์</Button>
                   {f.status !== 'open' ? (
-                    <Button size="sm" variant="outline" className="border-success/40 text-success hover:bg-success/10 hover:text-success" onClick={() => void quickStatus(f, 'open')}>เปิดรับ</Button>
+                    <Button size="sm" variant="outline" className="border-border text-success hover:bg-success/10 hover:text-success" onClick={() => void quickStatus(f, 'open')}>เปิดรับ</Button>
                   ) : (
                     <Button size="sm" variant="outline" onClick={() => void quickStatus(f, 'closed')}>ปิดรับ</Button>
                   )}

@@ -95,7 +95,7 @@ export async function PUT(req: NextRequest, { params }: Params) {
     }
 
     return await secureJsonResponse({ status: 'success', products: shop.products });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     return await secureJsonResponse({ status: 'error', message: error?.message || 'เกิดข้อผิดพลาด' }, { status: 500 });
   }
 }

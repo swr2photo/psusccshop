@@ -2,14 +2,14 @@
 // src/app/api/cron/cancel-expired/route.ts
 // Cron: auto-cancel unpaid orders past reservation timeout and restore stock
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import * as Sentry from '@sentry/nextjs';
 import { putJson, getExpiredUnpaidOrders, updateOrderByRef } from '@/lib/filebase';
 import { withCronMonitor } from '@/lib/sentry-cron';
 import { sendOrderCancelledEmail } from '@/lib/email';
 import { triggerSheetSync } from '@/lib/sheet-sync';
 import { verifyCronAuth } from '@/lib/cron-auth';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 import {
   getReservationHours,
   releaseOrderStock,
@@ -119,7 +119,7 @@ export async function GET(req: NextRequest) {
     
     return await secureJsonResponse(result);
     
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Cron] Fatal error:', error);
     Sentry.captureException(error);
     const message = error instanceof Error ? error.message : 'Cron job failed';

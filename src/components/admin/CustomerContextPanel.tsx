@@ -339,7 +339,7 @@ export function CustomerContextPanel({
                     !isCurrent && !done && 'text-muted-foreground/60',
                   )}
                 >
-                  {done ? <span aria-hidden>✓</span> : isCurrent ? <span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden /> : null}
+                  
                   <span className="truncate">{label}</span>
                 </span>
                 {i < all.length - 1 && <span className={cn('h-px w-2 shrink-0', i < current ? 'bg-muted-foreground/50' : 'bg-border')} aria-hidden />}
@@ -363,7 +363,7 @@ export function CustomerContextPanel({
             <Button
               size="sm"
               variant="outline"
-              className="h-8 border-primary/35 text-xs text-primary hover:bg-primary/10 dark:border-primary/30 dark:text-primary"
+              className="h-8 border-border text-xs text-primary hover:bg-primary/10 dark:border-border dark:text-primary"
               onClick={onTakeOver}
             >
               โอนเคสมาให้ฉัน
@@ -378,7 +378,7 @@ export function CustomerContextPanel({
             <Button
               size="sm"
               variant="outline"
-              className="h-8 border-destructive/30 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
+              className="h-8 border-border text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
               onClick={onCloseCase}
             >
               ปิดเคสนี้ (Alt+C)
@@ -495,7 +495,7 @@ export function CustomerContextPanel({
                     }}
                     className={cn(
                       'rounded-xl bg-white p-2.5 ring-1 ring-slate-200 transition dark:bg-[#111827] dark:ring-white/10',
-                      focused && 'ring-2 ring-primary shadow-[0_0_0_3px_rgba(37,99,235,0.2)]'
+                      focused && 'ring-2 ring-border shadow-[0_0_0_3px_rgba(37,99,235,0.2)]'
                     )}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -522,7 +522,7 @@ export function CustomerContextPanel({
                       <ul className="mt-2 space-y-1">
                         {items.slice(0, 3).map((item, idx) => (
                           <li key={idx} className="truncate text-[0.7rem] text-slate-700 dark:text-foreground/90">
-                            · {itemLabel(item)}
+                            {itemLabel(item)}
                           </li>
                         ))}
                         {items.length > 3 && (
@@ -632,7 +632,7 @@ export function CustomerContextPanel({
             <DialogTitle>สลิปโอนเงิน #{slipOrder?.ref}</DialogTitle>
           </DialogHeader>
           {slipOrder && slipSrc(slipOrder) ? (
-            // eslint-disable-next-line @next/next/no-img-element
+             
             <img
               src={slipSrc(slipOrder)!}
               alt={`Slip ${slipOrder.ref}`}

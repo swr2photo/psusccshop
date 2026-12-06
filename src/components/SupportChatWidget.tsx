@@ -227,14 +227,15 @@ export default function SupportChatWidget({
 
   // Sync realtime messages into chat state
   useEffect(() => {
-    if (realtimeMessages.length > 0 && chat) {
+    // Functional update: no-op while no chat is open (reading `chat` here would force a loop-prone dependency)
+    if (realtimeMessages.length > 0) {
       setChat(prev => prev ? { ...prev, messages: realtimeMessages as ChatMessage[] } : prev);
     }
   }, [realtimeMessages]);
 
   // Sync realtime session updates (status changes, admin accepts, etc.)
   useEffect(() => {
-    if (realtimeSession && chat) {
+    if (realtimeSession) {
       setChat(prev => {
         if (!prev) return prev;
         return { ...prev, ...realtimeSession, messages: prev.messages };
@@ -471,6 +472,7 @@ export default function SupportChatWidget({
         }).catch(() => {});
       }, 3000);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on chat id/status; the full chat object changes on every message
   }, [chat?.id, chat?.status, rtSendTyping, session?.user?.name, connectionState]);
 
   // Poll typing status (API/DB fallback — skip when Realtime broadcast is active)
@@ -834,7 +836,7 @@ export default function SupportChatWidget({
           resolveOptimistic(tempId, null);
           toastError(data?.error || t.supportChat.sendFailed);
         }
-      } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+      } catch (error: any)   {
         if (error?.name !== 'AbortError') {
           toastError(error?.message || t.supportChat.imageUploadFailed);
         }
@@ -890,7 +892,7 @@ export default function SupportChatWidget({
         resolveOptimistic(tempId, null);
         toastError(data?.error || t.supportChat.sendFailed);
       }
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       if (error?.name !== 'AbortError') {
         toastError(error?.message || t.supportChat.voiceUploadFailed);
       }
@@ -960,7 +962,7 @@ export default function SupportChatWidget({
       } else {
         throw new Error(uploadData.message || t.supportChat.imageUploadFailed);
       }
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       if (error?.name !== 'AbortError') {
         console.error('Error uploading image:', error);
         toastError(error?.message || t.supportChat.imageUploadFailed);

@@ -17,6 +17,7 @@ import { ensureProductsBlurredImages } from '@/lib/server-image-blur';
 import { saveAllAdminPermissionsToDB, getAllAdminPermissionsFromDB, deleteAdminPermissionsFromDB } from '@/lib/supabase';
 import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
 import { mergeRealtimeStock } from '@/lib/redis-stock-merge';
+import { shouldBlockEmptyProductSave } from '@/lib/config-guards';
 import {
   getCached,
   invalidateCacheKey,
@@ -192,19 +193,8 @@ async function POSTHandler(req: NextRequest) {
     // This prevents accidental data wipe from race conditions or stale client state
     const currentConfig = await getJson<ShopConfig>(CONFIG_KEY);
     // An admin deleting the last product(s) on purpose names them in deletedProductIds.
-    // Allow the empty list only when those ids cover every product still stored.
-    const deletedIds = new Set(
-      Array.isArray(body?.deletedProductIds) ? body.deletedProductIds.map((id: unknown) => String(id)) : [],
-    );
-    const isIntentionalDeleteAll =
-      deletedIds.size > 0 && (currentConfig?.products || []).every((p) => deletedIds.has(String(p.id)));
-    if (
-      currentConfig &&
-      (currentConfig.products?.length ?? 0) > 0 &&
-      (!config.products || config.products.length === 0) &&
-      !isIntentionalDeleteAll
-    ) {
-      console.error(`[config] BLOCKED: attempted to save 0 products when DB has ${currentConfig.products?.length}. User: ${authResult.email}`);
+    if (shouldBlockEmptyProductSave(currentConfig?.products, config.products, body?.deletedProductIds)) {
+      console.error(`[config] BLOCKED: attempted to save 0 products when DB has ${currentConfig?.products?.length}. User: ${authResult.email}`);
       return await secureJsonResponse(
         { status: 'error', message: 'ไม่สามารถบันทึกได้: กรุณาโหลดข้อมูลสินค้าก่อนบันทึก (ป้องกันข้อมูลหาย)' },
         { status: 409 }
@@ -341,7 +331,7 @@ async function POSTHandler(req: NextRequest) {
       { status: 'success', data: responseConfig },
       { headers: { 'Content-Type': 'application/json; charset=utf-8' } }
     );
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     return await secureJsonResponse({
       status: 'error',
       message: error?.message || 'save failed',

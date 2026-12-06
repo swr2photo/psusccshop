@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
     }
 
     return await secureJsonResponse({ success: true, alert: resultData });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('POST /api/stock-alert error:', error);
     return await secureJsonResponse({ error: error.message }, { status: 500 });
   }
@@ -105,7 +105,7 @@ export async function DELETE(request: NextRequest) {
       );
 
     return await secureJsonResponse({ success: true });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('DELETE /api/stock-alert error:', error);
     return await secureJsonResponse({ error: error.message }, { status: 500 });
   }
@@ -136,7 +136,7 @@ export async function GET(request: NextRequest) {
         createdAt: toIsoString(a.createdAt) || undefined,
       })),
     });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('GET /api/stock-alert error:', error);
     return await secureJsonResponse({ error: error.message }, { status: 500 });
   }

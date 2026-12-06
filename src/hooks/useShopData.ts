@@ -14,8 +14,8 @@
 
 import useSWR from 'swr';
 import useSWRMutation from 'swr/mutation';
-import { useCallback, useMemo, useEffect } from 'react';
-import { fetcher, postFetcher } from './useSWRConfig';
+import { useCallback, useMemo } from 'react';
+import { fetcher } from './useSWRConfig';
 import { apiFetch } from '@/lib/api-client';
 
 // ============== CACHE KEYS ==============

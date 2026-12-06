@@ -1,7 +1,7 @@
 // src/app/api/shipping/options/route.ts
 // Shipping options configuration API — Drizzle ORM
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isAdminEmailAsync } from '@/lib/auth';
 import { formatDbError, getConfigValueCached, invalidateConfigCache } from '@/lib/config-db';
 import { getSessionFromRequest } from '@/lib/session-from-request';

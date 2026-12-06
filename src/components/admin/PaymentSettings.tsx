@@ -250,7 +250,7 @@ export default function PaymentSettings({ onSave }: PaymentSettingsProps) {
         )}
 
         {success && (
-          <Alert className="relative mb-4 border-success/30 bg-success/10 pr-10 text-success">
+          <Alert className="relative mb-4 border-border bg-success/10 pr-10 text-success">
             <AlertDescription>{success}</AlertDescription>
             <button
               type="button"
@@ -264,7 +264,7 @@ export default function PaymentSettings({ onSave }: PaymentSettingsProps) {
         )}
 
         {/* Info Alert */}
-        <Alert className="mb-6 border-primary/30 bg-primary/10">
+        <Alert className="mb-6 border-border bg-primary/10">
           <Info className="text-primary" />
           <AlertDescription className="text-sm text-[var(--foreground)]">
             การชำระเงินผ่านบัตรเครดิตต้องตั้งค่า Payment Gateway ก่อน โดย Secret Key จะเก็บใน Environment Variables เท่านั้น
@@ -290,7 +290,7 @@ export default function PaymentSettings({ onSave }: PaymentSettingsProps) {
                     className={cn(
                       'gap-0 rounded-[10px] py-0 shadow-none transition-colors',
                       gatewayConfig?.enabled
-                        ? 'border-success/30 bg-success/10'
+                        ? 'border-border bg-success/10'
                         : 'border-[var(--glass-border)] bg-[var(--surface-2)]'
                     )}
                   >
@@ -355,7 +355,7 @@ export default function PaymentSettings({ onSave }: PaymentSettingsProps) {
               <Button
                 variant="outline"
                 size="sm"
-                className="border-primary text-primary hover:bg-primary/10 hover:text-primary"
+                className="border-border text-primary hover:bg-primary/10 hover:text-primary"
                 onClick={() => setAddDialogOpen(true)}
               >
                 <Add />
@@ -476,7 +476,7 @@ function PaymentOptionCard({
       className={cn(
         'gap-0 rounded-[10px] py-0 shadow-none transition-all',
         option.enabled
-          ? 'border-primary/30 bg-primary/10'
+          ? 'border-border bg-primary/10'
           : 'border-[var(--glass-border)] bg-[var(--surface-2)]',
         !canEnable && 'opacity-60'
       )}
@@ -648,7 +648,7 @@ function PaymentOptionCard({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-destructive/50 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  className="border-border text-destructive hover:bg-destructive/10 hover:text-destructive"
                   onClick={onDelete}
                 >
                   <Delete />
@@ -763,7 +763,7 @@ function AddPaymentOptionDialog({
               </div>
 
               {availableGateways.length === 0 && (
-                <Alert className="border-warning/30 bg-warning/10">
+                <Alert className="border-border bg-warning/10">
                   <AlertDescription className="text-warning">
                     ต้องเปิดใช้ Payment Gateway ที่รองรับวิธีนี้ก่อน
                   </AlertDescription>
@@ -834,7 +834,7 @@ function GatewayConfigDialog({
         </DialogHeader>
 
         <div className="flex flex-col gap-6">
-          <Alert className="border-primary/30 bg-primary/10">
+          <Alert className="border-border bg-primary/10">
             <AlertDescription>
               <p className="mb-2 text-sm font-semibold text-[var(--foreground)]">
                 Secret Keys ต้องเก็บใน Environment Variables:
@@ -897,7 +897,7 @@ function GatewayConfigDialog({
             </div>
           </div>
 
-          <Button variant="outline" className="border-primary text-primary hover:bg-primary/10" asChild>
+          <Button variant="outline" className="border-border text-primary hover:bg-primary/10" asChild>
             <a href={gatewayInfo.docUrl} target="_blank" rel="noopener noreferrer">
               เอกสาร API
             </a>

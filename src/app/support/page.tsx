@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 'use client';
 
 import React from 'react';
@@ -13,17 +13,7 @@ import {
   AccordionSummary,
   AccordionDetails,
 } from '@mui/material';
-import {
-  HelpCircle,
-  MessageCircle,
-  Mail,
-  MapPin,
-  Clock,
-  ChevronDown,
-  FileText,
-  ShieldCheck,
-  ExternalLink,
-} from 'lucide-react';
+import { MessageCircle, Mail, MapPin, ChevronDown, FileText, ShieldCheck } from 'lucide-react';
 import StorefrontNavbar from '@/components/StorefrontNavbar';
 import MobileBottomNav from '@/components/MobileBottomNav';
 import { useTranslation } from '@/hooks/useTranslation';

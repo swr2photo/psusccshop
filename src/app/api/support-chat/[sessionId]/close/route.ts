@@ -1,9 +1,9 @@
 // src/app/api/support-chat/[sessionId]/close/route.ts
 // Close a chat session (Admin only)
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isAdminEmailAsync, getSession } from '@/lib/auth';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 import { 
   getChatSession,
   closeChatSession 

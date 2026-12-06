@@ -1,7 +1,7 @@
 // src/app/api/support-chat/[sessionId]/accept/route.ts
 // Admin accepts a pending chat, or takes over an active chat from another assignee
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isAdminEmailAsync, getSession } from '@/lib/auth';
 import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
 import { 

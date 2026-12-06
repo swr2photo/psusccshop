@@ -36,7 +36,7 @@ import {
   Truck,
   Wallet,
   HelpCircle,
-  Image,
+  Image as ImageIcon,
   User,
   BadgeCheck,
   BookOpen,
@@ -370,7 +370,7 @@ export default function ShirtChatBot({ open, setOpen }: ShirtChatBotProps) {
         };
         
         setMessages((prev) => [...prev, botMsg]);
-      } catch (e: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+      } catch (e: any)   {
         const isTimeout = e?.name === 'AbortError';
         const errorMsg: ChatMessage = {
           id: generateId(),
@@ -433,7 +433,7 @@ export default function ShirtChatBot({ open, setOpen }: ShirtChatBotProps) {
       };
       
       setMessages((prev) => [...prev, botMsg]);
-    } catch (e: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (e: any)   {
       const isTimeout = e?.name === 'AbortError';
       const errorMsg: ChatMessage = {
         id: generateId(),
@@ -1811,7 +1811,8 @@ export default function ShirtChatBot({ open, setOpen }: ShirtChatBotProps) {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey && !loading) {
                     e.preventDefault();
-                    uploadedImage ? handleSendWithImage() : handleSend();
+                    if (uploadedImage) handleSendWithImage();
+                    else handleSend();
                   }
                 }}
                 disabled={loading}
@@ -1882,7 +1883,7 @@ export default function ShirtChatBot({ open, setOpen }: ShirtChatBotProps) {
             </Box>
             <Box component="span" sx={{ mx: 0.5 }}>•</Box>
             <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.25 }}>
-              <Image size={10} /> {t.chatbot.imageSupported}
+              <ImageIcon size={10} /> {t.chatbot.imageSupported}
             </Box>
           </Typography>
         </Box>

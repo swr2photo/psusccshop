@@ -39,12 +39,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 
 type ShopEvent = NonNullable<ShopConfig['events']>[number];
@@ -374,29 +369,15 @@ export const EventsView = React.memo(function EventsView({
                 const nowMs = Date.now();
                 const endMs = event.endDate ? new Date(event.endDate).getTime() : NaN;
                 const isExpired = !isNaN(endMs) && endMs <= nowMs;
-                const isActive = event.enabled && !isExpired;
 
                 return (
                   <div
                     key={event.id}
                     className={cn(
                       'rounded-2xl border bg-[var(--surface-2)] p-4 transition-all duration-200',
-                      isActive ? '' : 'border-[var(--glass-border)]',
+                      'border-[var(--glass-border)] hover:border-foreground/20',
                       isExpired && 'opacity-60',
                     )}
-                    style={{
-                      borderColor: isActive ? `${event.color}30` : undefined,
-                    }}
-                    onMouseEnter={(e) => {
-                      if (isActive) {
-                        (e.currentTarget as HTMLDivElement).style.borderColor = `${event.color}50`;
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (isActive) {
-                        (e.currentTarget as HTMLDivElement).style.borderColor = `${event.color}30`;
-                      }
-                    }}
                   >
                     <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-start">
                       {event.imageUrl && (
@@ -507,7 +488,7 @@ export const EventsView = React.memo(function EventsView({
                           className={cn(
                             'h-8 gap-1 border-slate-500/30 px-2 text-xs',
                             event.enabled
-                              ? 'border-success/30 bg-success/10 text-success hover:bg-success/20'
+                              ? 'border-border bg-success/10 text-success hover:bg-success/20'
                               : 'bg-slate-500/10 text-slate-400 hover:bg-slate-500/20'
                           )}
                           onClick={() => handleToggle(event)}
@@ -519,7 +500,7 @@ export const EventsView = React.memo(function EventsView({
                         <Button
                           variant="outline"
                           size="sm"
-                          className="h-8 gap-1 border-primary/30 bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20"
+                          className="h-8 gap-1 border-border bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20"
                           onClick={() => setEditingEvent({ ...event })}
                         >
                           <Edit size={14} />
@@ -529,7 +510,7 @@ export const EventsView = React.memo(function EventsView({
                         <Button
                           variant="outline"
                           size="sm"
-                          className="h-8 gap-1 border-destructive/30 bg-destructive/10 px-2.5 text-xs text-destructive hover:bg-destructive/20 hover:text-destructive"
+                          className="h-8 gap-1 border-border bg-destructive/10 px-2.5 text-xs text-destructive hover:bg-destructive/20 hover:text-destructive"
                           onClick={() => handleDelete(event)}
                         >
                           <Delete size={14} />
@@ -605,7 +586,7 @@ export const EventsView = React.memo(function EventsView({
                               ? {
                                   backgroundColor: `${opt.color}20`,
                                   color: opt.color,
-                                  borderColor: `${opt.color}50`,
+                                  borderColor: 'var(--border)',
                                 }
                               : undefined
                           }
@@ -736,7 +717,7 @@ export const EventsView = React.memo(function EventsView({
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-destructive/20 bg-destructive/[0.08] p-4">
+                  <div className="rounded-xl border border-border bg-destructive/[0.08] p-4">
                     <p className="mb-3 flex items-center gap-1 text-[0.9rem] font-bold text-[#ff453a]">
                       <LocalOffer size={16} />
                       ส่วนลดสินค้า (ลดราคาอัตโนมัติเมื่ออีเวนต์เปิด)
@@ -766,7 +747,7 @@ export const EventsView = React.memo(function EventsView({
                             className={cn(
                               'cursor-pointer rounded-md border px-3 py-1 text-sm font-bold transition-colors',
                               editingEvent.discountType === opt.value
-                                ? 'border-destructive/40 bg-destructive/20 text-[#ff453a]'
+                                ? 'border-border bg-destructive/20 text-[#ff453a]'
                                 : 'border-[var(--glass-border)] bg-[var(--surface)] text-[var(--text-muted)]',
                             )}
                           >
@@ -823,7 +804,7 @@ export const EventsView = React.memo(function EventsView({
                             className={cn(
                               'cursor-pointer rounded-md border px-2 py-0.5 text-[0.7rem] transition-colors',
                               isLinked
-                                ? 'border-destructive/40 bg-destructive/15 font-bold text-[#ff453a]'
+                                ? 'border-border bg-destructive/15 font-bold text-[#ff453a]'
                                 : 'border-[var(--glass-border)] bg-[var(--surface)] font-medium text-[var(--text-muted)]',
                             )}
                           >
@@ -895,7 +876,7 @@ export const EventsView = React.memo(function EventsView({
                       <Button
                         variant="outline"
                         disabled={uploadingImage}
-                        className="h-auto w-full rounded-xl border-dashed border-[var(--glass-border)] py-8 font-semibold text-[var(--text-muted)] hover:border-warning hover:text-warning"
+                        className="h-auto w-full rounded-xl border-dashed border-[var(--glass-border)] py-8 font-semibold text-[var(--text-muted)] hover:border-foreground/20 hover:text-warning"
                         asChild
                       >
                         <label className="cursor-pointer">

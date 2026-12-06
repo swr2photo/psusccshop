@@ -3,13 +3,12 @@ import { NextResponse } from 'next/server';
 
 const SECRET = process.env.NEXT_PUBLIC_PAYLOAD_SECRET || '00000000000000000000000000000000';
 
-function getCryptoAPI() {
+function getCryptoAPI(): Crypto {
+  // Web Crypto is global in Node 19+ (this project requires Node 24), browsers and Workers
   if (typeof globalThis.crypto !== 'undefined' && globalThis.crypto.subtle) {
     return globalThis.crypto;
   }
-  // Fallback for older Node environments if not polyfilled by Next.js
-  const nodeCrypto = require('crypto');
-  return nodeCrypto.webcrypto;
+  throw new Error('Web Crypto API is not available in this runtime');
 }
 
 let cachedKey: CryptoKey | null = null;
@@ -53,7 +52,7 @@ function base64ToArrayBuffer(base64: string): ArrayBuffer {
   return bytes.buffer;
 }
 
-export async function encryptPayload(data: any): Promise<string> {
+export async function encryptPayload(data: unknown): Promise<string> {
   const crypto = getCryptoAPI();
   const key = await getEncryptionKey();
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -72,6 +71,7 @@ export async function encryptPayload(data: any): Promise<string> {
   return arrayBufferToBase64(combined.buffer);
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- arbitrary JSON payload
 export async function decryptPayload(encryptedStr: string): Promise<any> {
   try {
     const crypto = getCryptoAPI();
@@ -100,8 +100,10 @@ export async function decryptPayload(encryptedStr: string): Promise<any> {
  * Server Helper: Automatically read and decrypt incoming JSON requests.
  * Use this to replace `await req.json()`
  */
-export async function secureJsonRequest(req: Request | any): Promise<any> {
-  const body = await req.json();
+// Payloads are arbitrary JSON chosen by each route, so callers get `any` on purpose
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function secureJsonRequest(req: Request | { json(): Promise<unknown> }): Promise<any> {
+  const body = (await req.json()) as { _e?: string } | null;
   if (body && body._e) {
     return await decryptPayload(body._e);
   }
@@ -112,7 +114,7 @@ export async function secureJsonRequest(req: Request | any): Promise<any> {
  * Server Helper: Automatically encrypt outgoing JSON responses.
  * Use this to replace `NextResponse.json(...)`
  */
-export async function secureJsonResponse(data: any, init?: ResponseInit): Promise<NextResponse> {
+export async function secureJsonResponse(data: unknown, init?: ResponseInit): Promise<NextResponse> {
   // If the payload is already an error or simple string, we still encrypt it
   // unless we specifically want to bypass. We'll encrypt everything for consistency.
   try {

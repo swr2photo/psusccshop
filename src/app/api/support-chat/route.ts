@@ -1,7 +1,7 @@
 // src/app/api/support-chat/route.ts
 // Customer: Create new chat or get active chat
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { getSession } from '@/lib/auth';
 import { 
   createChatSession, 

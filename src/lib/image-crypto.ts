@@ -455,7 +455,7 @@ export function validateAndExtractUrl(token: string): string | null {
 
 // ==================== EXPORTS ====================
 
-export default {
+const imageCrypto = {
   encrypt: encryptImageUrl,
   decrypt: decryptImageUrl,
   decryptLegacy: decryptLegacyUrl,
@@ -465,3 +465,5 @@ export default {
   generateToken: generateSecureImageToken,
   validateToken: validateAndExtractUrl,
 };
+
+export default imageCrypto;

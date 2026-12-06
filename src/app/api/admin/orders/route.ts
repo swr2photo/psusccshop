@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminWithPermission } from '@/lib/auth';
 import { getOrdersByEmail } from '@/lib/supabase';
 import { getOrderByRef } from '@/lib/order-lookup';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 // Ensure Node runtime and skip static caching
 export const runtime = 'nodejs';
@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
       message: 'Please provide ref or email parameter' 
     }, { status: 400 });
 
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[admin/orders] GET error:', error);
     return await secureJsonResponse({ 
       status: 'error', 

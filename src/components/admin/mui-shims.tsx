@@ -761,9 +761,9 @@ export function Alert({ children, severity = 'info', sx, className, icon, ...res
   return (
     <UiAlert
       className={cn(
-        severity === 'error' && 'border-destructive/40 text-destructive',
-        severity === 'warning' && 'border-warning/40 text-warning',
-        severity === 'success' && 'border-success/40 text-success',
+        severity === 'error' && 'border-border text-destructive',
+        severity === 'warning' && 'border-border text-warning',
+        severity === 'success' && 'border-border text-success',
         className,
       )}
       style={sxToStyle(sx)}

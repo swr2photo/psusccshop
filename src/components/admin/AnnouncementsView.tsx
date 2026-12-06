@@ -60,13 +60,13 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 
 const glassCardClass =
   // overflow-visible so native datetime-local / select menus are not clipped
-  'rounded-[20px] border border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--foreground)] shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-[20px]';
+  'rounded-[20px] border border-[var(--glass-border)] bg-[var(--surface)] text-[var(--foreground)] shadow-none';
 
 const gradientBtnClass =
   'rounded-[10px] bg-primary font-bold text-white shadow-[0_4px_15px_rgba(139,92,246,0.3)] hover:opacity-90 disabled:opacity-50';
 
 const secondaryBtnClass =
-  'rounded-[10px] border border-[var(--glass-border)] bg-transparent text-[var(--text-muted)] hover:border-primary hover:text-[var(--foreground)]';
+  'rounded-[10px] border border-[var(--glass-border)] bg-transparent text-[var(--text-muted)] hover:border-foreground/20 hover:text-[var(--foreground)]';
 
 const inputClass = 'rounded-[10px] border-[var(--glass-border)] bg-[var(--surface)] text-[var(--foreground)]';
 
@@ -525,7 +525,7 @@ export const AnnouncementsView = React.memo(function AnnouncementsView({
                   ann.enabled ? 'opacity-100' : 'opacity-60',
                 )}
                 style={{
-                  borderColor: ann.enabled ? `${ann.color}40` : 'var(--glass-border)',
+                  borderColor: 'var(--glass-border)',
                 }}
               >
                 <div className="h-1" style={{ backgroundColor: ann.color }} />
@@ -583,7 +583,7 @@ export const AnnouncementsView = React.memo(function AnnouncementsView({
                         className={cn(
                           'h-8 gap-1 border-slate-500/30 px-2 text-xs',
                           ann.enabled
-                            ? 'border-success/30 bg-success/10 text-success hover:bg-success/20'
+                            ? 'border-border bg-success/10 text-success hover:bg-success/20'
                             : 'bg-slate-500/10 text-slate-400 hover:bg-slate-500/20'
                         )}
                         onClick={() => handleToggleEnabled(ann)}
@@ -597,7 +597,7 @@ export const AnnouncementsView = React.memo(function AnnouncementsView({
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="h-8 gap-1 border-primary/30 bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20"
+                        className="h-8 gap-1 border-border bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20"
                         onClick={() => handleEdit(ann)}
                       >
                         <Edit size={14} />
@@ -608,7 +608,7 @@ export const AnnouncementsView = React.memo(function AnnouncementsView({
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="h-8 gap-1 border-destructive/30 bg-destructive/10 px-2.5 text-xs text-destructive hover:bg-destructive/20 hover:text-destructive"
+                        className="h-8 gap-1 border-border bg-destructive/10 px-2.5 text-xs text-destructive hover:bg-destructive/20 hover:text-destructive"
                         onClick={() => handleDelete(ann)}
                         disabled={saving}
                       >
@@ -670,7 +670,7 @@ export const AnnouncementsView = React.memo(function AnnouncementsView({
                           className={cn(
                             'flex-1 rounded-[10px] py-3 text-center transition-all',
                             active
-                              ? 'border-2 border-primary bg-primary/30'
+                              ? 'border-2 border-border bg-primary/30'
                               : 'border-2 border-transparent bg-white/5 hover:bg-primary/15',
                           )}
                         >
@@ -736,7 +736,7 @@ export const AnnouncementsView = React.memo(function AnnouncementsView({
                         className={cn(
                           secondaryBtnClass,
                           'h-auto w-full border-2 border-dashed py-6',
-                          'hover:border-primary',
+                          'hover:border-foreground/20',
                         )}
                         asChild
                       >
@@ -781,7 +781,7 @@ export const AnnouncementsView = React.memo(function AnnouncementsView({
                 />
 
                 {/* Special Announcement */}
-                <div className="rounded-xl border border-warning/20 bg-warning/8 p-4">
+                <div className="rounded-xl border border-border bg-warning/8 p-4">
                   <p className="mb-3 flex items-center gap-1 text-sm font-bold text-warning">
                     <Sparkles size={16} />
                     ข้อความพิเศษ
@@ -1010,12 +1010,7 @@ export const AnnouncementsView = React.memo(function AnnouncementsView({
                       key={item.id || idx}
                       className="relative rounded-xl border border-[var(--glass-border)] bg-white/[0.03] p-4"
                     >
-                      <div
-                        className="absolute top-0 bottom-0 left-0 w-1 rounded-l-xl"
-                        style={{ backgroundColor: item.color }}
-                      />
-
-                      <div className="flex items-start gap-4 pl-2">
+                      <div className="flex items-start gap-4">
                         {item.imageUrl && (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img

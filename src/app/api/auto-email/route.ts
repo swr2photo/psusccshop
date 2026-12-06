@@ -198,7 +198,7 @@ export async function POST(request: NextRequest) {
     }
 
     return await secureJsonResponse({ success: true, emailId: result.id });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('POST /api/auto-email error:', error);
     return await secureJsonResponse({ error: error.message }, { status: 500 });
   }

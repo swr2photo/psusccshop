@@ -128,7 +128,7 @@ export async function GET(req: NextRequest) {
           { status: 400 }
         );
     }
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Privacy API] GET Error:', error);
     return await secureJsonResponse(
       { status: 'error', message: error.message || 'เกิดข้อผิดพลาด' },
@@ -301,7 +301,7 @@ export async function POST(req: NextRequest) {
           { status: 400 }
         );
     }
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Privacy API] POST Error:', error);
     return await secureJsonResponse(
       { status: 'error', message: error.message || 'เกิดข้อผิดพลาด' },

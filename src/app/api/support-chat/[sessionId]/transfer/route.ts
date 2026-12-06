@@ -1,7 +1,7 @@
 // src/app/api/support-chat/[sessionId]/transfer/route.ts
 // Admin transfers a chat case to another admin
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { getSession, isAdminEmailAsync, normalizeEmail } from '@/lib/auth';
 import { getChatSession, transferChatSession } from '@/lib/support-chat';
 import { getProfileName } from '@/lib/profile-utils';

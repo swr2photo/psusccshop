@@ -3,21 +3,10 @@
 // Client-side storefront for individual shops — matches main store design
 'use client';
 
-import { apiFetch, getCart, saveCart as saveCartApi } from '@/lib/api-client';
+import { getCart, saveCart as saveCartApi } from '@/lib/api-client';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import {
-  Box, Typography, Button, Chip, Avatar, IconButton,
-  Dialog, DialogContent, DialogActions, TextField, Popover, Divider,
-  useMediaQuery, Skeleton,
-  CircularProgress, Tooltip, Drawer,
-} from '@mui/material';
-import {
-  Store, ShoppingCart, Plus, Minus, X, ArrowLeft, Search,
-  Share2, Heart, Package, Clock, Tag,
-  Phone, Mail, Instagram, Facebook, Palette, Image as ImageOutlinedIcon,
-  CheckCircle2, ChevronLeft, ChevronRight, Zap, Ruler, Bot, Headphones,
-  MessageCircle as ChatIcon,
-} from 'lucide-react';
+import { Box, Typography, Button, Chip, Avatar, IconButton, Dialog, DialogContent, TextField, Popover, Divider, useMediaQuery, Skeleton, Tooltip, Drawer } from '@mui/material';
+import { Store, ShoppingCart, Plus, Minus, X, ArrowLeft, Search, Share2, Heart, Clock, Tag, Phone, Mail, Instagram, Facebook, Palette, Image as ImageOutlinedIcon, CheckCircle2, ChevronLeft, ChevronRight, Zap, Ruler, Bot, Headphones, MessageCircle as ChatIcon } from 'lucide-react';
 import { useSession, signIn } from 'next-auth/react';
 import dynamic from 'next/dynamic';
 const TurnstileWidget = dynamic(() => import('@/components/TurnstileWidget'), { ssr: false });
@@ -50,9 +39,7 @@ import Footer from '@/components/Footer';
 import SupportChatWidget from '@/components/SupportChatWidget';
 import ProgressiveBlurChrome from '@/components/ui/ProgressiveBlurChrome';
 import { useNotification } from '@/components/NotificationContext';
-import {
-  getProductStatus, getShopStatus, getProductUnavailableToast, SHOP_STATUS_CONFIG, ShopStatusBanner, type ShopStatusType,
-} from '@/components/ShopStatusCard';
+import { getProductStatus, getShopStatus, getProductUnavailableToast, ShopStatusBanner, type ShopStatusType } from '@/components/ShopStatusCard';
 import ServerStatusBanner from '@/components/ServerStatusBanner';
 import type { Product, ShopConfig } from '@/lib/config';
 import { usePageShipping } from '@/hooks/usePageData';
@@ -249,10 +236,11 @@ export default function ShopStorefront({ shopSlug, initialShop }: ShopStorefront
     unlockedShopRefRef.current = dueIds;
     queryClient.invalidateQueries({ queryKey: [...queryKeys.shop.all, 'public', initialShop.id] });
   }, [products, now, isShopOpen, queryClient, initialShop.id]);
-  const announcements: any[] = (shop as any)?.announcements || [];
-  const announcementHistory: any[] = (shop as any)?.announcementHistory || [];
-  const events: ShopEvent[] = (shop as any)?.events || [];
-  const socialMediaNews: any[] = (shop as any)?.socialMediaNews || [];
+  // Stable references (a fresh `[]` each render re-ran every memo/effect that uses them)
+  const announcements: any[] = useMemo(() => (shop as any)?.announcements || [], [shop]);
+  const announcementHistory: any[] = useMemo(() => (shop as any)?.announcementHistory || [], [shop]);
+  const events: ShopEvent[] = useMemo(() => (shop as any)?.events || [], [shop]);
+  const socialMediaNews: any[] = useMemo(() => (shop as any)?.socialMediaNews || [], [shop]);
   const loading = isShopFetching && products.length === 0;
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -492,6 +480,7 @@ export default function ShopStorefront({ shopSlug, initialShop }: ShopStorefront
         console.error(`[auto-cancel] Failed to cancel expired order ${order.ref}:`, err),
       );
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- check only when orders are added/removed; status updates above would otherwise re-trigger it
   }, [orderHistory.length]);
 
   const needsPatternFirst = useMemo(() => {
@@ -536,7 +525,7 @@ export default function ShopStorefront({ shopSlug, initialShop }: ShopStorefront
     nameValidation: (shop as any).nameValidation,
     shirtNameConfig: (shop as any).shirtNameConfig ?? DEFAULT_SHIRT_NAME,
     pickup: (shop as any).pickup,
-  }), [shopOpenFields, products, announcements, announcementHistory, events, socialMediaNews]);
+  }), [shop, shopOpenFields, products, announcements, announcementHistory, events, socialMediaNews]);
 
   const shirtCfg = useMemo(
     () => getProductShirtNameConfig(selectedProduct, shopConfig.shirtNameConfig),
@@ -813,7 +802,7 @@ export default function ShopStorefront({ shopSlug, initialShop }: ShopStorefront
     const offset = append ? orderHistoryLenRef.current : 0;
     if (append && !historyHasMore) return;
     if (append && loadingHistoryMore) return;
-    append ? setLoadingHistoryMore(true) : setLoadingHistory(true);
+    if (append) setLoadingHistoryMore(true); else setLoadingHistory(true);
     try {
       const res = await getHistory(session.user.email, offset, pageSize, shopSlug);
       if (res.status === 'success') {
@@ -867,7 +856,7 @@ export default function ShopStorefront({ shopSlug, initialShop }: ShopStorefront
       console.error('Failed to load history:', error);
       showToast('error', lang === 'en' ? 'Cannot load order history' : 'ไม่สามารถโหลดประวัติคำสั่งซื้อได้');
     } finally {
-      append ? setLoadingHistoryMore(false) : setLoadingHistory(false);
+      if (append) setLoadingHistoryMore(false); else setLoadingHistory(false);
     }
   }, [session?.user?.email, isMobile, historyHasMore, loadingHistoryMore, shopSlug, showToast, lang]);
 
@@ -942,7 +931,7 @@ export default function ShopStorefront({ shopSlug, initialShop }: ShopStorefront
       } else {
         showToast('error', res.message || (lang === 'en' ? 'Cancel failed' : 'ยกเลิกไม่สำเร็จ'));
       }
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       showToast('error', error.message || (lang === 'en' ? 'Cancel failed' : 'ยกเลิกไม่สำเร็จ'));
     } finally {
       setCancellingRef(null);
@@ -1040,7 +1029,7 @@ export default function ShopStorefront({ shopSlug, initialShop }: ShopStorefront
       return false;
     }
     return true;
-  }, [session?.user?.email, profileComplete, showToast, t.profile.profileSaveRequired]);
+  }, [session?.user?.email, profileComplete, showToast, t.profile.profileSaveRequired, lang]);
 
   // Profile save handler
   const handleSaveProfile = async (data: Partial<typeof orderData> & { savedAddresses?: SavedAddress[]; marketingConsent?: boolean }) => {
@@ -1100,7 +1089,7 @@ export default function ShopStorefront({ shopSlug, initialShop }: ShopStorefront
         setCheckoutOpen(true);
         setPendingCheckout(false);
       }
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       showToast('error', error.message || (lang === 'en' ? 'Save failed' : 'บันทึกข้อมูลไม่สำเร็จ'));
     } finally {
       setSavingProfile(false);
@@ -1224,13 +1213,13 @@ export default function ShopStorefront({ shopSlug, initialShop }: ShopStorefront
         setTurnstileToken('');
         showToast('error', (res as any).message || (lang === 'en' ? 'Order failed' : 'สั่งซื้อไม่สำเร็จ'));
       }
-    } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (err: any)   {
       setTurnstileToken('');
       showToast('error', err.message || (lang === 'en' ? 'Error' : 'เกิดข้อผิดพลาด'));
     } finally {
       setCheckoutProcessing(false);
     }
-  }, [session, shopCart, orderName, orderPhone, orderAddress, orderInstagram, shop.id, shop.slug, shopSlug, lang, showToast, turnstileToken, queryClient, openPaymentFlow, loadOrderHistory, products, isShopOpen, now]);
+  }, [session, shopCart, orderName, orderPhone, orderAddress, orderInstagram, shop.id, shop.slug, shopSlug, lang, showToast, turnstileToken, queryClient, openPaymentFlow, loadOrderHistory, products, isShopOpen, now, savedAddresses]);
 
   // Categories from products
   const categories = useMemo(() => {
@@ -1439,7 +1428,7 @@ export default function ShopStorefront({ shopSlug, initialShop }: ShopStorefront
       customNumber: selectedProduct.options?.hasCustomNumber ? customNumber : undefined,
       shopSlug,
     };
-  }, [selectedProduct, selectedSize, selectedPattern, quantity, customName, customNumber, isLongSleeve, showToast, lang, shopSlug, isShopOpen, shirtCfg]);
+  }, [selectedProduct, selectedSize, selectedPattern, quantity, customName, customNumber, isLongSleeve, showToast, lang, shopSlug, isShopOpen, shirtCfg, maxSelectable, now, t]);
 
   const commitCartItem = useCallback((item: NonNullable<ReturnType<typeof buildCartItem>>, options?: { goCheckout?: boolean }) => {
     const productName = selectedProduct ? getProductName(selectedProduct, lang) : item.name;

@@ -5,11 +5,11 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
-import { authOptions, isAdminEmail, isAdminEmailAsync } from './auth';
+import { authOptions, isAdminEmailAsync } from './auth';
 import { logSecurityEvent, SecurityEventType } from './security-audit';
 import { checkCombinedRateLimit, RATE_LIMITS, getRateLimitHeaders } from './rate-limit';
 import { verifyTurnstileToken, getClientIP } from './cloudflare-server';
-import { sanitizeString, escapeHtml } from './security';
+import { sanitizeString } from './security';
 import crypto from 'crypto';
 
 // ==================== TYPES ====================
@@ -326,7 +326,7 @@ export function withSecureAPI(
 
       return response;
 
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       // Log error
       await logSecurityEvent('api_error', {
         severity: 'medium',

@@ -49,7 +49,7 @@ export default function FormAccessSettings({ access: raw, onChange }: { access?:
             key={mode}
             type="button"
             onClick={() => onChange({ ...access, mode })}
-            className={cn('flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors', access.mode === mode ? 'border-primary bg-primary/10' : 'border-border hover:bg-muted/60')}
+            className={cn('flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors', access.mode === mode ? 'border-border bg-primary/10' : 'border-border hover:bg-muted/60')}
           >
             <Icon size={16} className={cn('mt-0.5 shrink-0', access.mode === mode ? 'text-primary' : 'text-muted-foreground')} />
             <span>
@@ -78,7 +78,7 @@ export default function FormAccessSettings({ access: raw, onChange }: { access?:
               </span>
             ))}
             {DOMAIN_SUGGESTIONS.filter((d) => !access.allowedDomains.includes(d)).map((d) => (
-              <button key={d} type="button" onClick={() => addDomain(d)} className="inline-flex items-center gap-1 rounded-full border border-dashed border-border px-2.5 py-1 text-[0.75rem] text-muted-foreground hover:border-primary/50 hover:text-primary">
+              <button key={d} type="button" onClick={() => addDomain(d)} className="inline-flex items-center gap-1 rounded-full border border-dashed border-border px-2.5 py-1 text-[0.75rem] text-muted-foreground hover:border-foreground/20 hover:text-primary">
                 <Plus size={11} /> @{d}
               </button>
             ))}

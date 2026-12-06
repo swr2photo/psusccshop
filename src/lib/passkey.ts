@@ -3,14 +3,7 @@
 // WebAuthn/Passkey server-side utilities — using Drizzle ORM
 // Uses @simplewebauthn/server v11 for registration & authentication
 
-import {
-  generateRegistrationOptions,
-  verifyRegistrationResponse,
-  generateAuthenticationOptions,
-  verifyAuthenticationResponse,
-  type VerifiedRegistrationResponse,
-  type VerifiedAuthenticationResponse,
-} from '@simplewebauthn/server';
+import { generateRegistrationOptions, verifyRegistrationResponse, generateAuthenticationOptions, verifyAuthenticationResponse, type VerifiedRegistrationResponse } from '@simplewebauthn/server';
 import type {
   AuthenticatorTransportFuture,
   CredentialDeviceType,
@@ -423,7 +416,7 @@ export async function verifyPasskeyAuthentication(
       userEmail: verification.verified ? storedCred.user_email : null,
       error: verification.verified ? undefined : 'verification_failed',
     };
-  } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (err: any)   {
     console.error('[Passkey] verifyAuthenticationResponse exception:', err);
     throw err;
   }

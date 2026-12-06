@@ -2,7 +2,7 @@
 'use client';
 // Refreshed: 2026-07-27 Tracking Management State Fix
 
-import { useState, useMemo, useCallback, type ReactNode } from 'react';
+import { useState, useMemo, type ReactNode } from 'react';
 import {
   Truck as LocalShipping,
   Search,
@@ -28,13 +28,7 @@ import {
   Home,
   Loader2,
 } from 'lucide-react';
-import {
-  TrackingInfo,
-  TrackingStatus,
-  SHIPPING_PROVIDERS,
-  TRACKING_STATUS_THAI,
-  ShippingProvider,
-} from '@/lib/shipping';
+import { TrackingStatus, SHIPPING_PROVIDERS, TRACKING_STATUS_THAI, ShippingProvider } from '@/lib/shipping';
 import {
   useShippingOrders,
   useUpdateTracking,
@@ -266,7 +260,7 @@ export default function TrackingManagement({ showToast, selectedShopId }: Tracki
     }
     try {
       await trackShipment(searchTrackingNumber.trim(), searchProvider || undefined);
-    } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (err: any)   {
       showToast?.('error', err?.message || 'ไม่สามารถดึงข้อมูลติดตามพัสดุได้');
     }
   };
@@ -287,7 +281,7 @@ export default function TrackingManagement({ showToast, selectedShopId }: Tracki
         showToast?.('success', `บันทึกเลขพัสดุสำหรับ ${editingOrder.ref} เรียบร้อยแล้ว`);
       }
       setEditingOrder(null);
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       showToast?.('error', error?.message || 'ไม่สามารถบันทึกเลขพัสดุได้');
     }
   };
@@ -306,7 +300,7 @@ export default function TrackingManagement({ showToast, selectedShopId }: Tracki
     try {
       await deleteTrackingMutation(order.ref);
       showToast?.('success', `ลบเลขพัสดุสำหรับ ${order.ref} แล้ว`);
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       showToast?.('error', error.message || 'ไม่สามารถลบได้');
     }
   };
@@ -458,13 +452,13 @@ export default function TrackingManagement({ showToast, selectedShopId }: Tracki
 
         {/* Quick Stats */}
         <div className="mb-6 flex flex-wrap gap-4">
-          <Card className="min-w-[150px] flex-1 rounded-lg border-warning/30 bg-warning/10 py-0 shadow-none">
+          <Card className="min-w-[150px] flex-1 rounded-lg border-border bg-warning/10 py-0 shadow-none">
             <CardContent className="px-4 py-3">
               <p className="text-2xl font-bold text-warning">{pendingOrders.length}</p>
               <p className="text-[0.8rem] text-warning">รอจัดส่ง</p>
             </CardContent>
           </Card>
-          <Card className="min-w-[150px] flex-1 rounded-lg border-primary/30 bg-primary/10 py-0 shadow-none">
+          <Card className="min-w-[150px] flex-1 rounded-lg border-border bg-primary/10 py-0 shadow-none">
             <CardContent className="px-4 py-3">
               <p className="text-2xl font-bold text-primary">{shippedOrders.length}</p>
               <p className="text-[0.8rem] text-primary">จัดส่งแล้ว</p>
@@ -568,7 +562,7 @@ export default function TrackingManagement({ showToast, selectedShopId }: Tracki
                     size="sm"
                     variant="outline"
                     onClick={handleExportShipping}
-                    className="border-success text-success hover:bg-success/10"
+                    className="border-border text-success hover:bg-success/10"
                   >
                     <Download />
                     ส่งออก CSV {selectedOrders.size > 0 ? `(${selectedOrders.size})` : `(${pendingOrders.length})`}
@@ -608,7 +602,7 @@ export default function TrackingManagement({ showToast, selectedShopId }: Tracki
                     <Loader2 className="size-8 animate-spin text-[var(--text-muted)]" />
                   </div>
                 ) : filteredOrders.length === 0 ? (
-                  <Alert className="border-primary/20 bg-primary/10">
+                  <Alert className="border-border bg-primary/10">
                     <AlertDescription>ไม่พบออเดอร์ที่ตรงกับเงื่อนไข</AlertDescription>
                   </Alert>
                 ) : (
@@ -728,7 +722,7 @@ export default function TrackingManagement({ showToast, selectedShopId }: Tracki
                                 <Button
                                   variant="outline"
                                   size="sm"
-                                  className="h-8 gap-1 border-primary/30 bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20"
+                                  className="h-8 gap-1 border-border bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20"
                                   onClick={() => {
                                     setEditingOrder(order);
                                     setEditTrackingNumber(order.trackingNumber || '');
@@ -744,7 +738,7 @@ export default function TrackingManagement({ showToast, selectedShopId }: Tracki
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="h-8 gap-1 border-primary/30 bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20"
+                                      className="h-8 gap-1 border-border bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20"
                                       onClick={() => {
                                         setSearchTrackingNumber(order.trackingNumber!);
                                         setSearchProvider(order.shippingProvider || '');
@@ -759,7 +753,7 @@ export default function TrackingManagement({ showToast, selectedShopId }: Tracki
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="h-8 gap-1 border-destructive/30 bg-destructive/10 px-2.5 text-xs text-destructive hover:bg-destructive/20 hover:text-destructive"
+                                      className="h-8 gap-1 border-border bg-destructive/10 px-2.5 text-xs text-destructive hover:bg-destructive/20 hover:text-destructive"
                                       onClick={() => handleDeleteTracking(order)}
                                     >
                                       <Delete size={14} />

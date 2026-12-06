@@ -304,7 +304,7 @@ export default function FormBannerEditor({
         {fileInputs}
         <FormBannerView banner={banner} title={title || 'แบบฟอร์ม'} />
         {uploading && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/60 px-6 text-white backdrop-blur-xs">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/60 px-6 text-white">
             <p className="flex items-center gap-2 text-sm font-semibold">
               <Loader2 size={16} className="animate-spin" />
               {uploadingKind === 'video' ? `กำลังอัปโหลดคลิป... ${uploadProgress}%` : 'กำลังอัปโหลดรูปภาพ...'}
@@ -322,7 +322,7 @@ export default function FormBannerEditor({
             size="sm"
             variant="secondary"
             disabled={uploading}
-            className="h-8 bg-black/60 text-white backdrop-blur hover:bg-black/75"
+            className="h-8 bg-black/60 text-white hover:bg-black/75"
             onClick={() => {
               if (banner.type === 'image') imageInputRef.current?.click();
               else if (isUploadedVideo) videoInputRef.current?.click();
@@ -336,7 +336,7 @@ export default function FormBannerEditor({
             size="sm"
             variant="secondary"
             disabled={uploading}
-            className="h-8 bg-black/60 text-white backdrop-blur hover:bg-destructive"
+            className="h-8 bg-black/60 text-white hover:bg-destructive"
             onClick={() => onChange(null)}
           >
             <Trash2 size={14} /> ลบ
@@ -354,7 +354,7 @@ export default function FormBannerEditor({
       onDrop={(e) => { e.preventDefault(); setDragOver(false); handleDroppedFile(e.dataTransfer.files?.[0]); }}
       className={cn(
         'flex min-h-[150px] flex-col items-center justify-center gap-3 border-b-2 border-dashed px-4 py-6 text-center transition-colors',
-        dragOver ? 'border-primary bg-primary/10' : 'border-border bg-muted/40',
+        dragOver ? 'border-border bg-primary/10' : 'border-border bg-muted/40',
       )}
     >
       {fileInputs}

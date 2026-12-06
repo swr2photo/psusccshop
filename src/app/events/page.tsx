@@ -1,8 +1,7 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import {
   Box,
   Container,
@@ -11,7 +10,7 @@ import {
   Chip,
   Button,
 } from '@mui/material';
-import { MapPin, Calendar, Clock, CheckCircle2, Navigation, AlertCircle } from 'lucide-react';
+import { MapPin, Calendar, Navigation } from 'lucide-react';
 import StorefrontNavbar from '@/components/StorefrontNavbar';
 import MobileBottomNav from '@/components/MobileBottomNav';
 import { useTranslation } from '@/hooks/useTranslation';

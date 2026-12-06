@@ -37,6 +37,15 @@ import { getCart, saveCart as saveCartApi, getPublicConfig } from '@/lib/api-cli
 import { flushFlagshipCartQueue } from '@/lib/flagship/cart-bridge';
 import { ensureUniqueCartLineIds, isProductCurrentlyOpen, isProductOutOfStock } from '@/lib/shop-constants';
 
+// Pure price helpers (module level so memos don't depend on a new function every render)
+const getItemUnitPrice = (item: any) => Number(item.unitPrice ?? item.price ?? 0);
+const getItemQty = (item: any) => Number(item.quantity ?? item.qty ?? 1);
+const getItemTotal = (item: any) => {
+  if (item.total != null && Number(item.total) > 0) return Number(item.total);
+  if (item.subtotal != null && Number(item.subtotal) > 0) return Number(item.subtotal);
+  return getItemUnitPrice(item) * getItemQty(item);
+};
+
 export default function StandaloneCartPage() {
   const { lang } = useTranslation();
   const { data: session } = useSession();
@@ -160,13 +169,6 @@ export default function StandaloneCartPage() {
     }
   };
 
-  const getItemUnitPrice = (item: any) => Number(item.unitPrice ?? item.price ?? 0);
-  const getItemQty = (item: any) => Number(item.quantity ?? item.qty ?? 1);
-  const getItemTotal = (item: any) => {
-    if (item.total != null && Number(item.total) > 0) return Number(item.total);
-    if (item.subtotal != null && Number(item.subtotal) > 0) return Number(item.subtotal);
-    return getItemUnitPrice(item) * getItemQty(item);
-  };
   const getItemName = (item: any) => item.productName || item.name || 'สินค้า';
   const getItemImageSources = (item: any) => {
     const pId = item.productId || item.id?.split('-')[0];

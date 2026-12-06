@@ -55,3 +55,63 @@ export async function restoreStockAtomic(stockKey: string, quantity: number): Pr
   const result = await redis.eval(ATOMIC_RESTORE_SCRIPT, [stockKey], [quantity]);
   return result as number;
 }
+
+// ───────────── Catalog (DB/JSON) stock — used when Redis can't decide ─────────────
+
+/** Minimal product shape the stock fallback needs (works for shop + sub-shop products). */
+export interface StockProduct {
+  id: string;
+  stock?: number | null;
+  variants?: Array<{ id?: string; name?: string; stock?: number | null }> | null;
+}
+
+export type CatalogStockResult =
+  /** Order may proceed; stock is not tracked (null/undefined/negative = unlimited) */
+  | { ok: true; tracked: false }
+  /** Order may proceed; stock was decreased in place */
+  | { ok: true; tracked: true; previous: number; next: number }
+  /** Order must be rejected */
+  | { ok: false; reason: 'not_found' | 'insufficient' };
+
+function findStockSlot(product: StockProduct, size: string) {
+  if (product.variants && product.variants.length > 0) {
+    const variant = product.variants.find((v) => v.id === size || v.name === size);
+    return { holder: variant ?? null, stock: variant?.stock, unknownVariant: !variant };
+  }
+  return { holder: product, stock: product.stock, unknownVariant: false };
+}
+
+/**
+ * Deduct `qty` from the catalog stock of `prodId`/`size`, mutating `products` in place.
+ * Mirrors the order route's fallback when Redis is unavailable or has no key (-2).
+ */
+export function deductCatalogStock(
+  products: StockProduct[],
+  prodId: string,
+  size: string,
+  qty: number,
+): CatalogStockResult {
+  const product = products.find((p) => p.id === prodId);
+  if (!product) return { ok: false, reason: 'not_found' };
+
+  const { holder, stock, unknownVariant } = findStockSlot(product, size);
+  // A variant that doesn't exist can't be sold (previously it slipped through as "unlimited")
+  if (unknownVariant) return { ok: false, reason: 'not_found' };
+  if (stock === null || stock === undefined || stock < 0 || !holder) {
+    return { ok: true, tracked: false };
+  }
+  if (stock < qty) return { ok: false, reason: 'insufficient' };
+
+  holder.stock = stock - qty;
+  return { ok: true, tracked: true, previous: stock, next: stock - qty };
+}
+
+/** Undo a deductCatalogStock() (used when a later cart item fails). */
+export function restoreCatalogStock(products: StockProduct[], prodId: string, size: string, qty: number): void {
+  const product = products.find((p) => p.id === prodId);
+  if (!product) return;
+  const { holder, stock } = findStockSlot(product, size);
+  if (holder && typeof stock === 'number' && stock >= 0) {
+    holder.stock = stock + qty;
+  }
+}

@@ -280,7 +280,7 @@ export default function StorefrontNavbar({
   // Auto-calculate cart count if not provided
   const effectiveCartCount = useMemo(() => {
     if (cartCount > 0) return cartCount;
-    return storeCart.reduce((sum, item) => sum + (Number(item.qty || (item as any).quantity) || 1), 0);
+    return storeCart.reduce((sum, item) => sum + (Number(item.qty || (item as { quantity?: number }).quantity) || 1), 0);
   }, [cartCount, storeCart]);
 
   const handleTab = (tab: string) => {

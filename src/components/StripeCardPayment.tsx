@@ -44,6 +44,7 @@ export default function StripeCardPayment({
   useEffect(() => {
     preloadStripeJs();
     fetchIntent();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- create one payment intent per order, not per render
   }, [orderRef]);
 
   const fetchIntent = async () => {

@@ -1,7 +1,7 @@
 // src/app/api/support-chat/settings/route.ts
 // Chat settings API (Admin only) — Drizzle ORM
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isAdminEmailAsync, getSession } from '@/lib/auth';
 import {
   getStoredSupportChatSettings,

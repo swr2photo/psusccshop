@@ -213,7 +213,7 @@ export default function RefundManagement({ showToast, selectedShopId }: Props) {
                   'rounded-full border px-3 py-1 text-[0.78rem] font-semibold transition-colors',
                   isActive ? 'border-current' : 'border-[var(--border)] bg-[var(--surface-2)] text-muted-foreground',
                 )}
-                style={isActive ? { backgroundColor: info.bg, color: info.color, borderColor: `${info.color}40` } : undefined}
+                style={isActive ? { backgroundColor: info.bg, color: info.color, borderColor: 'var(--border)' } : undefined}
               >
                 {info.label} ({statusCounts[status]})
               </button>
@@ -254,7 +254,7 @@ export default function RefundManagement({ showToast, selectedShopId }: Props) {
               return (
                 <div
                   key={order.ref}
-                  className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] transition-colors hover:border-primary/30"
+                  className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] transition-colors hover:border-foreground/20"
                 >
                   <div
                     onClick={() => setExpandedRef(isExpanded ? null : order.ref)}
@@ -272,7 +272,7 @@ export default function RefundManagement({ showToast, selectedShopId }: Props) {
                         <span className="text-[0.85rem] font-bold text-[var(--foreground)]">#{order.ref}</span>
                         <Badge
                           className="h-[22px] border text-[0.68rem] font-bold"
-                          style={{ backgroundColor: statusInfo.bg, color: statusInfo.color, borderColor: `${statusInfo.color}30` }}
+                          style={{ backgroundColor: statusInfo.bg, color: statusInfo.color, borderColor: 'var(--border)' }}
                         >
                           {statusInfo.label}
                         </Badge>
@@ -315,14 +315,14 @@ export default function RefundManagement({ showToast, selectedShopId }: Props) {
                               <p className="mb-1 text-[0.72rem] text-muted-foreground">สินค้าที่สั่ง:</p>
                               {order.items.map((item, i) => (
                                 <p key={i} className="text-[0.72rem] text-muted-foreground">
-                                  • {item.name || item.productName || 'สินค้า'} x{item.qty || item.quantity || 1}
+                                  {item.name || item.productName || 'สินค้า'} x{item.qty || item.quantity || 1}
                                 </p>
                               ))}
                             </div>
                           )}
                         </div>
 
-                        <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
+                        <div className="rounded-xl border border-border bg-primary/5 p-4">
                           <p className="mb-3 flex items-center gap-1.5 text-[0.78rem] font-bold text-primary">
                             <RotateCcw size={14} /> ข้อมูลคำขอคืนเงิน
                           </p>
@@ -343,7 +343,7 @@ export default function RefundManagement({ showToast, selectedShopId }: Props) {
                                     <p className="mb-1 text-[0.72rem] text-muted-foreground">สินค้าที่ขอคืน:</p>
                                     {parsed.items.map((item, i) => (
                                       <p key={i} className="text-[0.72rem] text-muted-foreground">
-                                        • {item.name}
+                                        {item.name}
                                         {item.size ? ` (${item.size})` : ''} ×{item.qty}
                                         {item.amount > 0 ? ` — ฿${item.amount?.toLocaleString()}` : ''}
                                       </p>
@@ -363,7 +363,7 @@ export default function RefundManagement({ showToast, selectedShopId }: Props) {
                                           className="block h-16 w-16 overflow-hidden rounded-lg border border-[var(--border)]"
                                         >
                                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                                          <img src={url} alt="evidence" className="h-full w-full object-cover" />
+                                          <img loading="lazy" decoding="async" src={url} alt="evidence" className="h-full w-full object-cover" />
                                         </a>
                                       ))}
                                     </div>
@@ -380,7 +380,7 @@ export default function RefundManagement({ showToast, selectedShopId }: Props) {
                           })()}
                         </div>
 
-                        <div className="rounded-xl border border-success/20 bg-success/5 p-4 sm:col-span-2">
+                        <div className="rounded-xl border border-border bg-success/5 p-4 sm:col-span-2">
                           <p className="mb-3 flex items-center gap-1.5 text-[0.78rem] font-bold text-success">
                             <Banknote size={14} /> ข้อมูลบัญชีรับเงิน
                           </p>
@@ -403,7 +403,7 @@ export default function RefundManagement({ showToast, selectedShopId }: Props) {
                           <Button
                             variant="outline"
                             onClick={() => openActionDialog(order.ref, 'REJECTED')}
-                            className="border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20"
+                            className="border-border bg-destructive/10 text-destructive hover:bg-destructive/20"
                           >
                             <XCircle size={16} className="mr-1" />
                             ปฏิเสธ
@@ -419,7 +419,7 @@ export default function RefundManagement({ showToast, selectedShopId }: Props) {
                       )}
                       {order.refundStatus === 'APPROVED' && (
                         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
-                          <Alert className="flex-1 border-primary/20 bg-primary/10 py-2">
+                          <Alert className="flex-1 border-border bg-primary/10 py-2">
                             <Info className="size-4" />
                             <AlertDescription className="text-[0.75rem]">
                               อนุมัติแล้ว — กรุณาโอนเงินคืนแล้วกดยืนยัน
@@ -444,7 +444,7 @@ export default function RefundManagement({ showToast, selectedShopId }: Props) {
 
         {/* Action Confirmation Dialog */}
         <Dialog open={actionDialogOpen} onOpenChange={(open) => !actionLoading && setActionDialogOpen(open)}>
-          <DialogContent className="max-w-xs rounded-2xl border-[var(--border)] bg-[var(--card)] backdrop-blur-xl">
+          <DialogContent className="max-w-xs rounded-2xl border-[var(--border)] bg-[var(--card)]">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2 text-base">
                 {actionType === 'APPROVED' && <><CheckCircle size={20} className="text-success" /> อนุมัติคำขอคืนเงิน</>}

@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 'use client';
 
 import React from 'react';
@@ -11,7 +11,7 @@ import {
   Chip,
   Button,
 } from '@mui/material';
-import { Megaphone, Bell, Calendar, ChevronRight, ShieldCheck, Tag } from 'lucide-react';
+import { Calendar, ChevronRight } from 'lucide-react';
 import StorefrontNavbar from '@/components/StorefrontNavbar';
 import MobileBottomNav from '@/components/MobileBottomNav';
 import { useTranslation } from '@/hooks/useTranslation';

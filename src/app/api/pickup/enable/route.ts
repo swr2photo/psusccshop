@@ -162,7 +162,7 @@ export async function POST(req: NextRequest) {
         updatedOrders: updatedCount,
       },
     });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Pickup Enable API] Error:', error);
     return await secureJsonResponse(
       { status: 'error', message: error?.message || 'Failed to update pickup' },

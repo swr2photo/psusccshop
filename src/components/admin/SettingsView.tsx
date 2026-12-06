@@ -386,7 +386,6 @@ export const SettingsView = React.memo(function SettingsView({
           ))}
         </div>
         <p className="mt-4 hidden items-center gap-2 px-2.5 text-xs text-muted-foreground lg:flex">
-          <span className={cn('size-1.5 shrink-0 rounded-full', hasChanges ? 'bg-warning' : 'bg-success')} />
           {hasChanges
             ? 'ยังไม่ได้บันทึก'
             : lastSavedTime
@@ -412,7 +411,6 @@ export const SettingsView = React.memo(function SettingsView({
                     : 'bg-destructive/12 text-destructive dark:text-destructive',
                 )}
               >
-                <span className={cn('size-1.5 rounded-full', localConfig.isOpen ? 'bg-success' : 'bg-destructive')} />
                 {localConfig.isOpen ? 'เปิดอยู่' : 'ปิดอยู่'}
               </span>
             }
@@ -760,7 +758,7 @@ export const SettingsView = React.memo(function SettingsView({
                       onClick={() => toggleSheetStatus(status)}
                       className={cn(
                         'inline-flex h-8 !min-h-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors',
-                        on ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:bg-muted',
+                        on ? 'border-border bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:bg-muted',
                       )}
                     >
                       {on ? <Check className="size-3.5" /> : null}
@@ -957,7 +955,6 @@ export const SettingsView = React.memo(function SettingsView({
             role="status"
             className="pointer-events-auto flex items-center gap-2 rounded-full border border-border bg-popover py-1.5 pr-1.5 pl-4 text-sm shadow-lg"
           >
-            <span className="size-1.5 shrink-0 rounded-full bg-warning" />
             <span className="font-medium whitespace-nowrap">มีการแก้ไขที่ยังไม่บันทึก</span>
             <Button variant="ghost" size="sm" className="rounded-full" onClick={onReset} disabled={loading}>
               <Undo2 /> <span className="hidden sm:inline">ยกเลิก</span>

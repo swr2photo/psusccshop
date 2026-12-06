@@ -547,7 +547,7 @@ export default function FormResultsDashboard({
             <div className="flex flex-col gap-4">
               {/* Compact AI Executive Preview / CTA strip */}
               {aiAnalysis ? (
-                <div className="rounded-2xl border border-primary/25 bg-card p-4 sm:p-5">
+                <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-1.5 text-xs font-bold text-primary">
@@ -576,7 +576,7 @@ export default function FormResultsDashboard({
                 </div>
               ) : (
                 data.responses.length > 0 && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-primary/35 bg-card px-4 py-3.5 sm:px-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-card px-4 py-3.5 sm:px-5">
                     <div className="flex min-w-0 items-center gap-2.5">
                       <Sparkles size={18} className="shrink-0 text-primary" />
                       <div className="min-w-0">
@@ -656,7 +656,7 @@ export default function FormResultsDashboard({
                           className={cn(
                             'inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors',
                             onlyWithComments
-                              ? 'border-primary bg-primary/10 text-primary'
+                              ? 'border-border bg-primary/10 text-primary'
                               : 'border-border bg-background text-muted-foreground hover:text-foreground',
                           )}
                         >
@@ -700,7 +700,7 @@ export default function FormResultsDashboard({
                           className={cn(
                             'rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors',
                             choiceFilterOptionId === 'ALL'
-                              ? 'border-primary bg-primary text-primary-foreground'
+                              ? 'border-transparent bg-primary text-primary-foreground'
                               : 'border-border bg-background text-muted-foreground hover:text-foreground',
                           )}
                         >
@@ -714,7 +714,7 @@ export default function FormResultsDashboard({
                             className={cn(
                               'rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors',
                               choiceFilterOptionId === opt.id
-                                ? 'border-primary bg-primary text-primary-foreground'
+                                ? 'border-transparent bg-primary text-primary-foreground'
                                 : 'border-border bg-background text-muted-foreground hover:text-foreground',
                             )}
                           >
@@ -1007,7 +1007,7 @@ export default function FormResultsDashboard({
       {/* Full Respondent Inspection Modal (used from Compact Table View) */}
       {inspectingResponse && data && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           onClick={() => setInspectingResponse(null)}
         >
           <div

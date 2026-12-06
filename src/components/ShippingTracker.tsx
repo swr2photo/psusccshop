@@ -2,27 +2,8 @@
 
 import { apiFetch } from '@/lib/api-client';
 import { useState } from 'react';
-import {
-  Box,
-  Typography,
-  Card,
-  CardContent,
-  TextField,
-  Button,
-  Stack,
-  Chip,
-  CircularProgress,
-  Alert,
-  Stepper,
-  Step,
-  StepLabel,
-  StepContent,
-  Link,
-  IconButton,
-  Tooltip,
-  Divider,
-} from '@mui/material';
-import { Truck as LocalShipping, Search, ExternalLink as OpenInNew, Copy as ContentCopy, CheckCircle2 as CheckCircle, Clock as Schedule, Plane as Flight, Home, AlertCircle as Error, RotateCcw as Refresh } from 'lucide-react';
+import { Box, Typography, Card, CardContent, TextField, Button, Stack, Chip, CircularProgress, Alert, Stepper, Step, StepLabel, Link, IconButton, Tooltip } from '@mui/material';
+import { Truck as LocalShipping, Search, ExternalLink as OpenInNew, Copy as ContentCopy, CheckCircle2 as CheckCircle, Clock as Schedule, Plane as Flight, AlertCircle as Error, RotateCcw as Refresh } from 'lucide-react';
 import {
   TrackingInfo,
   TrackingStatus,

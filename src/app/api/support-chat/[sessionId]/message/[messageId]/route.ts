@@ -1,7 +1,7 @@
 // src/app/api/support-chat/[sessionId]/message/[messageId]/route.ts
 // Unsend (DELETE) + edit text (PATCH)
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isResourceOwner, getSession } from '@/lib/auth';
 import { getChatSession, unsendChatMessage } from '@/lib/support-chat';
 import { editChatMessage } from '@/lib/support-chat-edit';

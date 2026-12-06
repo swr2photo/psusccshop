@@ -273,7 +273,7 @@ export function useTrackShipmentMutation() {
   });
 }
 
-export default {
+const queryAdminDataHooks = {
   useAdminDataQuery,
   useAdminOrdersQuery,
   useAdminConfigQuery,
@@ -286,3 +286,5 @@ export default {
   useUpdateTrackingMutation,
   useTrackShipmentMutation,
 };
+
+export default queryAdminDataHooks;

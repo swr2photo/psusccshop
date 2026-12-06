@@ -14,6 +14,7 @@ import {
 import { Search, ArrowUpDown, X } from 'lucide-react';
 import { ProductCardItem } from './ProductCardItem';
 import type { Product } from '@/lib/config';
+import type { ShopEvent } from '@/components/EventBanner';
 import { useTranslation } from '@/hooks/useTranslation';
 
 export interface ProductGridSectionProps {
@@ -32,7 +33,7 @@ export interface ProductGridSectionProps {
     shopId?: string;
     shopSlug?: string;
     isOpen: boolean;
-    events?: any[];
+    events?: ShopEvent[];
   };
   now: Date;
   lang: 'th' | 'en';

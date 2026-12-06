@@ -15,7 +15,7 @@ import { apiFetch } from '@/lib/api-client';
 
 import useSWR, { mutate, useSWRConfig } from 'swr';
 import useSWRMutation from 'swr/mutation';
-import { useCallback, useMemo, useEffect, useRef } from 'react';
+import { useCallback, useMemo } from 'react';
 import { fetcher, postFetcher } from './useSWRConfig';
 
 // ============== TYPES ==============

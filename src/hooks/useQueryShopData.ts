@@ -236,7 +236,7 @@ export function usePublicShopQuery(shopId: string | undefined, initialShopData?:
   });
 }
 
-export default {
+const queryShopDataHooks = {
   useShopConfigQuery,
   useUserProfileQuery,
   useUpdateProfileMutation,
@@ -249,3 +249,5 @@ export default {
   useTrackShipmentQuery,
   usePublicShopQuery,
 };
+
+export default queryShopDataHooks;

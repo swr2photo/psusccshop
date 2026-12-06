@@ -101,7 +101,7 @@ export function StatCard({
       aria-label={onClick && actionLabel ? actionLabel : undefined}
       className={cn(
         'group relative flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors',
-        onClick && 'cursor-pointer hover:border-primary/40 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
+        onClick && 'cursor-pointer hover:border-foreground/20 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
       )}
     >
       <div className="flex items-center justify-between gap-2">
@@ -167,7 +167,6 @@ export function StatusPill({ status, lang = 'th', className }: { status: string;
       )}
       style={{ backgroundColor: theme.bg, color: theme.text }}
     >
-      <span className="size-1.5 rounded-full" style={{ backgroundColor: theme.text }} />
       {statusLabel(status, lang)}
     </span>
   );

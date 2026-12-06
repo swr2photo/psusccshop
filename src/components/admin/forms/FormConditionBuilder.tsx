@@ -116,7 +116,7 @@ function RuleValueEditor({
                 className={cn(
                   'rounded-lg border px-2 py-1 text-[0.74rem] font-medium transition-colors',
                   active
-                    ? 'border-primary bg-primary/12 text-primary'
+                    ? 'border-border bg-primary/12 text-primary'
                     : 'border-border bg-card text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -164,7 +164,7 @@ function RuleValueEditor({
                 }}
                 className={cn(
                   'rounded-lg border px-2.5 py-1 text-[0.75rem] font-semibold transition-colors',
-                  active ? 'border-primary bg-primary/12 text-primary' : 'border-border bg-card text-muted-foreground',
+                  active ? 'border-border bg-primary/12 text-primary' : 'border-border bg-card text-muted-foreground',
                 )}
               >
                 {n} ★
@@ -338,7 +338,7 @@ export default function FormConditionBuilder({
       </div>
 
       {hasInvalidRef && (
-        <p className="mb-2 flex items-center gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-1.5 text-[0.74rem] text-warning">
+        <p className="mb-2 flex items-center gap-1.5 rounded-lg border border-border bg-warning/10 px-2.5 py-1.5 text-[0.74rem] text-warning">
           <AlertTriangle size={14} className="shrink-0" />
           มีเงื่อนไขที่อ้างอิงคำถามที่ถูกลบหรือถูกย้ายไปอยู่ด้านหลัง — กรุณาเลือกคำถามต้นทางใหม่ (มิฉะนั้นเงื่อนไขนั้นจะไม่ถูกบันทึก)
         </p>
@@ -392,7 +392,7 @@ export default function FormConditionBuilder({
                       key={rule.id}
                       className={cn(
                         'flex flex-col gap-1.5 rounded-lg border p-2 sm:flex-row sm:flex-wrap sm:items-center',
-                        stale ? 'border-warning/60 bg-warning/5' : 'border-border/80 bg-muted/20',
+                        stale ? 'border-border bg-warning/5' : 'border-border/80 bg-muted/20',
                       )}
                     >
                       <select

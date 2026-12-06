@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-require-imports */
+ 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Server-only payment helpers (gateway I/O + DB). Do not import from client components.
 // import 'server-only'; // Commented out for Cloudflare Worker compatibility
@@ -357,7 +357,7 @@ export async function createStripePaymentIntentDetailed(
         nextAction: data.next_action || null,
       },
     };
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Payment] Stripe PaymentIntent error:', error);
     return {
       ok: false,

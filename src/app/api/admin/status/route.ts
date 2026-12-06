@@ -268,7 +268,7 @@ export async function POST(req: NextRequest) {
     }
     
     return await secureJsonResponse({ status: 'success' });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     return await secureJsonResponse({ status: 'error', message: error?.message || 'update failed' }, { status: 500 });
   }
 }

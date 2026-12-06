@@ -128,7 +128,7 @@ export default function FormAiInsightsCard({
 
   if (analyzing) {
     return (
-      <div className="rounded-2xl border border-primary/25 bg-card p-6 sm:p-8">
+      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
         <div className="flex flex-col items-center text-center">
           <Loader2 size={28} className="animate-spin text-primary" />
           <h3 className="mt-3 text-base font-bold text-foreground">AI กำลังอ่านและจัดระเบียบความคิดเห็นทั้งหมด</h3>
@@ -217,13 +217,13 @@ export default function FormAiInsightsCard({
             <span className="font-semibold text-muted-foreground">แนวโน้มความคิดเห็นโดยรวม</span>
             <div className="flex flex-wrap items-center gap-3 tabular-nums">
               <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-400">
-                <span className="size-2 rounded-full bg-emerald-500" /> สนับสนุน {analysis.sentiment.positive}%
+                สนับสนุน {analysis.sentiment.positive}%
               </span>
               <span className="inline-flex items-center gap-1.5 font-semibold text-slate-600 dark:text-slate-300">
-                <span className="size-2 rounded-full bg-slate-400" /> เป็นกลาง {analysis.sentiment.neutral}%
+                เป็นกลาง {analysis.sentiment.neutral}%
               </span>
               <span className="inline-flex items-center gap-1.5 font-semibold text-rose-700 dark:text-rose-400">
-                <span className="size-2 rounded-full bg-rose-500" /> ข้อกังวล {analysis.sentiment.negative}%
+                ข้อกังวล {analysis.sentiment.negative}%
               </span>
             </div>
           </div>
@@ -266,7 +266,6 @@ export default function FormAiInsightsCard({
 
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.7rem] font-semibold', meta.className)}>
-                      <span className={cn('size-1.5 rounded-full', meta.dotClass)} />
                       {meta.label}
                     </span>
                     {theme.tags.map((tag, ti) => (
@@ -283,7 +282,7 @@ export default function FormAiInsightsCard({
                       {theme.quotes.map((quote, qi) => (
                         <blockquote
                           key={qi}
-                          className="border-l-2 border-primary/40 pl-2.5 text-[0.78rem] leading-relaxed text-foreground/85"
+                          className="border-l-2 border-border pl-2.5 text-[0.78rem] leading-relaxed text-foreground/85"
                         >
                           &ldquo;{quote}&rdquo;
                         </blockquote>
@@ -328,7 +327,6 @@ export default function FormAiInsightsCard({
               <ul className="mt-2.5 flex flex-col gap-2 text-[0.83rem] leading-relaxed text-foreground/90">
                 {analysis.highlights.concerns.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-rose-500" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -346,7 +344,6 @@ export default function FormAiInsightsCard({
               <ul className="mt-2.5 flex flex-col gap-2 text-[0.83rem] leading-relaxed text-foreground/90">
                 {analysis.highlights.suggestions.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -431,7 +428,7 @@ export default function FormAiInsightsCard({
               className={cn(
                 'rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors',
                 selectedCategory === 'ALL'
-                  ? 'border-primary bg-primary text-primary-foreground'
+                  ? 'border-transparent bg-primary text-primary-foreground'
                   : 'border-border bg-background text-muted-foreground hover:text-foreground',
               )}
             >
@@ -445,7 +442,7 @@ export default function FormAiInsightsCard({
                 className={cn(
                   'rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors',
                   selectedCategory === cat
-                    ? 'border-primary bg-primary text-primary-foreground'
+                    ? 'border-transparent bg-primary text-primary-foreground'
                     : 'border-border bg-background text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -493,7 +490,6 @@ export default function FormAiInsightsCard({
                         {c.category}
                       </span>
                       <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.68rem] font-semibold', meta.className)}>
-                        <span className={cn('size-1.5 rounded-full', meta.dotClass)} />
                         {meta.label}
                       </span>
                       {c.choiceContext && (

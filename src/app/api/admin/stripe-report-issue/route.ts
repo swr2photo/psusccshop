@@ -2,7 +2,7 @@
 // src/app/api/admin/stripe-report-issue/route.ts
 // Admin API — Create and log a Stripe Support / Diagnostic issue report
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isAdminEmailAsync, getSession } from '@/lib/auth';
 import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
 import { db } from '@/lib/db';

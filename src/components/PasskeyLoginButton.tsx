@@ -83,7 +83,7 @@ export default function PasskeyLoginButton({
       // Success — reload to get session
       onSuccess?.();
       window.location.href = result?.url || '/';
-    } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (err: any)   {
       setLoading(false);
       if (err.name === 'NotAllowedError') {
         // User cancelled the prompt

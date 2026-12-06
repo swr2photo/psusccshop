@@ -72,6 +72,8 @@ type CartLine = {
   size?: string;
   quantity?: number;
   qty?: number;
+  /** Variant products keep the variant id here; stock keys use it (see orders route) */
+  options?: { variantId?: string } | null;
 };
 
 function cartLines(order: any): CartLine[] {
@@ -124,7 +126,8 @@ export async function releaseOrderStock(order: any): Promise<ReleaseStockResult>
   const validLines: Array<{ prodId: string; size: string; qty: number }> = [];
   for (const item of lines) {
     const prodId = String(item.productId || item.id || '').trim();
-    const size = String(item.size || 'FREE').trim() || 'FREE';
+    // Same stock slot the order deducted from: variant id first, then size
+    const size = String(item.options?.variantId || item.size || 'FREE').trim() || 'FREE';
     const qty = Number(item.quantity ?? item.qty ?? 1);
     if (!prodId || !Number.isFinite(qty) || qty <= 0) continue;
     validLines.push({ prodId, size, qty });

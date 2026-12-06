@@ -3,7 +3,7 @@
 // POST { action: 'login-options' } → generate challenge
 // POST { action: 'login-verify', challengeId, assertion } → verify & return token
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
 import {
   generatePasskeyAuthenticationOptions,

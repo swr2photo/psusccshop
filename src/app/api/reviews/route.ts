@@ -110,7 +110,7 @@ async function GETHandler(request: NextRequest) {
         },
       }
     );
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('GET /api/reviews error:', error);
     return await secureJsonResponse({ error: error.message }, { status: 500 });
   }
@@ -167,7 +167,7 @@ export async function POST(request: NextRequest) {
     invalidateCachePrefix('reviews:');
 
     return await secureJsonResponse({ success: true, review: resultData });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('POST /api/reviews error:', error);
     return await secureJsonResponse({ error: error.message }, { status: 500 });
   }
@@ -209,7 +209,7 @@ export async function PUT(request: NextRequest) {
 
     invalidateCachePrefix('reviews:');
     return await secureJsonResponse(updated[0]);
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('PUT /api/reviews error:', error);
     return await secureJsonResponse({ error: error.message }, { status: 500 });
   }
@@ -235,7 +235,7 @@ export async function DELETE(request: NextRequest) {
 
     invalidateCachePrefix('reviews:');
     return await secureJsonResponse({ success: true });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('DELETE /api/reviews error:', error);
     return await secureJsonResponse({ error: error.message }, { status: 500 });
   }

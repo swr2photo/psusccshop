@@ -1,7 +1,7 @@
 // src/app/api/support-chat/[sessionId]/rate/route.ts
 // Customer rates the chat after it's closed
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isResourceOwner, getSession } from '@/lib/auth';
 import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
 import { 

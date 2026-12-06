@@ -226,7 +226,6 @@ function SaleBadge({ state, className }: { state: SaleState; className?: string 
   const s = SALE_STATE[state];
   return (
     <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[0.7rem] font-semibold', s.className, className)}>
-      <span className={cn('size-1.5 rounded-full', s.dot)} />
       {s.label}
     </span>
   );
@@ -287,12 +286,12 @@ function ProductThumb({ product, className }: { product: Product; className?: st
 const ProductCardItem = ({ product, actions }: { product: Product; actions: ProductActions }): JSX.Element => {
   const state = getSaleState(product);
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors hover:border-primary/40">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors hover:border-foreground/20">
       <button type="button" onClick={actions.onEdit} className="relative block aspect-[4/3] w-full overflow-hidden bg-muted text-left">
         <ProductThumb product={product} className={cn('size-full transition-transform duration-300 group-hover:scale-[1.03]', state !== 'selling' && 'opacity-60')} />
-        <SaleBadge state={state} className="absolute top-2.5 left-2.5 bg-background/90 shadow-sm backdrop-blur" />
+        <SaleBadge state={state} className="absolute top-2.5 left-2.5 bg-background shadow-sm" />
         {product.pickup?.enabled ? (
-          <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-0.5 text-[0.7rem] font-medium shadow-sm backdrop-blur">
+          <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-background px-2 py-0.5 text-[0.7rem] font-medium shadow-sm">
             <LocalMall size={11} /> รับหน้าร้าน
           </span>
         ) : null}
@@ -383,7 +382,7 @@ const ProductPickupDialog = ({
             className={cn(
               'flex items-center justify-between rounded-xl p-4',
               pickup.enabled
-                ? 'border border-success/30 bg-success/10'
+                ? 'border border-border bg-success/10'
                 : 'border border-[var(--glass-border)] bg-white/[0.03]'
             )}
           >
@@ -454,13 +453,13 @@ const ProductPickupDialog = ({
                 />
               </div>
 
-              <div className="rounded-xl border border-primary/20 bg-primary/10 p-4">
+              <div className="rounded-xl border border-border bg-primary/10 p-4">
                 <div className="flex items-start gap-3">
                   <Checkbox
                     id="auto-update-orders"
                     checked={autoUpdateOrders}
                     onCheckedChange={(checked) => setAutoUpdateOrders(checked === true)}
-                    className="mt-0.5 border-primary data-[state=checked]:bg-primary"
+                    className="mt-0.5 border-transparent data-[state=checked]:bg-primary"
                   />
                   <div>
                     <Label htmlFor="auto-update-orders" className="cursor-pointer font-semibold">
@@ -907,7 +906,7 @@ const ProductEditDialog = ({
               </section>
 
               {(category === 'CAMP_FEE' || subType === 'CAMP_REGISTRATION') && (
-                <section id="pe-camp" className="scroll-mt-4 space-y-3 rounded-2xl border border-warning/30 bg-warning/10 p-4">
+                <section id="pe-camp" className="scroll-mt-4 space-y-3 rounded-2xl border border-border bg-warning/10 p-4">
                   <p className="flex items-center gap-2 text-sm font-bold text-warning">
                     <Tent size={16} /> ข้อมูลค่าย
                   </p>
@@ -959,7 +958,7 @@ const ProductEditDialog = ({
               )}
 
               {(category === 'EVENT' || subType === 'EVENT_TICKET') && (
-                <section id="pe-event" className="scroll-mt-4 space-y-3 rounded-2xl border border-primary/30 bg-primary/10 p-4">
+                <section id="pe-event" className="scroll-mt-4 space-y-3 rounded-2xl border border-border bg-primary/10 p-4">
                   <p className="flex items-center gap-2 text-sm font-bold text-primary">
                     <Ticket size={16} /> ข้อมูลอีเวนต์
                   </p>
@@ -1081,7 +1080,7 @@ const ProductEditDialog = ({
                           variant="outline"
                           className={cn(
                             'cursor-pointer font-bold',
-                            product.sizePricing?.[size] && 'border-primary/40 bg-primary/15'
+                            product.sizePricing?.[size] && 'border-border bg-primary/15'
                           )}
                           onClick={() => handleSizePriceChange(size, product.basePrice || 0)}
                         >
@@ -1176,7 +1175,7 @@ const ProductEditDialog = ({
                 )}
 
               {needsVariants() && (
-                <section id="pe-variants" className="scroll-mt-4 space-y-3 rounded-2xl border border-primary/30 bg-primary/10 p-4">
+                <section id="pe-variants" className="scroll-mt-4 space-y-3 rounded-2xl border border-border bg-primary/10 p-4">
                   <p className="flex items-center gap-2 text-sm font-bold text-primary">
                     <Palette size={16} /> ตัวเลือกสินค้า (Variants)
                   </p>
@@ -1291,7 +1290,7 @@ const ProductEditDialog = ({
                             key={preset.name}
                             variant="outline"
                             className={cn(
-                              'cursor-pointer border-dashed border-primary/50 text-primary',
+                              'cursor-pointer border-dashed border-border text-primary',
                               exists && 'opacity-50'
                             )}
                             onClick={() => {
@@ -1399,7 +1398,7 @@ const ProductEditDialog = ({
                   className="flex items-center gap-3 rounded-lg p-3"
                   style={{
                     backgroundColor: `${schedulePreview.color}15`,
-                    border: `1px solid ${schedulePreview.color}30`,
+                    border: '1px solid var(--border)',
                   }}
                 >
                   <span style={{ color: schedulePreview.color }}>{schedulePreview.icon}</span>
@@ -1450,14 +1449,14 @@ const ProductEditDialog = ({
                         className={cn(
                           'relative overflow-hidden rounded-xl border',
                           isCover
-                            ? 'border-primary ring-2 ring-primary/35'
+                            ? 'border-border ring-2 ring-border'
                             : 'border-[var(--glass-border)]'
                         )}
                       >
                         {isCover && (
                           <Badge className="absolute left-1.5 top-1.5 z-10 bg-primary">รูปปก</Badge>
                         )}
-                        <img src={img} alt={`product-${idx}`} className="block h-[140px] w-full object-cover" />
+                        <img loading="lazy" decoding="async" src={img} alt={`product-${idx}`} className="block h-[140px] w-full object-cover" />
                         <div className="absolute inset-0 flex flex-col justify-end gap-1 bg-gradient-to-t from-black/70 to-transparent p-2">
                           <Button
                             size="sm"
@@ -1483,7 +1482,7 @@ const ProductEditDialog = ({
 
               {(category === 'APPAREL' ||
                 (!productAny.category && product.type !== 'OTHER')) && (
-                <section id="pe-patterns" className="scroll-mt-4 space-y-3 rounded-2xl border border-primary/30 bg-primary/10 p-4">
+                <section id="pe-patterns" className="scroll-mt-4 space-y-3 rounded-2xl border border-border bg-primary/10 p-4">
                   <p className="flex items-center gap-2 text-sm font-bold text-primary">
                     <Palette size={16} /> ลายเสื้อ (Patterns)
                   </p>
@@ -1503,7 +1502,7 @@ const ProductEditDialog = ({
                             className={cn(
                               'grid grid-cols-1 items-center gap-2 rounded-lg border bg-[var(--glass-bg)] p-3 sm:grid-cols-[140px_1fr_auto]',
                               isPatternCover
-                                ? 'border-primary ring-2 ring-primary/35'
+                                ? 'border-border ring-2 ring-border'
                                 : 'border-[var(--glass-border)]'
                             )}
                           >
@@ -1712,7 +1711,7 @@ const ProductEditDialog = ({
                       style={{
                         backgroundColor: tag.bgColor || `${tag.color}20`,
                         color: tag.color,
-                        border: `1px solid ${tag.color}40`,
+                        border: '1px solid var(--border)',
                       }}
                       className="gap-1"
                     >
@@ -1795,7 +1794,7 @@ const ProductEditDialog = ({
                           key={preset.text}
                           variant="outline"
                           className={cn('cursor-pointer border-dashed', isAdded && 'opacity-50')}
-                          style={{ color: preset.color, borderColor: `${preset.color}60` }}
+                          style={{ color: preset.color, borderColor: 'var(--border)' }}
                           onClick={() => {
                             if (isAdded) return;
                             onChange({
@@ -1832,7 +1831,7 @@ const ProductEditDialog = ({
 
             <aside className="order-first flex flex-col gap-4 lg:order-none lg:sticky lg:top-0 lg:self-start">
               {triedSave && issues.length > 0 ? (
-                <div className="rounded-2xl border border-destructive/40 bg-destructive/5 p-4 text-sm">
+                <div className="rounded-2xl border border-border bg-destructive/5 p-4 text-sm">
                   <p className="mb-1.5 font-semibold text-destructive">ยังบันทึกไม่ได้</p>
                   <ul className="list-disc space-y-0.5 pl-5 text-xs text-destructive">
                     {issues.map((m) => (
@@ -2295,7 +2294,7 @@ export function ProductsView({
                     active ? 'border-foreground bg-foreground text-background' : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground',
                   )}
                 >
-                  {t.key !== 'ALL' ? <span className={cn('size-1.5 rounded-full', SALE_STATE[t.key].dot)} /> : null}
+                  
                   {t.label}
                   <span className={cn('rounded-full px-1.5 text-[0.65rem] font-semibold tabular-nums', active ? 'bg-background/20' : 'bg-muted')}>
                     {t.count}

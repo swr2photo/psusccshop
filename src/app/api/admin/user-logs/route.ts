@@ -89,7 +89,7 @@ export async function GET(request: NextRequest) {
 
     return await secureJsonResponse({ logs, stats });
 
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[UserLogs API] Error:', error);
     return await secureJsonResponse({ error: error.message }, { status: 500 });
   }
@@ -128,7 +128,7 @@ export async function POST(request: NextRequest) {
 
     return await secureJsonResponse({ success: true });
 
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[UserLogs API] Error:', error);
     return await secureJsonResponse({ error: error.message }, { status: 500 });
   }

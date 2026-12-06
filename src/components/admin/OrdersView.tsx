@@ -23,6 +23,7 @@ import {
   Search,
   Store,
   Trash2,
+  Loader2,
   Truck,
   X,
 } from 'lucide-react';
@@ -128,6 +129,10 @@ export interface OrdersViewProps<O extends OrdersViewOrder> {
   onSelectAll: (refs: string[]) => void;
   onClearSelection: () => void;
   onBatchUpdate: () => void;
+  /** Permanently delete every selected order (asks for confirmation upstream) */
+  onBatchDelete?: () => void;
+  /** e.g. "กำลังลบ 3/10" while a bulk delete runs; disables the bulk bar */
+  batchDeleteProgress?: string | null;
 
   expanded: Set<string>;
   onToggleExpand: (ref: string) => void;
@@ -219,7 +224,6 @@ function StatusSelect({
           const t = STATUS_THEME[normalizeStatus(s)] || STATUS_THEME.PENDING;
           return (
             <SelectItem key={s} value={s} className="text-xs">
-              <span className="size-1.5 rounded-full" style={{ backgroundColor: t.text }} />
               {labels[s] || s}
             </SelectItem>
           );
@@ -248,19 +252,16 @@ function OrderRow<O extends OrdersViewOrder>({
   const { isPickup, label: shipLabel } = shippingInfo(order);
   const slip = hasSlip(order);
   const statusKey = props.normalizeStatus(order.status);
-  const theme = STATUS_THEME[statusKey] || STATUS_THEME.PENDING;
 
   return (
     <li
       className={cn(
-        'group/row relative transition-colors',
-        isSelected ? 'bg-primary/[0.06]' : 'hover:bg-muted/40',
+        // Each order is its own card — easy to pick out and select individually
+        'group/row relative overflow-hidden rounded-xl border bg-card transition-colors',
+        isSelected ? 'border-foreground/30 bg-primary/[0.04]' : 'border-border hover:border-foreground/20',
         isProcessing && 'pointer-events-none opacity-60',
       )}
     >
-      {/* status accent */}
-      <span className="absolute inset-y-0 left-0 w-[3px]" style={{ backgroundColor: theme.text }} aria-hidden />
-
       <div
         role="button"
         tabIndex={0}
@@ -328,7 +329,7 @@ function OrderRow<O extends OrdersViewOrder>({
                 e.stopPropagation();
                 props.onViewSlip(order);
               }}
-              className="inline-flex !min-h-0 !min-w-0 items-center gap-1 rounded-md border border-success/30 px-2 py-0.5 text-[0.7rem] font-semibold text-success transition-colors hover:bg-success/10 dark:text-success"
+              className="inline-flex !min-h-0 !min-w-0 items-center gap-1 rounded-md border border-border px-2 py-0.5 text-[0.7rem] font-semibold text-success transition-colors hover:bg-success/10 dark:text-success"
             >
               <ImageIcon className="size-3" /> ดูสลิป
             </button>
@@ -428,7 +429,7 @@ function OrderRow<O extends OrdersViewOrder>({
                     <li key={item.id || idx} className="flex items-center gap-2.5 rounded-lg bg-card p-2 ring-1 ring-border">
                       {img ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={img} alt="" className="size-9 shrink-0 rounded-md object-cover" />
+                        <img loading="lazy" decoding="async" src={img} alt="" className="size-9 shrink-0 rounded-md object-cover" />
                       ) : (
                         <span className="grid size-9 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground">
                           <Package className="size-4" />
@@ -524,6 +525,8 @@ export function OrdersView<O extends OrdersViewOrder>(props: OrdersViewProps<O>)
     onSelectAll,
     onClearSelection,
     onBatchUpdate,
+    onBatchDelete,
+    batchDeleteProgress,
     sheetUrl,
     hasSheet,
     sheetSyncing,
@@ -659,7 +662,7 @@ export function OrdersView<O extends OrdersViewOrder>(props: OrdersViewProps<O>)
                           : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground',
                       )}
                     >
-                      {t ? <span className="size-1.5 rounded-full" style={{ backgroundColor: t.text }} /> : null}
+                      
                       {status === 'ALL' ? 'ทั้งหมด' : statusLabels[status] || status}
                       <span
                         className={cn(
@@ -717,7 +720,7 @@ export function OrdersView<O extends OrdersViewOrder>(props: OrdersViewProps<O>)
               description={hasFilters ? 'ลองเปลี่ยนตัวกรองหรือคำค้นหา' : 'ยังไม่มีออเดอร์ในร้านนี้'}
             />
           ) : (
-            <ul className="divide-y divide-border">
+            <ul className="flex flex-col gap-2 bg-muted/30 p-2 sm:gap-2.5 sm:p-3">
               {orders.map((order) => (
                 <OrderRow key={order.ref} order={order} products={products} props={props} />
               ))}
@@ -746,15 +749,30 @@ export function OrdersView<O extends OrdersViewOrder>(props: OrdersViewProps<O>)
         {someSelected ? (
           <div className="pointer-events-none fixed inset-x-0 bottom-20 z-30 flex justify-center px-3 md:bottom-6">
             <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-border bg-popover py-1.5 pr-1.5 pl-4 text-sm shadow-lg">
-              <span className="font-medium">เลือก {selected.size} รายการ</span>
-              <Button size="sm" className="rounded-full" onClick={onBatchUpdate}>
+              <span className="font-medium whitespace-nowrap">
+                {batchDeleteProgress ?? `เลือก ${selected.size} รายการ`}
+              </span>
+              <Button size="sm" className="rounded-full" onClick={onBatchUpdate} disabled={Boolean(batchDeleteProgress)}>
                 เปลี่ยนสถานะ
               </Button>
+              {onBatchDelete ? (
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  className="rounded-full"
+                  onClick={onBatchDelete}
+                  disabled={Boolean(batchDeleteProgress)}
+                >
+                  {batchDeleteProgress ? <Loader2 className="animate-spin" /> : <Trash2 />}
+                  ลบ
+                </Button>
+              ) : null}
               <Button
                 size="icon-sm"
                 variant="ghost"
                 className="rounded-full"
                 onClick={onClearSelection}
+                disabled={Boolean(batchDeleteProgress)}
                 aria-label="ยกเลิกการเลือก"
               >
                 <X />

@@ -165,7 +165,7 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
     }
 
     return await secureJsonResponse({ status: 'success', message: 'อัพเดทสำเร็จ' });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[shop-config] PUT error:', error);
     return await secureJsonResponse({ status: 'error', message: error?.message || 'เกิดข้อผิดพลาด' }, { status: 500 });
   }

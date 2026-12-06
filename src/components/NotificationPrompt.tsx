@@ -383,15 +383,6 @@ export default function NotificationPrompt() {
     }
   };
 
-  const getGradient = (): string => {
-    switch (promptMode) {
-      case 'ios-guide': return 'linear-gradient(135deg, #5ac8fa 0%, #34c759 100%)';
-      case 'denied': return 'linear-gradient(135deg, #ff9f0a 0%, #ff453a 100%)';
-      case 'unsupported': return 'linear-gradient(135deg, #8e8e93 0%, #636366 100%)';
-      default: return 'linear-gradient(135deg, #0071e3 0%, #5ac8fa 100%)';
-    }
-  };
-
   const palette = getNotificationPalette(getNotificationModeTone(promptMode));
 
   return (
@@ -405,39 +396,18 @@ export default function NotificationPrompt() {
           maxWidth: { sm: 380 },
           zIndex: 1199,
           borderRadius: 3,
-          border: `1px solid ${palette.ring}`,
-          boxShadow: palette.glow,
+          // Plain card: neutral hairline, solid surface — no colored ring, top bar, glow or blur
+          border: '1px solid var(--border)',
+          boxShadow: '0 8px 24px rgba(0,0,0,0.08)',
           p: 2,
           display: 'flex',
           alignItems: 'flex-start',
           gap: 1.5,
-          background: palette.shell,
-          backdropFilter: 'blur(24px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+          background: 'var(--surface)',
           overflow: 'hidden',
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <Box
-          aria-hidden
-          sx={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 100%)',
-            pointerEvents: 'none',
-          }}
-        />
-        <Box
-          aria-hidden
-          sx={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 3,
-            background: getGradient(),
-          }}
-        />
         <Box
           sx={{
             mt: 0.25,
@@ -472,7 +442,7 @@ export default function NotificationPrompt() {
                   background: palette.accent,
                   fontWeight: 600,
                   '&:hover': { background: palette.accent },
-                  boxShadow: `0 10px 24px ${palette.accentSoft}`,
+                  boxShadow: 'none',
                 }}
               >
                 {loading ? t.notification.enabling : t.notification.enableNotification}
@@ -492,7 +462,7 @@ export default function NotificationPrompt() {
                   background: palette.accent,
                   fontWeight: 600,
                   '&:hover': { background: palette.accent },
-                  boxShadow: `0 10px 24px ${palette.accentSoft}`,
+                  boxShadow: 'none',
                 }}
               >
                 {t.notification.retry}
@@ -522,10 +492,7 @@ export default function NotificationPrompt() {
             mr: -0.5,
             position: 'relative',
             zIndex: 1,
-            background: 'rgba(255,255,255,0.16)',
-            border: '1px solid rgba(255,255,255,0.22)',
-            backdropFilter: 'blur(18px)',
-            '&:hover': { background: 'rgba(255,255,255,0.22)' },
+            '&:hover': { background: 'var(--surface-2)' },
           }}
         >
           <CloseIcon size={16} />

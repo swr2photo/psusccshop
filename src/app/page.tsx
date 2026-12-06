@@ -3,118 +3,22 @@
 
 import { apiFetch } from '@/lib/api-client';
 import React from 'react';
-import { createPortal } from 'react-dom';
 import { useLiveStreamContext } from '@/context/LiveStreamProvider';
 import { preloadImages } from '@/components/OptimizedImage';
 import ProductImage from '@/components/storefront/ProductImage';
-import { MessageCircle as ChatIcon, Store as StorefrontIcon, Wallet as AccountBalanceWalletOutlinedIcon, HelpCircle as HelpOutlineOutlinedIcon, Image as ImageOutlinedIcon, User as PersonOutlineIcon, BadgeCheck as VerifiedIcon, BookOpen as MenuBookOutlinedIcon, Hand as WavingHandIcon, Reply as ReplyIcon, Pencil as EditIcon, ClipboardList as ClipboardListIcon, Tag as TagIcon, ChevronUp, ChevronDown } from 'lucide-react';
+import { MessageCircle as ChatIcon, Store as StorefrontIcon } from 'lucide-react';
 
 import MobileBottomNav from '@/components/MobileBottomNav';
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useSession, signIn } from 'next-auth/react';
 import { signOutUser } from '@/lib/sign-out-client';
 import { QRCodeSVG } from 'qrcode.react';
-import {
-  Alert,
-  Avatar,
-  Backdrop,
-  Badge,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  CardMedia,
-  Chip,
-  CircularProgress,
-  Container,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  Drawer,
-  Collapse,
-  IconButton,
-  InputAdornment,
-  LinearProgress,
-  Paper,
-  Skeleton,
-  Snackbar,
-  Slide,
-  TextField,
-  FormControlLabel,
-  Switch,
-  Typography,
-  Popover,
-} from '@mui/material';
+import { Avatar, Backdrop, Badge, Box, Button, Chip, CircularProgress, Container, Dialog, DialogActions, DialogContent, DialogTitle, Divider, Drawer, IconButton, InputAdornment, Slide, TextField, FormControlLabel, Switch, Typography, Popover } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import Grid from '@mui/material/Grid';
-import {
-  AlertTriangle,
-  CheckCircle2,
-  AlertCircle,
-  Info,
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  Expand,
-  History,
-  Home,
-  LogIn,
-  LogOut,
-  Menu,
-  Megaphone,
-  Minus,
-  Package,
-  Plus,
-  Ruler,
-  ShoppingCart,
-  Store,
-  Tag,
-  User,
-  X,
-  Zap,
-  Search,
-  Edit,
-  Check,
-  MapPin,
-  Clock,
-  CheckCircle,
-  XCircle,
-  ArrowLeftRight,
-  TriangleAlert,
-  Headphones,
-  Bot,
-  HandMetal,
-  Settings,
-  Globe,
-  Sun,
-  Moon,
-  Share2,
-  Link2,
-  Percent,
-  Ticket,
-  Heart,
-  ArrowUpDown,
-  Star,
-  ThumbsUp,
-  Filter,
-  Download,
-  FileText,
-  Users,
-  Bell,
-  BellOff,
-  Eye,
-  BarChart3,
-  TrendingUp,
-  Radio,
-  ExternalLink,
-} from 'lucide-react';
+import { AlertTriangle, ChevronLeft, ChevronRight, History, Home, LogOut, Minus, Package, Plus, Ruler, ShoppingCart, Store, Tag, User, X, Zap, Search, MapPin, Clock, ArrowLeftRight, TriangleAlert, Headphones, Bot, HandMetal, Settings, Globe, Sun, Moon, Share2, Heart, Star, Users, Eye, ExternalLink } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { useNotification } from '@/components/NotificationContext';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import EventBanner, { type ShopEvent } from '@/components/EventBanner';
 import Footer from '@/components/Footer';
@@ -124,16 +28,12 @@ import HomeTrustStrip from '@/components/HomeTrustStrip';
 import { FLAGSHIP_PRODUCTS, getFlagshipSlugForProduct, getMergedFlagshipConfig } from '@/lib/flagship/config';
 import { flushFlagshipCartQueue } from '@/lib/flagship/cart-bridge';
 import { useCartStore } from '@/store/cartStore';
-import TurnstileWidget from '@/components/TurnstileWidget';
-import { ShopStatusBanner, getProductStatus, getShopStatus, getProductUnavailableToast, SHOP_STATUS_CONFIG, type ShopStatusType } from '@/components/ShopStatusCard';
+import { ShopStatusBanner, getProductStatus, getShopStatus, getProductUnavailableToast, type ShopStatusType } from '@/components/ShopStatusCard';
 import ServerStatusBanner from '@/components/ServerStatusBanner';
 import type { SavedAddress } from '@/components/ProfileModal';
 import { useTheme } from '@mui/material';
 import { formatFriendlyError } from '@/utils/error';
 import { toast as globalToast } from '@/components/ui/toast';
-import { useHomePageCatalog } from '@/hooks/useHomePageCatalog';
-import { useHomePageDialogs } from '@/hooks/useHomePageDialogs';
-import { ProductGridSection } from '@/components/storefront/ProductGridSection';
 
 // ==================== DYNAMIC IMPORTS (Code Splitting) ====================
 // Heavy components loaded on-demand to reduce initial bundle size
@@ -167,23 +67,7 @@ const TAG_TRANSLATIONS_TH_TO_EN: Record<string, string> = {
 import ShopLoadingShell from '@/components/ShopLoadingShell';
 import ThemeToggle from '@/components/ThemeToggle';
 import LanguageToggle from '@/components/LanguageToggle';
-import { 
-  Product, 
-  ShopConfig, 
-  SIZES, 
-  CATEGORY_LABELS as CONFIG_CATEGORY_LABELS, 
-  CATEGORY_ICONS as CONFIG_CATEGORY_ICONS,
-  getCategoryLabel,
-  getSubTypeLabel,
-  getCategoryIcon,
-  getProductName,
-  getProductDescription,
-  getProductSortTime,
-  sortProductsNewestFirst,
-  DEFAULT_SHIRT_NAME,
-  getProductShirtNameConfig,
-  type ShirtNameConfig,
-} from '@/lib/config';
+import { Product, ShopConfig, SIZES, CATEGORY_LABELS as CONFIG_CATEGORY_LABELS, CATEGORY_ICONS as CONFIG_CATEGORY_ICONS, getCategoryLabel, getCategoryIcon, getProductName, getProductDescription, getProductSortTime, sortProductsNewestFirst, DEFAULT_SHIRT_NAME, getProductShirtNameConfig, type ShirtNameConfig } from '@/lib/config';
 import { productMatchesSearch, rankProductSearch } from '@/lib/product-search';
 import { ShippingConfig } from '@/lib/shipping';
 import { useRealtimeOrdersByEmail } from '@/hooks/useRealtimeOrders';
@@ -659,6 +543,201 @@ function getProductLink(product: Product): string {
   return `${typeof window !== 'undefined' ? window.location.origin : ''}/?p=${encodeURIComponent(product.id)}`;
 }
 
+/** Toasts use no component state — module level keeps one stable identity for hooks. */
+function showToast(type: ToastSeverity, message: string) {
+  const friendlyMessage = formatFriendlyError(message);
+  globalToast.add({
+    type,
+    title: friendlyMessage,
+    timeout: type === 'error' ? 4800 : 3200,
+  });
+}
+
+// ==================== DEV MODE TEST PRODUCTS (module level) ====================
+const NO_PRODUCTS: Product[] = [];
+const DEV_TEST_PRODUCTS: Product[] = [
+  // เสื้อผ้า - APPAREL
+  {
+    id: 'dev-jersey-1',
+    name: '[DEV] เสื้อกีฬา SCC 2026',
+    nameEn: '[DEV] SCC Jersey 2026',
+    description: 'เสื้อกีฬารุ่นใหม่ล่าสุด\nเนื้อผ้า Cool Elite\nระบายอากาศดี',
+    descriptionEn: 'Latest jersey model\nCool Elite fabric\nGreat breathability',
+    category: 'APPAREL',
+    subType: 'JERSEY',
+    type: 'JERSEY',
+    basePrice: 350,
+    sizePricing: { 'S': 350, 'M': 350, 'L': 350, 'XL': 370, '2XL': 390 },
+    sizeChart: {
+      S: { chest: 36, length: 25 },
+      M: { chest: 38, length: 26 },
+      L: { chest: 40, length: 27 },
+      XL: { chest: 42, length: 28 },
+      '2XL': { chest: 44, length: 29 },
+      FREE: { chest: 42, length: 28 },
+      'ฟรีไซส์': { chest: 42, length: 28 },
+    },
+    isActive: true,
+    options: { hasCustomName: true, hasCustomNumber: true, hasLongSleeve: true, longSleevePrice: 50 },
+    images: ['https://placehold.co/400x400/6366f1/white?text=Jersey+SCC'],
+    coverImage: 'https://placehold.co/400x400/6366f1/white?text=Jersey+SCC',
+  },
+  {
+    id: 'dev-crew-1',
+    name: '[DEV] เสื้อ Crew Neck รุ่น Classic',
+    nameEn: '[DEV] Crew Neck Classic',
+    description: 'เสื้อ Crew Neck สไตล์คลาสสิค',
+    descriptionEn: 'Classic style Crew Neck',
+    category: 'APPAREL',
+    subType: 'CREW',
+    type: 'CREW',
+    basePrice: 299,
+    sizePricing: { 'S': 299, 'M': 299, 'L': 299, 'XL': 319 },
+    isActive: true,
+    options: { hasCustomName: true, hasCustomNumber: false, hasLongSleeve: false },
+    images: ['https://placehold.co/400x400/10b981/white?text=Crew+Neck'],
+  },
+  // ของที่ระลึก - MERCHANDISE (with variants)
+  {
+    id: 'dev-merch-1',
+    name: '[DEV] แก้วน้ำ SCC Limited',
+    nameEn: '[DEV] SCC Limited Tumbler',
+    description: 'แก้วน้ำเก็บความเย็น 24 ชม.\nขนาด 600ml',
+    descriptionEn: 'Insulated tumbler, keeps cold 24 hrs\n600ml capacity',
+    category: 'MERCHANDISE',
+    subType: 'MUG',
+    type: 'OTHER',
+    basePrice: 250,
+    isActive: true,
+    variants: [
+      { id: 'var-black', name: 'สีดำ', price: 250, stock: 50, isActive: true },
+      { id: 'var-white', name: 'สีขาว', price: 250, stock: 30, isActive: true },
+      { id: 'var-blue', name: 'สีน้ำเงิน', price: 280, stock: 20, isActive: true },
+      { id: 'var-gold', name: 'สีทอง (Limited)', price: 350, stock: 5, isActive: true },
+    ],
+    images: ['https://placehold.co/400x400/f59e0b/white?text=Mug+Limited'],
+  },
+  {
+    id: 'dev-merch-2',
+    name: '[DEV] พวงกุญแจ SCC',
+    nameEn: '[DEV] SCC Keychain',
+    description: 'พวงกุญแจโลหะ พร้อมสายคล้อง',
+    descriptionEn: 'Metal keychain with lanyard',
+    category: 'MERCHANDISE',
+    subType: 'KEYCHAIN',
+    type: 'OTHER',
+    basePrice: 79,
+    isActive: true,
+    variants: [
+      { id: 'var-silver', name: 'สีเงิน', price: 79, stock: 100, isActive: true },
+      { id: 'var-rose-gold', name: 'สี Rose Gold', price: 99, stock: 50, isActive: true },
+    ],
+    images: ['https://placehold.co/400x400/ec4899/white?text=Keychain'],
+  },
+  {
+    id: 'dev-merch-3',
+    name: '[DEV] สติกเกอร์ SCC Set',
+    nameEn: '[DEV] SCC Sticker Set',
+    description: 'เซ็ตสติกเกอร์ 10 ชิ้น\nกันน้ำ กันแดด',
+    descriptionEn: '10-piece sticker set\nWaterproof & UV resistant',
+    category: 'MERCHANDISE',
+    subType: 'STICKER',
+    type: 'OTHER',
+    basePrice: 50,
+    isActive: true,
+    images: ['https://placehold.co/400x400/8b5cf6/white?text=Sticker+Set'],
+  },
+  // ค่าสมัครค่าย - CAMP_FEE
+  {
+    id: 'dev-camp-1',
+    name: '[DEV] ค่ายอาสา SCC รุ่น 15',
+    nameEn: '[DEV] SCC Volunteer Camp #15',
+    description: 'ค่ายอาสาพัฒนาชุมชน\nรวมอาหาร ที่พัก และเสื้อค่าย',
+    descriptionEn: 'Community volunteer camp\nIncludes meals, lodging & camp shirt',
+    category: 'CAMP_FEE',
+    subType: 'CAMP_REGISTRATION',
+    type: 'OTHER',
+    basePrice: 1500,
+    isActive: true,
+    campInfo: {
+      campName: 'ค่ายอาสา SCC รุ่น 15',
+      campDate: '2026-03-15',
+      location: 'โรงเรียนบ้านห้วยน้ำใส จ.พังงา',
+      organizer: 'ชมรม SCC',
+      maxParticipants: 50,
+      currentParticipants: 32,
+      requirements: 'นิสิตชั้นปี 1-4',
+    },
+    variants: [
+      { id: 'var-full', name: 'สมาชิกเต็มรูปแบบ', price: 1500, stock: 18, isActive: true },
+      { id: 'var-day', name: 'สมาชิกรายวัน', price: 500, stock: 10, isActive: true },
+      { id: 'var-staff', name: 'ทีมงาน (ไม่มีค่าใช้จ่าย)', price: 0, stock: 5, isActive: true },
+    ],
+    images: ['https://placehold.co/400x400/22c55e/white?text=Camp+15'],
+  },
+  // กิจกรรม - EVENT
+  {
+    id: 'dev-event-1',
+    name: '[DEV] บัตรงาน SCC Night',
+    nameEn: '[DEV] SCC Night Ticket',
+    description: 'งานเลี้ยงสังสรรค์ประจำปี\nรวมอาหารและเครื่องดื่ม',
+    descriptionEn: 'Annual party\nIncludes food and drinks',
+    category: 'EVENT',
+    subType: 'EVENT_TICKET',
+    type: 'OTHER',
+    basePrice: 200,
+    isActive: true,
+    eventInfo: {
+      eventName: 'SCC Night 2026',
+      eventDate: '2026-04-20T18:00',
+      venue: 'หอประชุมใหญ่ มหาวิทยาลัย',
+      organizer: 'สโมสรนิสิต SCC',
+    },
+    variants: [
+      { id: 'var-standard', name: 'บัตรทั่วไป', price: 200, stock: 100, isActive: true },
+      { id: 'var-vip', name: 'บัตร VIP (โต๊ะหน้า)', price: 500, stock: 20, isActive: true },
+      { id: 'var-couple', name: 'บัตรคู่ (2 ที่นั่ง)', price: 350, stock: 30, isActive: true },
+    ],
+    images: ['https://placehold.co/400x400/ef4444/white?text=SCC+Night'],
+  },
+  // หมวดหมู่กำหนดเอง - Custom Category
+  {
+    id: 'dev-custom-1',
+    name: '[DEV] อุปกรณ์กีฬา SCC',
+    nameEn: '[DEV] SCC Sports Equipment',
+    description: 'ลูกฟุตบอล มาตรฐาน FIFA',
+    descriptionEn: 'FIFA standard football',
+    category: 'อุปกรณ์กีฬา', // Custom category
+    subType: 'ลูกฟุตบอล', // Custom subType
+    type: 'OTHER',
+    basePrice: 890,
+    isActive: true,
+    variants: [
+      { id: 'var-size5', name: 'ขนาด 5 (มาตรฐาน)', price: 890, stock: 15, isActive: true },
+      { id: 'var-size4', name: 'ขนาด 4 (เยาวชน)', price: 690, stock: 10, isActive: true },
+    ],
+    images: ['https://placehold.co/400x400/3b82f6/white?text=Football'],
+  },
+  {
+    id: 'dev-custom-2',
+    name: '[DEV] กระเป๋า SCC Bag',
+    nameEn: '[DEV] SCC Bag',
+    description: 'กระเป๋าสะพายข้าง\nกันน้ำ ทนทาน',
+    descriptionEn: 'Crossbody bag\nWaterproof & durable',
+    category: 'กระเป๋า', // Custom category
+    subType: 'กระเป๋าสะพายข้าง', // Custom subType
+    type: 'OTHER',
+    basePrice: 450,
+    isActive: true,
+    variants: [
+      { id: 'var-small', name: 'ขนาดเล็ก', price: 350, stock: 25, isActive: true },
+      { id: 'var-medium', name: 'ขนาดกลาง', price: 450, stock: 20, isActive: true },
+      { id: 'var-large', name: 'ขนาดใหญ่', price: 550, stock: 15, isActive: true },
+    ],
+    images: ['https://placehold.co/400x400/06b6d4/white?text=SCC+Bag'],
+  },
+];
+
 export default function HomePage() {
   const now = useMinuteClock(); // minute-precision: avoids re-rendering the whole page every 5s
   const { data: session, status } = useSession();
@@ -694,188 +773,9 @@ export default function HomePage() {
   
   // ==================== DEV MODE TEST PRODUCTS ====================
   const isDev = process.env.NODE_ENV === 'development';
-  const devTestProducts: Product[] = isDev ? [
-    // เสื้อผ้า - APPAREL
-    {
-      id: 'dev-jersey-1',
-      name: '[DEV] เสื้อกีฬา SCC 2026',
-      nameEn: '[DEV] SCC Jersey 2026',
-      description: 'เสื้อกีฬารุ่นใหม่ล่าสุด\nเนื้อผ้า Cool Elite\nระบายอากาศดี',
-      descriptionEn: 'Latest jersey model\nCool Elite fabric\nGreat breathability',
-      category: 'APPAREL',
-      subType: 'JERSEY',
-      type: 'JERSEY',
-      basePrice: 350,
-      sizePricing: { 'S': 350, 'M': 350, 'L': 350, 'XL': 370, '2XL': 390 },
-      sizeChart: {
-        S: { chest: 36, length: 25 },
-        M: { chest: 38, length: 26 },
-        L: { chest: 40, length: 27 },
-        XL: { chest: 42, length: 28 },
-        '2XL': { chest: 44, length: 29 },
-        FREE: { chest: 42, length: 28 },
-        'ฟรีไซส์': { chest: 42, length: 28 },
-      },
-      isActive: true,
-      options: { hasCustomName: true, hasCustomNumber: true, hasLongSleeve: true, longSleevePrice: 50 },
-      images: ['https://placehold.co/400x400/6366f1/white?text=Jersey+SCC'],
-      coverImage: 'https://placehold.co/400x400/6366f1/white?text=Jersey+SCC',
-    },
-    {
-      id: 'dev-crew-1',
-      name: '[DEV] เสื้อ Crew Neck รุ่น Classic',
-      nameEn: '[DEV] Crew Neck Classic',
-      description: 'เสื้อ Crew Neck สไตล์คลาสสิค',
-      descriptionEn: 'Classic style Crew Neck',
-      category: 'APPAREL',
-      subType: 'CREW',
-      type: 'CREW',
-      basePrice: 299,
-      sizePricing: { 'S': 299, 'M': 299, 'L': 299, 'XL': 319 },
-      isActive: true,
-      options: { hasCustomName: true, hasCustomNumber: false, hasLongSleeve: false },
-      images: ['https://placehold.co/400x400/10b981/white?text=Crew+Neck'],
-    },
-    // ของที่ระลึก - MERCHANDISE (with variants)
-    {
-      id: 'dev-merch-1',
-      name: '[DEV] แก้วน้ำ SCC Limited',
-      nameEn: '[DEV] SCC Limited Tumbler',
-      description: 'แก้วน้ำเก็บความเย็น 24 ชม.\nขนาด 600ml',
-      descriptionEn: 'Insulated tumbler, keeps cold 24 hrs\n600ml capacity',
-      category: 'MERCHANDISE',
-      subType: 'MUG',
-      type: 'OTHER',
-      basePrice: 250,
-      isActive: true,
-      variants: [
-        { id: 'var-black', name: 'สีดำ', price: 250, stock: 50, isActive: true },
-        { id: 'var-white', name: 'สีขาว', price: 250, stock: 30, isActive: true },
-        { id: 'var-blue', name: 'สีน้ำเงิน', price: 280, stock: 20, isActive: true },
-        { id: 'var-gold', name: 'สีทอง (Limited)', price: 350, stock: 5, isActive: true },
-      ],
-      images: ['https://placehold.co/400x400/f59e0b/white?text=Mug+Limited'],
-    },
-    {
-      id: 'dev-merch-2',
-      name: '[DEV] พวงกุญแจ SCC',
-      nameEn: '[DEV] SCC Keychain',
-      description: 'พวงกุญแจโลหะ พร้อมสายคล้อง',
-      descriptionEn: 'Metal keychain with lanyard',
-      category: 'MERCHANDISE',
-      subType: 'KEYCHAIN',
-      type: 'OTHER',
-      basePrice: 79,
-      isActive: true,
-      variants: [
-        { id: 'var-silver', name: 'สีเงิน', price: 79, stock: 100, isActive: true },
-        { id: 'var-rose-gold', name: 'สี Rose Gold', price: 99, stock: 50, isActive: true },
-      ],
-      images: ['https://placehold.co/400x400/ec4899/white?text=Keychain'],
-    },
-    {
-      id: 'dev-merch-3',
-      name: '[DEV] สติกเกอร์ SCC Set',
-      nameEn: '[DEV] SCC Sticker Set',
-      description: 'เซ็ตสติกเกอร์ 10 ชิ้น\nกันน้ำ กันแดด',
-      descriptionEn: '10-piece sticker set\nWaterproof & UV resistant',
-      category: 'MERCHANDISE',
-      subType: 'STICKER',
-      type: 'OTHER',
-      basePrice: 50,
-      isActive: true,
-      images: ['https://placehold.co/400x400/8b5cf6/white?text=Sticker+Set'],
-    },
-    // ค่าสมัครค่าย - CAMP_FEE
-    {
-      id: 'dev-camp-1',
-      name: '[DEV] ค่ายอาสา SCC รุ่น 15',
-      nameEn: '[DEV] SCC Volunteer Camp #15',
-      description: 'ค่ายอาสาพัฒนาชุมชน\nรวมอาหาร ที่พัก และเสื้อค่าย',
-      descriptionEn: 'Community volunteer camp\nIncludes meals, lodging & camp shirt',
-      category: 'CAMP_FEE',
-      subType: 'CAMP_REGISTRATION',
-      type: 'OTHER',
-      basePrice: 1500,
-      isActive: true,
-      campInfo: {
-        campName: 'ค่ายอาสา SCC รุ่น 15',
-        campDate: '2026-03-15',
-        location: 'โรงเรียนบ้านห้วยน้ำใส จ.พังงา',
-        organizer: 'ชมรม SCC',
-        maxParticipants: 50,
-        currentParticipants: 32,
-        requirements: 'นิสิตชั้นปี 1-4',
-      },
-      variants: [
-        { id: 'var-full', name: 'สมาชิกเต็มรูปแบบ', price: 1500, stock: 18, isActive: true },
-        { id: 'var-day', name: 'สมาชิกรายวัน', price: 500, stock: 10, isActive: true },
-        { id: 'var-staff', name: 'ทีมงาน (ไม่มีค่าใช้จ่าย)', price: 0, stock: 5, isActive: true },
-      ],
-      images: ['https://placehold.co/400x400/22c55e/white?text=Camp+15'],
-    },
-    // กิจกรรม - EVENT
-    {
-      id: 'dev-event-1',
-      name: '[DEV] บัตรงาน SCC Night',
-      nameEn: '[DEV] SCC Night Ticket',
-      description: 'งานเลี้ยงสังสรรค์ประจำปี\nรวมอาหารและเครื่องดื่ม',
-      descriptionEn: 'Annual party\nIncludes food and drinks',
-      category: 'EVENT',
-      subType: 'EVENT_TICKET',
-      type: 'OTHER',
-      basePrice: 200,
-      isActive: true,
-      eventInfo: {
-        eventName: 'SCC Night 2026',
-        eventDate: '2026-04-20T18:00',
-        venue: 'หอประชุมใหญ่ มหาวิทยาลัย',
-        organizer: 'สโมสรนิสิต SCC',
-      },
-      variants: [
-        { id: 'var-standard', name: 'บัตรทั่วไป', price: 200, stock: 100, isActive: true },
-        { id: 'var-vip', name: 'บัตร VIP (โต๊ะหน้า)', price: 500, stock: 20, isActive: true },
-        { id: 'var-couple', name: 'บัตรคู่ (2 ที่นั่ง)', price: 350, stock: 30, isActive: true },
-      ],
-      images: ['https://placehold.co/400x400/ef4444/white?text=SCC+Night'],
-    },
-    // หมวดหมู่กำหนดเอง - Custom Category
-    {
-      id: 'dev-custom-1',
-      name: '[DEV] อุปกรณ์กีฬา SCC',
-      nameEn: '[DEV] SCC Sports Equipment',
-      description: 'ลูกฟุตบอล มาตรฐาน FIFA',
-      descriptionEn: 'FIFA standard football',
-      category: 'อุปกรณ์กีฬา', // Custom category
-      subType: 'ลูกฟุตบอล', // Custom subType
-      type: 'OTHER',
-      basePrice: 890,
-      isActive: true,
-      variants: [
-        { id: 'var-size5', name: 'ขนาด 5 (มาตรฐาน)', price: 890, stock: 15, isActive: true },
-        { id: 'var-size4', name: 'ขนาด 4 (เยาวชน)', price: 690, stock: 10, isActive: true },
-      ],
-      images: ['https://placehold.co/400x400/3b82f6/white?text=Football'],
-    },
-    {
-      id: 'dev-custom-2',
-      name: '[DEV] กระเป๋า SCC Bag',
-      nameEn: '[DEV] SCC Bag',
-      description: 'กระเป๋าสะพายข้าง\nกันน้ำ ทนทาน',
-      descriptionEn: 'Crossbody bag\nWaterproof & durable',
-      category: 'กระเป๋า', // Custom category
-      subType: 'กระเป๋าสะพายข้าง', // Custom subType
-      type: 'OTHER',
-      basePrice: 450,
-      isActive: true,
-      variants: [
-        { id: 'var-small', name: 'ขนาดเล็ก', price: 350, stock: 25, isActive: true },
-        { id: 'var-medium', name: 'ขนาดกลาง', price: 450, stock: 20, isActive: true },
-        { id: 'var-large', name: 'ขนาดใหญ่', price: 550, stock: 15, isActive: true },
-      ],
-      images: ['https://placehold.co/400x400/06b6d4/white?text=SCC+Bag'],
-    },
-  ] : [];
+  // Memoized: a new array each render re-ran the catalog memos below on every render
+  // Static sample catalog for local development (module constant = stable reference)
+  const devTestProducts = isDev ? DEV_TEST_PRODUCTS : NO_PRODUCTS;
   // ==================== END DEV TEST PRODUCTS ====================
   
   const [announcements, setAnnouncements] = useState<ShopConfig['announcements']>(() =>
@@ -1052,14 +952,14 @@ export default function HomePage() {
     }).length;
   }, [orderHistory]);
 
-  const historyBadgeSx = {
+  const historyBadgeSx = useMemo(() => ({
     '& .MuiBadge-badge': {
       fontSize: '0.6rem',
       minWidth: 16,
       height: 16,
       fontWeight: 700,
     },
-  } as const;
+  } as const), []);
 
   const sidebarMenuRowSx = {
     textAlign: 'left' as const,
@@ -1370,6 +1270,7 @@ export default function HomePage() {
       // Clean URL without reload
       window.history.replaceState({}, '', window.location.pathname);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot deep link (?p=…) once products load
   }, [config?.products, now]);
 
   // Hydrate initial cart from persistent Zustand store (shared with /cart, /checkout, and /shop/[slug])
@@ -1403,7 +1304,6 @@ export default function HomePage() {
       const qs = params.toString();
       window.history.replaceState({}, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot merge on home ready
   }, [loading, config, session?.user?.email]);
 
   // Footer / deep-link hashes: /#product-grid|/shop-section|/events-section scroll; /#history opens order history
@@ -1538,6 +1438,7 @@ export default function HomePage() {
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once per signed-in account (name is only a fallback value)
   }, [session?.user?.email]);
 
   useEffect(() => {
@@ -1712,9 +1613,9 @@ export default function HomePage() {
     setSelectedProductContext(shopContext || {});
     setProductOptions({ size: defaultSize, quantity: 1, customName: '', customNumber: '', isLongSleeve: false, pattern: '' });
     setProductDialogOpen(true);
-    // Track recently viewed
-    recentlyViewedStore.addItem(product.id);
-  }, [t, lang, now, showToast, isShopOpen]);
+    // Track recently viewed (getState: no re-render dependency on the viewed list)
+    useRecentlyViewedStore.getState().addItem(product.id);
+  }, [t, lang, now, isShopOpen]);
 
   const catalogContext = useMemo(() => {
     if (activeShopMenu === 'main') {
@@ -1885,7 +1786,7 @@ export default function HomePage() {
       setShowOrderDialog(false);
       showToast('warning', t.checkout.shopClosedWarning);
     }
-  }, [activeProductCatalog.isOpen, cartCheckoutOpen, productDialogOpen, showOrderDialog, showToast, t.checkout.shopClosedWarning]);
+  }, [activeProductCatalog.isOpen, cartCheckoutOpen, productDialogOpen, showOrderDialog, t.checkout.shopClosedWarning]);
 
   // Auto-close product dialog if active product status changes in shop products (e.g. disabled or out of stock)
   useEffect(() => {
@@ -1918,7 +1819,7 @@ export default function HomePage() {
       setSelectedProduct(null);
       setProductDialogOpen(false);
     }
-  }, [selectedProduct, selectedProductContext.shopSlug, subShopCatalog, config?.products, lang, showToast, now, t]);
+  }, [selectedProduct, selectedProductContext.shopSlug, subShopCatalog, config?.products, lang, now, t]);
 
   //  Realtime config updates via Supabase + fallback polling for visibility changes
   // The realtime payload is a lightweight signal ({ updatedAt, isOpen }) —
@@ -2188,26 +2089,19 @@ export default function HomePage() {
   }, [handleConfigChange]);
 
 
-  function showToast(type: ToastSeverity, message: string) {
-    const friendlyMessage = formatFriendlyError(message);
-    globalToast.add({
-      type,
-      title: friendlyMessage,
-      timeout: type === 'error' ? 4800 : 3200,
-    });
-  };
 
-  const saveCart = async (newCart: CartItem[]) => {
+  // `userEmail` (declared above) = session?.user?.email
+  const saveCart = useCallback(async (newCart: CartItem[]) => {
     const uniqueCart = ensureUniqueCartLineIds(newCart);
     setCart(uniqueCart);
     useCartStore.getState().setCart(uniqueCart as any);
-    if (!session?.user?.email) return;
+    if (!userEmail) return;
     try {
-      await saveCartApi(session.user.email, uniqueCart);
+      await saveCartApi(userEmail, uniqueCart);
     } catch (error) {
       console.error('Failed to save cart:', error);
     }
-  };
+  }, [userEmail]);
 
   const resetProductDialog = () => {
     setProductDialogOpen(false);
@@ -2555,11 +2449,7 @@ export default function HomePage() {
     lang,
     now,
     saveCart,
-    showToast,
-    t.cart.addedToCart,
-    t.checkout.shopClosedWarning,
-    t.common.freeSize,
-    t.storefront.mixedCartWarning,
+    t,
   ]);
 
   // ==================== BULK ORDER LOGIC ====================
@@ -2716,17 +2606,23 @@ export default function HomePage() {
     setEditingCartItem(item);
   };
 
-  const updateDrawerCartQuantity = useCallback((id: string, quantity: number, maxLimit?: number | null) => {
+  // Plain functions: memoizing them only captured a stale updateCartQuantity/saveCart
+  const updateDrawerCartQuantity = (id: string, quantity: number, maxLimit?: number | null) => {
     const item = cart.find(i => i.id === id);
     if (!item) return;
     const finalQty = maxLimit !== undefined && maxLimit !== null ? Math.min(quantity, maxLimit) : quantity;
     updateCartQuantity(id, finalQty);
-  }, [cart]);
+  };
 
-  const removeDrawerCartItem = useCallback((id: string) => {
+  const updateDrawerCartQuantityRef = useRef(updateDrawerCartQuantity);
+  useEffect(() => {
+    updateDrawerCartQuantityRef.current = updateDrawerCartQuantity;
+  });
+
+  const removeDrawerCartItem = (id: string) => {
     removeFromCart(id);
     showToast('success', lang === 'en' ? 'Removed from cart' : 'ลบสินค้าออกจากตะกร้าแล้ว');
-  }, [removeFromCart, showToast, lang]);
+  };
 
   const stopCartHold = useCallback((id: string) => {
     const timer = cartHoldTimers.current[id];
@@ -2749,9 +2645,10 @@ export default function HomePage() {
         stopCartHold(id);
         return;
       }
-      updateDrawerCartQuantity(id, nextQty, maxLimit);
+      // Latest version via ref: the interval outlives renders, so a captured copy would use an old cart
+      updateDrawerCartQuantityRef.current(id, nextQty, maxLimit);
     }, 200);
-  }, [stopCartHold, updateDrawerCartQuantity]);
+  }, [stopCartHold]);
 
   const getTotalPrice = useCallback(() => {
     return cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
@@ -2790,7 +2687,7 @@ export default function HomePage() {
       ? (selectedProduct.options?.longSleevePrice ?? 50) 
       : 0;
     return (basePrice + longSleeveFee) * productOptions.quantity;
-  }, [selectedProduct, productOptions, activeProductCatalog.events]);
+  }, [selectedProduct, productOptions, activeProductCatalog.events, now]);
 
   const needsPatternFirst = useMemo(() => {
     if (!selectedProduct) return false;
@@ -2826,7 +2723,7 @@ export default function HomePage() {
       } else {
         showToast('error', res.message || t.orderHistory.cancelFailed);
       }
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       showToast('error', error.message || t.orderHistory.cancelFailed);
     } finally {
       setCancellingRef(null);
@@ -2989,7 +2886,7 @@ export default function HomePage() {
         setTurnstileToken('');
         throw new Error(res.message || t.common.error);
       }
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       setTurnstileToken('');
       showToast('error', error.message || t.checkout.orderError);
     } finally {
@@ -3006,7 +2903,7 @@ export default function HomePage() {
     const offset = append ? orderHistoryLenRef.current : 0;
     if (append && !historyHasMore) return;
     if (append && loadingHistoryMore) return;
-    if (!silent) { append ? setLoadingHistoryMore(true) : setLoadingHistory(true); }
+    if (!silent) { if (append) setLoadingHistoryMore(true); else setLoadingHistory(true); }
     try {
       const res = await getHistory(session.user.email, offset, pageSize);
 
@@ -3075,7 +2972,7 @@ export default function HomePage() {
       console.error('Failed to load history:', error);
       if (!silent) showToast('error', t.misc.cannotLoadHistory);
     } finally {
-      if (!silent) { append ? setLoadingHistoryMore(false) : setLoadingHistory(false); }
+      if (!silent) { if (append) setLoadingHistoryMore(false); else setLoadingHistory(false); }
     }
   };
   loadOrderHistoryRef.current = loadOrderHistory;
@@ -3138,7 +3035,8 @@ export default function HomePage() {
         );
       });
     }
-  }, [orderHistory.length]); // Only run when history count changes (not on every render)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when orders are added/removed; the status updates above would re-trigger it
+  }, [orderHistory.length]);
 
   const handleSaveProfile = async (data: Partial<typeof orderData> & { savedAddresses?: SavedAddress[]; marketingConsent?: boolean }) => {
     if (!session?.user?.email) {
@@ -3179,7 +3077,7 @@ export default function HomePage() {
         setShowOrderDialog(true);
         setPendingCheckout(false);
       }
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       showToast('error', error.message || t.profile.saveProfileFailed);
     } finally {
       setSavingProfile(false);
@@ -3269,7 +3167,7 @@ export default function HomePage() {
       // Otherwise sort alphabetically
       return a.localeCompare(b);
     });
-  }, [selectedProduct]);
+  }, [selectedProduct, t.common.freeSize]);
 
   const sizeChartRows = useMemo(() => {
     if (!selectedProduct) return [] as { size: string; price: number }[];
@@ -3334,7 +3232,7 @@ export default function HomePage() {
         icon: getCategoryIcon(key),
       })),
     ],
-    [totalProductCount, allGroupedProducts]
+    [totalProductCount, allGroupedProducts, t, lang, TYPE_LABELS_I18N]
   );
 
   // Filter products - show all products including inactive ones (with status badges)
@@ -3403,7 +3301,7 @@ export default function HomePage() {
     }
     
     return Object.fromEntries(entries);
-  }, [categoryFilter, allGroupedProducts, priceRange, productSearch, sortBy, showOnlyAvailable, lang, now]);
+  }, [categoryFilter, allGroupedProducts, priceRange, productSearch, sortBy, showOnlyAvailable, lang, now, t.category]);
 
   const displayGroupedProducts = useMemo(() => {
     const term = productSearch.trim();
@@ -3562,7 +3460,8 @@ export default function HomePage() {
     }
     if (status !== 'unauthenticated') return;
     // Brief grace period — session can flicker unauthenticated right after refresh
-    const timer = setTimeout(() => setAuthSettled(true), 600);
+    // (was 600ms — long enough to feel like a slow load for guests)
+    const timer = setTimeout(() => setAuthSettled(true), 250);
     return () => clearTimeout(timer);
   }, [status]);
 

@@ -1,4 +1,4 @@
-/* eslint-disable */
+ 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from 'next/server';
 import { getJson } from '@/lib/filebase';
@@ -139,7 +139,7 @@ export async function GET(req: NextRequest) {
     return await secureJsonResponse(responseData, {
       headers: { 'Content-Type': 'application/json; charset=utf-8' }
     });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[payment-info] error', error);
     return await secureJsonResponse({
       status: 'error',

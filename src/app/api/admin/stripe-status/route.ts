@@ -2,9 +2,9 @@
 // src/app/api/admin/stripe-status/route.ts
 // Admin API — Stripe connection status check
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isAdminEmailAsync, getSession } from '@/lib/auth';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -52,7 +52,7 @@ export async function GET(request: NextRequest) {
     let detailsSubmitted = false;
     let currentlyDue: string[] = [];
     let payoutSchedule: Record<string, any> | null = null;
-    let payoutBlockReasons: string[] = [];
+    const payoutBlockReasons: string[] = [];
 
     if (hasSecretKey) {
       try {
@@ -78,7 +78,7 @@ export async function GET(request: NextRequest) {
           const err = await res.json().catch(() => ({}));
           verifyError = err?.error?.message || `HTTP ${res.status}`;
         }
-      } catch (e: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+      } catch (e: any)   {
         verifyError = e?.message || 'Network error';
       }
     }

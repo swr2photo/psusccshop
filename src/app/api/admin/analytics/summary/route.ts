@@ -178,7 +178,7 @@ export async function GET(req: NextRequest) {
       status: 'success',
       data: summaryData,
     });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Analytics API] Error:', error);
     return await secureJsonResponse({ status: 'error', message: 'Failed to fetch analytics' }, { status: 500 });
   }

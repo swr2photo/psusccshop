@@ -43,7 +43,7 @@ interface LiveStreamSettingsProps {
 }
 
 const glassCardClass =
-  'mb-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] backdrop-blur-xl';
+  'mb-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)]';
 
 function getStreamEmbedUrl(url: string, type: string): string {
   if (type === 'youtube') {
@@ -265,7 +265,7 @@ export default function LiveStreamSettings({ config, saveConfig, showToast, user
           </div>
 
           {live.streamType === 'hls' && (
-            <Alert className="rounded-xl border-primary/20 bg-primary/10 text-primary">
+            <Alert className="rounded-xl border-border bg-primary/10 text-primary">
               <Info className="text-primary" />
               <AlertTitle className="font-semibold text-primary">วิธีใช้ OBS → HLS:</AlertTitle>
               <AlertDescription className="text-xs text-primary/90">
@@ -278,7 +278,7 @@ export default function LiveStreamSettings({ config, saveConfig, showToast, user
           )}
 
           {live.streamType === 'youtube' && (
-            <Alert className="rounded-xl border-destructive/20 bg-destructive/10 text-destructive">
+            <Alert className="rounded-xl border-border bg-destructive/10 text-destructive">
               <Info className="text-destructive" />
               <AlertTitle className="font-semibold text-destructive">วิธีใช้ OBS → YouTube Live:</AlertTitle>
               <AlertDescription className="text-xs text-destructive/90">
@@ -401,7 +401,7 @@ export default function LiveStreamSettings({ config, saveConfig, showToast, user
 
       {/* Status Info */}
       {config.liveStream?.startedAt && config.liveStream?.enabled && (
-        <Card className={cn(glassCardClass, 'border-destructive/30 bg-destructive/5')}>
+        <Card className={cn(glassCardClass, 'border-border bg-destructive/5')}>
           <div className="flex items-center gap-3">
             <Radio size={18} className="text-destructive" />
             <div>

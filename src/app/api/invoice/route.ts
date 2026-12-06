@@ -8,7 +8,7 @@ import { isOrderPaidForReceipt } from '@/lib/shop-constants';
 import { absoluteUrl } from '@/lib/site';
 import { eq, desc } from 'drizzle-orm';
 import QRCode from 'qrcode';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

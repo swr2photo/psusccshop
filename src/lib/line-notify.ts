@@ -22,7 +22,7 @@ export async function sendLineNotify(token: string, message: string): Promise<bo
     }
 
     return true;
-  } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (err: any)   {
     console.error('[line-notify] Network error:', err.message);
     return false;
   }

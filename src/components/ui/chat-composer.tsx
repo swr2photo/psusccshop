@@ -477,7 +477,7 @@ export function ChatComposer({
           stopRecording();
         }
       }, 200);
-    } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (err: any)   {
       const name = String(err?.name || '');
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
         setMicError(vl.micPermissionDenied || 'Microphone permission denied');

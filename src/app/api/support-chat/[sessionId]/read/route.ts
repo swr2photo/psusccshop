@@ -1,10 +1,10 @@
 // src/app/api/support-chat/[sessionId]/read/route.ts
 // Mark messages as read API
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isAdminEmailAsync, isResourceOwner, getSession } from '@/lib/auth';
 import { markMessagesAsRead, getChatSession } from '@/lib/support-chat';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

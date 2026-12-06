@@ -61,5 +61,6 @@ src/generated/
 qstash_token.txt
 qstash_curr.txt
 qstash_next.txt
+qstash_url.txt
 vercel_logs.txt
 /scratch/

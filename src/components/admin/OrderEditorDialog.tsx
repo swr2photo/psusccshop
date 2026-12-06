@@ -171,14 +171,14 @@ function CartItemCard({
     <li
       className={cn(
         'rounded-xl border bg-background/50 p-3 md:p-4',
-        hasPriceDiff ? 'border-warning/40' : showLegacyOption ? 'border-destructive/40' : 'border-border',
+        hasPriceDiff ? 'border-border' : showLegacyOption ? 'border-border' : 'border-border',
       )}
     >
       {/* product row */}
       <div className="flex items-start gap-3">
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={cover} alt="" className="size-14 shrink-0 rounded-lg object-cover ring-1 ring-border" />
+          <img loading="lazy" decoding="async" src={cover} alt="" className="size-14 shrink-0 rounded-lg object-cover ring-1 ring-border" />
         ) : (
           <span className="grid size-14 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
             <Package className="size-5" />
@@ -311,7 +311,7 @@ function CartItemCard({
           className={cn(
             'flex h-9 cursor-pointer items-center justify-between gap-2 self-end rounded-md border px-3 text-sm',
             patterns.length > 0 ? 'col-span-2' : 'col-span-1 md:col-span-3',
-            item.options?.isLongSleeve ? 'border-warning/50 bg-warning/10' : 'border-input',
+            item.options?.isLongSleeve ? 'border-border bg-warning/10' : 'border-input',
           )}
         >
           <span className="truncate">แขนยาว (+{baht(product?.options?.longSleevePrice ?? 50)})</span>
@@ -469,7 +469,6 @@ export function OrderEditorDialog(props: OrderEditorDialogProps) {
                         )}
                         style={active ? { backgroundColor: t.bg, color: t.text, boxShadow: `inset 0 0 0 1.5px ${t.border}` } : undefined}
                       >
-                        <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: t.text }} />
                         <span className="truncate">{statusLabels[status] || status}</span>
                       </button>
                     );

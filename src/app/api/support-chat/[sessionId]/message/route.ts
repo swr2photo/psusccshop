@@ -1,7 +1,7 @@
 // src/app/api/support-chat/[sessionId]/message/route.ts
 // Send a message in a chat session
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isAdminEmailAsync, ADMIN_EMAILS, isResourceOwner, getSession } from '@/lib/auth';
 import { 
   getChatSession,

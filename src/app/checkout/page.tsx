@@ -51,6 +51,15 @@ import { useHydrated } from '@/hooks/useHydrated';
 import { formatFriendlyError } from '@/utils/error';
 import type { SavedAddress } from '@/components/ProfileModal';
 
+// Pure price helpers (module level so memos don't depend on a new function every render)
+const getItemUnitPrice = (item: any) => Number(item.unitPrice ?? item.price ?? 0);
+const getItemQty = (item: any) => Number(item.quantity ?? item.qty ?? 1);
+const getItemTotal = (item: any) => {
+  if (item.total != null && Number(item.total) > 0) return Number(item.total);
+  if (item.subtotal != null && Number(item.subtotal) > 0) return Number(item.subtotal);
+  return getItemUnitPrice(item) * getItemQty(item);
+};
+
 export default function StandaloneCheckoutPage() {
   const router = useRouter();
   const { t, lang } = useTranslation();
@@ -262,6 +271,7 @@ export default function StandaloneCheckoutPage() {
       if (session.user.name && !customerName) setCustomerName(session.user.name);
       if (session.user.email && !customerEmail) setCustomerEmail(session.user.email);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- prefill once per session; must not overwrite what the customer typed
   }, [session]);
 
   // Sync SWR data to state
@@ -301,13 +311,6 @@ export default function StandaloneCheckoutPage() {
     }
   }, [swrPaymentConfig]);
 
-  const getItemUnitPrice = (item: any) => Number(item.unitPrice ?? item.price ?? 0);
-  const getItemQty = (item: any) => Number(item.quantity ?? item.qty ?? 1);
-  const getItemTotal = (item: any) => {
-    if (item.total != null && Number(item.total) > 0) return Number(item.total);
-    if (item.subtotal != null && Number(item.subtotal) > 0) return Number(item.subtotal);
-    return getItemUnitPrice(item) * getItemQty(item);
-  };
   const getItemName = (item: any) => item.productName || item.name || 'สินค้า';
 
   const totalAmount = useMemo(

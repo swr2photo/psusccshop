@@ -10,21 +10,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions, isAdminEmailAsync } from './auth';
 import { logSecurityEvent, SecurityEventType } from './security-audit';
-import { 
-  performSecurityAnalysis, 
-  analyzeRequest,
-  recordFailedAttempt,
-  clearFailedAttempts,
-  isLockedOut,
-  deepSanitize,
-  getSecurityHeaders,
-  secureErrorResponse,
-  generateNonce,
-  validateNonce,
-  getClientIP,
-  ThreatScore,
-} from './advanced-security';
-import { checkCombinedRateLimit, RATE_LIMITS, getRateLimitHeaders, RateLimitResult } from './rate-limit';
+import { performSecurityAnalysis, recordFailedAttempt, clearFailedAttempts, isLockedOut, deepSanitize, getSecurityHeaders, secureErrorResponse, generateNonce, validateNonce, getClientIP, ThreatScore } from './advanced-security';
+import { checkCombinedRateLimit, RATE_LIMITS, getRateLimitHeaders } from './rate-limit';
 import { verifyTurnstileToken } from './cloudflare-server';
 
 // ==================== TYPES ====================
@@ -168,7 +155,7 @@ async function parseRequestBody(
     }
     
     return { body: null };
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     return { body: null, error: error.message || 'Failed to parse request body' };
   }
 }
@@ -452,7 +439,7 @@ export function withSecureMiddleware(
       
       return response;
       
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       // ==================== Error Handling ====================
       console.error(`[Secure Middleware] Error in ${pathname}:`, error);
       

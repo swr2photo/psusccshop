@@ -5,7 +5,7 @@
  * IMPORTANT: must chunk large JWTs (NextAuth does). A single oversized Set-Cookie
  * is silently dropped by browsers — especially after we clear the old host-only token.
  */
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { encode, getToken } from 'next-auth/jwt';
 import type { JWT } from 'next-auth/jwt';
 import {
@@ -15,7 +15,7 @@ import {
 import { buildGetTokenReq } from '@/lib/session-from-request';
 import { getSharedCookieDomain } from '@/lib/cookie-domain';
 import { SESSION_MAX_AGE_SECONDS, getSessionTokenCookieOptions } from '@/lib/session-cookie';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 import {
   chunkSessionCookieValue,
   sessionCookieNamesToClear,

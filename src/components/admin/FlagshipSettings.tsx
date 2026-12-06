@@ -480,7 +480,6 @@ export default function FlagshipSettings({ products, currentConfig, onSaveSucces
                   : 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
               )}
             >
-              <span className={cn('size-1.5 rounded-full', isEnabled ? 'bg-emerald-500' : 'bg-amber-500')} />
               {isEnabled ? 'เปิดใช้งานอยู่' : 'ปิดใช้งานชั่วคราว'}
             </span>
           </div>
@@ -754,7 +753,7 @@ export default function FlagshipSettings({ products, currentConfig, onSaveSucces
                     <li
                       key={i}
                       onFocusCapture={() => setPreviewIndex(i)}
-                      className={cn('rounded-xl border bg-background p-3 transition-colors sm:p-4', active ? 'border-primary/50 ring-1 ring-primary/20' : 'border-border')}
+                      className={cn('rounded-xl border bg-background p-3 transition-colors sm:p-4', active ? 'border-border ring-1 ring-border' : 'border-border')}
                     >
                       <div className="mb-3 flex flex-wrap items-center gap-2">
                         <button type="button" onClick={() => setPreviewIndex(i)} className="rounded-md bg-primary/10 px-2 py-0.5 text-[0.75rem] font-bold text-primary">
@@ -819,8 +818,8 @@ export default function FlagshipSettings({ products, currentConfig, onSaveSucces
       <div className="sticky bottom-0 z-20 mt-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
         <div
           className={cn(
-            'flex flex-wrap items-center gap-3 rounded-2xl border bg-card/95 p-3 shadow-lg backdrop-blur',
-            status?.type === 'error' ? 'border-destructive/40' : dirty ? 'border-primary/40' : 'border-border',
+            'flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-3 shadow-lg',
+            status?.type === 'error' ? 'border-border' : dirty ? 'border-border' : 'border-border',
           )}
         >
           <div className="flex min-w-0 flex-1 basis-56 items-center gap-2 text-[0.85rem]" role="status" aria-live="polite">
@@ -829,7 +828,7 @@ export default function FlagshipSettings({ products, currentConfig, onSaveSucces
             ) : status?.type === 'success' && !dirty ? (
               <><CheckCircle2 className="size-4 shrink-0 text-success" /><span className="text-foreground">{status.text}</span></>
             ) : dirty ? (
-              <><span className="size-2 shrink-0 rounded-full bg-primary" /><span className="text-foreground">มีการแก้ไขที่ยังไม่ได้บันทึก</span></>
+              <><span className="text-foreground">มีการแก้ไขที่ยังไม่ได้บันทึก</span></>
             ) : (
               <span className="text-muted-foreground">ไม่มีการเปลี่ยนแปลง</span>
             )}

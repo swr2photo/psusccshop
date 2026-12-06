@@ -1,7 +1,7 @@
 import { useMemo, useState, useCallback } from 'react';
 import { Product, ShopConfig, sortProductsNewestFirst } from '@/lib/config';
 import { productMatchesSearch } from '@/lib/product-search';
-import { getShopStatus, ShopStatusType } from '@/components/ShopStatusCard';
+import { getShopStatus } from '@/components/ShopStatusCard';
 import type { ShopEvent } from '@/components/EventBanner';
 
 export interface CatalogShopEntry {
@@ -16,10 +16,10 @@ export interface CatalogShopEntry {
   settings?: { isOpen?: boolean; openDate?: string; closeDate?: string };
   products: Product[];
   events?: ShopEvent[];
-  shirtNameConfig?: any;
-  nameValidation?: any;
-  shippingOptions?: any[];
-  promoCodes?: any[];
+  shirtNameConfig?: ShopConfig['shirtNameConfig'];
+  nameValidation?: ShopConfig['nameValidation'];
+  shippingOptions?: unknown[];
+  promoCodes?: ShopConfig['promoCodes'];
 }
 
 export interface UseHomePageCatalogProps {
@@ -73,8 +73,8 @@ export function useHomePageCatalog({
         isOpen: isShopOpen,
         shirtNameConfig: config?.shirtNameConfig,
         nameValidation: config?.nameValidation,
-        shippingOptions: (config as any)?.shippingOptions,
-        promoCodes: (config as any)?.promoCodes,
+        shippingOptions: (config as { shippingOptions?: unknown[] } | null | undefined)?.shippingOptions,
+        promoCodes: config?.promoCodes,
       };
     }
 

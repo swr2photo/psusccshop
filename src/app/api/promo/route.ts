@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
         ? `ลด ${promo.discountValue}%${promo.maxDiscount ? ` (สูงสุด ฿${promo.maxDiscount})` : ''}`
         : `ลด ฿${promo.discountValue}`),
     });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Promo API] Error:', error);
     return await secureJsonResponse({ error: 'เกิดข้อผิดพลาด' }, { status: 500 });
   }

@@ -296,7 +296,7 @@ function ZoomSurface({
       onWheel={onWheel}
     >
       {animated ? (
-        // eslint-disable-next-line @next/next/no-img-element
+         
         <img
           src={src || img.src}
           alt=""
@@ -495,7 +495,7 @@ export function ChatImage({
         title={!animated ? "กดเพื่อดูรูปเต็ม" : undefined}
       >
         {animated ? (
-          // eslint-disable-next-line @next/next/no-img-element
+           
           <img
             src={src}
             alt=""

@@ -25,7 +25,7 @@ export async function logUserAction({
   } catch (e) {
     // Do not throw, just warn
     if (typeof window !== 'undefined') {
-      // eslint-disable-next-line no-console
+       
       console.warn('Failed to log user action', e);
     }
   }

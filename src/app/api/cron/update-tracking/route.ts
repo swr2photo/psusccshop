@@ -2,7 +2,7 @@
 // src/app/api/cron/update-tracking/route.ts
 // Cron job to auto-update order status based on tracking information — Drizzle ORM
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import * as Sentry from '@sentry/nextjs';
 import { db } from '@/lib/db';
 import { withCronMonitor } from '@/lib/sentry-cron';
@@ -11,7 +11,7 @@ import { eq, and, desc, isNotNull } from 'drizzle-orm';
 import { TrackingStatus, ShippingProvider } from '@/lib/shipping';
 import { trackShipment } from '@/lib/shipping-server';
 import { verifyCronAuth } from '@/lib/cron-auth';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -88,7 +88,7 @@ export async function GET(request: NextRequest) {
           .set(updateData)
           .where(eq(orders.ref, order.ref));
         await new Promise(resolve => setTimeout(resolve, 500));
-      } catch (orderError: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+      } catch (orderError: any)   {
         results.errors.push(`${order.ref}: ${orderError.message}`);
         console.error(`[Tracking] Error processing ${order.ref}:`, orderError);
       }
@@ -96,7 +96,7 @@ export async function GET(request: NextRequest) {
 
     console.log(`[Tracking Cron] Processed: ${results.processed}, Updated: ${results.updated}, Delivered: ${results.delivered}`);
     return await secureJsonResponse({ success: true, ...results });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Tracking Cron] Error:', error);
     Sentry.captureException(error);
     const message = error instanceof Error ? error.message : 'Unknown error';

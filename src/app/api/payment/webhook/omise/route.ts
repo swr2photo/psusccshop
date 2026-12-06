@@ -2,13 +2,13 @@
 // src/app/api/payment/webhook/omise/route.ts
 // Omise webhook handler
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { db } from '@/lib/db';
 import { orders, paymentTransactions } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { verifyOmiseWebhook } from '@/lib/payment-server';
 import { webhookSecretMissingResponse } from '@/lib/api-helpers';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 import { sendPaymentReceivedEmail } from '@/lib/email';
 
 export const runtime = 'nodejs';

@@ -2,7 +2,7 @@
 // src/app/api/payment/create-charge/route.ts
 // Create payment charge API (for card payments via Omise/Stripe)
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { getSession } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { orders, paymentTransactions } from '@/db/schema';

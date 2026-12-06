@@ -25,166 +25,13 @@ import { DashboardView } from '@/components/admin/DashboardView';
 import { OrdersView } from '@/components/admin/OrdersView';
 import { OrderEditorDialog } from '@/components/admin/OrderEditorDialog';
 
-import {
-  Box,
-  AppBar,
-  Toolbar,
-  Drawer,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  TextField,
-  Select,
-  MenuItem,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Alert,
-  Badge,
-  Avatar,
-  Chip,
-  FormControlLabel,
-  FormControl,
-  InputLabel,
-  Checkbox,
-  CircularProgress,
-  Typography,
-  Switch,
-  InputAdornment,
-  Stack,
-  IconButton,
-  useMediaQuery,
-  Tooltip,
-  Autocomplete,
-} from '@/components/admin/mui-shims';
+import { Box, Button, TextField, Select, MenuItem, Dialog, DialogTitle, DialogContent, DialogActions, Chip, CircularProgress, Typography, InputAdornment, IconButton, useMediaQuery } from '@/components/admin/mui-shims';
 
-import {
-  LayoutDashboard as Dashboard,
-  ShoppingCart,
-  Receipt,
-  Settings,
-  History,
-  LogOut as Logout,
-  Lock,
-  RotateCcw as Refresh,
-  Plus as Add,
-  Trash2 as Delete,
-  Pencil as Edit,
-  X as Close,
-  Search,
-  Store,
-  DollarSign as AttachMoney,
-  CalendarRange as DateRange,
-  Bell as Notifications,
-  Zap as Bolt,
-  CircleCheck as CheckCircle,
-  Truck as LocalShipping,
-  Save,
-  Pencil as EditIconMUI,
-  Check,
-  AlignJustify as FormatLineSpacing,
-  XCircle as Clear,
-  Hand as WavingHand,
-  Package as Inventory,
-  User as Person,
-  Mail as Email,
-  Calendar as CalendarToday,
-  Image as ImageIcon,
-  Eye as Visibility,
-  EyeOff as VisibilityOff,
-  CheckSquare as CheckBox,
-  Square as CheckBoxOutlineBlank,
-  RefreshCw as Update,
-  PartyPopper as Celebration,
-  Zap as ElectricBolt,
-  Flame as Whatshot,
-  Megaphone as Campaign,
-  Clock as AccessTime,
-  Circle as FiberManualRecord,
-  AlertTriangle as Warning,
-  FileText as Description,
-  BookOpen as HistoryEdu,
-  ShoppingBag,
-  ChevronDown as ExpandMore,
-  ChevronUp as ExpandLess,
-  UserPlus as PersonAdd,
-  ShieldCheck as AdminPanelSettings,
-  Shield,
-  Megaphone as Announcement,
-  BellRing as NotificationsActive,
-  ToggleRight as ToggleOn,
-  ToggleLeft as ToggleOff,
-  Copy as ContentCopy,
-  Send,
-  Users as Groups,
-  Archive,
-  QrCode as QrCodeScanner,
-  ShoppingBag as LocalMall,
-  Camera as CameraAlt,
-  AlertCircle as ErrorOutline,
-  CircleCheckBig as CheckCircleOutline,
-  AlertTriangle as ReportProblem,
-  Headphones as SupportAgent,
-  HelpCircle as HelpOutline,
-  Tag as LocalOffer,
-  Sparkles,
-  Calendar as CalendarIcon,
-  PartyPopper,
-  Ticket,
-  Shirt,
-  Gift,
-  Tent,
-  Wrench,
-  Palette,
-  Target,
-  Building2,
-  Banknote,
-  ClipboardList,
-  Ruler,
-  Hash,
-  FileText as FileTextIcon,
-  ImageIcon as ImageLucide,
-  StickyNote,
-  Circle,
-  CircleDot,
-  RefreshCw,
-  Crosshair,
-  Timer,
-  Radio,
-  User as UserIcon,
-  CalendarDays,
-  TrendingUp,
-  BarChart3,
-  Flame as Fire,
-  Loader2,
-  MapPin,
-} from 'lucide-react';
+import { LayoutDashboard as Dashboard, ShoppingCart, Receipt, Settings, History, Lock, RotateCcw as Refresh, Trash2 as Delete, Pencil as Edit, X as Close, Search, Store, DollarSign as AttachMoney, CircleCheck as CheckCircle, Truck as LocalShipping, XCircle as Clear, Package as Inventory, User as Person, Mail as Email, Image as ImageIcon, RefreshCw as Update, AlertTriangle as Warning, FileText as Description, BookOpen as HistoryEdu, ShoppingBag, BellRing as NotificationsActive, Send, Users as Groups, Archive, QrCode as QrCodeScanner, ShoppingBag as LocalMall, Camera as CameraAlt, AlertCircle as ErrorOutline, CircleCheckBig as CheckCircleOutline, AlertTriangle as ReportProblem, Headphones as SupportAgent, Sparkles, Ticket, Shirt, Gift, Tent, Wrench, Building2, Banknote, ClipboardList, Hash, Radio, User as UserIcon, CalendarDays, Loader2 } from 'lucide-react';
 
-import { isAdmin, isSuperAdmin, setDynamicAdminEmails, SUPER_ADMIN_EMAIL, Product, ShopConfig, SIZES, AdminPermissions, DEFAULT_ADMIN_PERMISSIONS, DEFAULT_NAME_VALIDATION, type NameValidationConfig, DEFAULT_SHIRT_NAME, getProductShirtNameConfig, validatePrice, DEFAULT_CONFIG } from '@/lib/config';
-import ShirtNameConfigFields from '@/components/admin/ShirtNameConfigFields';
-import {
-  ADMIN_THEME,
-  STATUS_THEME,
-  adminGlassCardSx as glassCardSx,
-  adminInputSx as inputSx,
-  adminGradientButtonSx as gradientButtonSx,
-  adminSecondaryButtonSx as secondaryButtonSx,
-  adminTableSx as tableSx,
-} from '@/lib/adminTheme';
+import { isAdmin, isSuperAdmin, setDynamicAdminEmails, Product, ShopConfig, AdminPermissions, DEFAULT_ADMIN_PERMISSIONS, DEFAULT_CONFIG } from '@/lib/config';
+import { ADMIN_THEME, STATUS_THEME, adminGlassCardSx as glassCardSx, adminInputSx as inputSx, adminGradientButtonSx as gradientButtonSx, adminSecondaryButtonSx as secondaryButtonSx } from '@/lib/adminTheme';
 import { deleteOrderAdmin, getProfile, saveShopConfig, syncOrdersSheet, updateOrderAdmin, updateOrderStatusAPI } from '@/lib/api-client';
-import { SHIPPING_PROVIDERS, type ShippingProvider } from '@/lib/shipping';
 
 // ── Lazy-loaded admin sections ──
 // Each tab's code is downloaded only when that tab is opened, instead of
@@ -231,7 +78,6 @@ import {
   DialogFooter as UiDialogFooter,
 } from '@/components/ui/dialog';
 import { Button as UiButton } from '@/components/ui/button';
-import { DateTimePicker } from '@/components/ui/date-picker';
 
 // ============== TYPES ==============
 interface AdminDataResponse {
@@ -468,7 +314,7 @@ const saveAdminCache = (payload: { config: ShopConfig; orders?: AdminOrder[]; lo
     
     try {
       window.localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(cacheData));
-    } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (err: any)   {
       // If still fails, just disable cache
       console.warn('Admin cache disabled');
       ADMIN_CACHE_DISABLED = true;
@@ -1035,7 +881,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
         console.warn('[Admin] Failed to fetch shops');
       }
     })();
-  }, [status]);
+  }, [status, alertDialog, router]);
 
   // ========== Load Shop Config when selectedShopId changes ==========
   useEffect(() => {
@@ -1167,11 +1013,65 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
       setBatchStatusDialogOpen(false);
       addLog('BATCH_UPDATE_STATUS', `Updated ${refs.length} orders to ${batchNewStatus}`);
       triggerSheetSync('sync', { silent: true });
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       console.error('Batch update error:', error);
     } finally {
       setBatchUpdating(false);
     }
+  };
+
+  // Permanently delete every selected order (same API as the single "ลบถาวร").
+  const [batchDeleteProgress, setBatchDeleteProgress] = useState<string | null>(null);
+  const handleBatchDelete = async () => {
+    const refs = Array.from(selectedOrders);
+    if (refs.length === 0 || batchDeleteProgress) return;
+    const ok = await confirmDialog({
+      title: `ลบ ${refs.length} ออเดอร์ถาวร?`,
+      message: `ออเดอร์ที่เลือกทั้งหมด ${refs.length} รายการจะถูกลบออกจากระบบถาวรและกู้คืนไม่ได้ (ถ้าแค่ไม่ต้องการ ให้เปลี่ยนสถานะเป็น "ยกเลิก" แทน)`,
+      variant: 'warning',
+      confirmText: `ลบ ${refs.length} รายการ`,
+      cancelText: 'ปิด',
+      destructive: true,
+      confirmColor: '#ef4444',
+    });
+    if (!ok) return;
+
+    const deleted: string[] = [];
+    const failed: string[] = [];
+    let done = 0;
+    setBatchDeleteProgress(`กำลังลบ 0/${refs.length}`);
+    // A few at a time: fast, without flooding the API / rate limiter
+    const queue = [...refs];
+    const worker = async () => {
+      while (queue.length) {
+        const ref = queue.shift()!;
+        try {
+          const res = await deleteOrderAdmin(ref, true);
+          if (res.status === 'success') deleted.push(ref);
+          else failed.push(ref);
+        } catch {
+          failed.push(ref);
+        }
+        done += 1;
+        setBatchDeleteProgress(`กำลังลบ ${done}/${refs.length}`);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, refs.length) }, worker));
+
+    const deletedSet = new Set(deleted);
+    setOrders((prev) => {
+      const next = prev.filter((o) => !deletedSet.has(o.ref));
+      saveAdminCache({ config, orders: next, logs });
+      return next;
+    });
+    setSelectedOrders(new Set(failed)); // keep the ones that failed selected so they can be retried
+    setBatchDeleteProgress(null);
+    if (deleted.length) {
+      addLog('BATCH_DELETE_ORDERS', `Deleted ${deleted.length} orders: ${deleted.join(', ')}`);
+      triggerSheetSync('sync', { silent: true });
+    }
+    if (failed.length) showToast('error', `ลบไม่สำเร็จ ${failed.length} รายการ (ยังเลือกค้างไว้ ลองใหม่ได้)`);
+    else showToast('success', `ลบออเดอร์แล้ว ${deleted.length} รายการ`);
   };
 
   // Toggle order selection
@@ -1298,7 +1198,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
             return { ...item, url: data.data.url, blurredUrl: data.data.blurredUrl || null };
           }
           return { ...item, url: null, blurredUrl: null, error: data.message };
-        } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+        } catch (err: any)   {
           console.error('Upload error:', err);
           return { ...item, url: null, blurredUrl: null, error: err?.message };
         }
@@ -1460,7 +1360,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
         addLog('SAVE_CONFIG', 'บันทึกการตั้งค่า', { config: safeFinalConfig });
       }
       return true;
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       console.error('❌ Save error:', error);
       showToast('error', error?.message || 'บันทึกไม่สำเร็จ');
       // Rollback to previous config on error
@@ -1492,7 +1392,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
         return next;
       });
       triggerSheetSync('sync', { silent: true });
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       setOrders((prev) => prev.map((o) => (o.ref === ref ? { ...o, status: prevStatus || o.status } : o)));
       console.error('❌ Update status error:', error);
       showToast('error', error?.message || 'อัปเดตสถานะไม่สำเร็จ');
@@ -1543,14 +1443,14 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
       if (!opts?.silent) {
         showToast('success', res.message || (effectiveMode === 'create' ? 'สร้าง Sheet สำเร็จ' : 'ซิงก์ Sheet แล้ว'));
       }
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       if (!opts?.silent) {
         showToast('error', error?.message || 'ซิงก์ Sheet ไม่สำเร็จ');
       }
     } finally {
       setSheetSyncing(false);
     }
-  }, [config, orders, logs, saveFullConfig, showToast]);
+  }, [config, orders, logs, saveFullConfig, showToast, addLog]);
 
   const resetOrderEditor = () => setOrderEditor({
     open: false,
@@ -1597,7 +1497,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
         'success',
         mode === 'overwrite' ? 'ดึงโปรไฟล์ลูกค้ามาแล้ว' : 'เติมข้อมูลจากโปรไฟล์แล้ว',
       );
-    } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (err: any)   {
       setOrderEditor((prev) => ({ ...prev, profileLoading: false }));
       showToast('error', err?.message || 'ดึงโปรไฟล์ไม่สำเร็จ');
     }
@@ -1802,7 +1702,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
       addLog('EDIT_ORDER', `${orderEditor.ref}`, { orders: nextOrders });
       resetOrderEditor();
       triggerSheetSync('sync', { silent: true });
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       showToast('error', error?.message || 'แก้ไขออเดอร์ไม่สำเร็จ');
     } finally {
       setOrderProcessingRef(null);
@@ -1833,7 +1733,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
       saveAdminCache({ config, orders: nextOrders, logs });
       addLog(hard ? 'DELETE_ORDER' : 'CANCEL_ORDER', `${order.ref}`, { orders: nextOrders });
       triggerSheetSync('sync', { silent: true });
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       showToast('error', error?.message || 'ลบออเดอร์ไม่สำเร็จ');
     } finally {
       setOrderProcessingRef(null);
@@ -1888,7 +1788,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
         onClose: () => router.push('/'),
       });
     }
-  }, [status, session, serverRoleChecked, config.adminEmails, router, serverUserRole]);
+  }, [status, session, serverRoleChecked, config.adminEmails, router, serverUserRole, alertDialog]);
 
   // 🔁 Lightweight polling for fresher data
   // ⚠️ Pause polling when order editor is open to prevent flickering
@@ -2150,7 +2050,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
           setScannerReady(true);
           setScannerError(null);
         }
-      } catch (err: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+      } catch (err: any)   {
         console.error('Failed to start scanner:', err);
         if (!mounted) return;
         
@@ -2276,7 +2176,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
     } finally {
       setPickupProcessing(false);
     }
-  }, [pickupSelectedOrder, pickupCondition, pickupNotes, pickupSearch, searchPickupOrders, showToast, fetchData]);
+  }, [pickupSelectedOrder, pickupCondition, pickupNotes, pickupSearch, searchPickupOrders, showToast]);
 
   // Handle QR scan result - search and open confirmation popup immediately
   const handleQrScan = useCallback(async (scannedData: string) => {
@@ -2472,7 +2372,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                 py: 1,
                 borderRadius: '12px',
                 bgcolor: 'rgba(6, 182, 212, 0.15)',
-                border: '1px solid rgba(6, 182, 212, 0.3)',
+                border: '1px solid var(--border)',
                 color: '#06b6d4',
                 '&:hover': {
                   bgcolor: 'rgba(6, 182, 212, 0.25)',
@@ -2560,7 +2460,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                     transition: 'all 0.2s ease',
                     '&:hover': canPickup ? {
                       transform: 'translateY(-2px)',
-                      borderColor: 'rgba(6, 182, 212, 0.5)',
+                      borderColor: 'var(--border)',
                     } : {},
                   }}
                 >
@@ -2623,7 +2523,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                           p: 1, 
                           borderRadius: '8px',
                           bgcolor: 'rgba(16, 185, 129, 0.1)',
-                          border: '1px solid rgba(16, 185, 129, 0.2)',
+                          border: '1px solid var(--border)',
                         }}>
                           <Typography sx={{ fontSize: '0.75rem', color: '#10b981' }}>
                             ✓ รับแล้วเมื่อ {new Date(order.pickup.pickedUpAt)?.toLocaleString('th-TH')}
@@ -2655,7 +2555,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                             borderRadius: '8px',
                             bgcolor: 'rgba(6, 182, 212, 0.2)',
                             color: '#06b6d4',
-                            border: '1px solid rgba(6, 182, 212, 0.4)',
+                            border: '1px solid var(--border)',
                             '&:hover': {
                               bgcolor: 'rgba(6, 182, 212, 0.3)',
                             },
@@ -2719,7 +2619,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                         transition: 'all 0.2s ease',
                         '&:hover': {
                           transform: 'translateY(-2px)',
-                          borderColor: 'rgba(6, 182, 212, 0.5)',
+                          borderColor: 'var(--border)',
                         },
                       }}
                     >
@@ -3237,7 +3137,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                                   fontWeight: 600,
                                   bgcolor: 'rgba(16, 185, 129, 0.2)', 
                                   color: '#34d399',
-                                  border: '1px solid rgba(16, 185, 129, 0.3)',
+                                  border: '1px solid var(--border)',
                                 }} 
                               />
                             )}
@@ -3250,7 +3150,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                                 fontWeight: 600,
                                 bgcolor: 'rgba(99, 102, 241, 0.2)', 
                                 color: 'var(--primary)',
-                                border: '1px solid rgba(99, 102, 241, 0.3)',
+                                border: '1px solid var(--border)',
                               }} 
                             />
                             {item.options?.isLongSleeve && (
@@ -3263,7 +3163,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                                   fontWeight: 600,
                                   bgcolor: 'rgba(245, 158, 11, 0.2)', 
                                   color: '#fbbf24',
-                                  border: '1px solid rgba(245, 158, 11, 0.3)',
+                                  border: '1px solid var(--border)',
                                 }} 
                               />
                             )}
@@ -3277,7 +3177,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                                   fontWeight: 600,
                                   bgcolor: 'rgba(56, 189, 248, 0.2)', 
                                   color: '#38bdf8',
-                                  border: '1px solid rgba(56, 189, 248, 0.3)',
+                                  border: '1px solid var(--border)',
                                 }} 
                               />
                             )}
@@ -3289,7 +3189,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                               p: 1.2, 
                               borderRadius: '8px', 
                               bgcolor: 'rgba(139, 92, 246, 0.1)',
-                              border: '1px solid rgba(139, 92, 246, 0.3)',
+                              border: '1px solid var(--border)',
                             }}>
                               {item.options?.customName && (
                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: item.options?.customNumber ? 0.5 : 0 }}>
@@ -3354,7 +3254,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                   mt: 1,
                   borderRadius: '12px',
                   bgcolor: 'rgba(16, 185, 129, 0.1)',
-                  border: '1px solid rgba(16, 185, 129, 0.3)',
+                  border: '1px solid var(--border)',
                   display: 'flex',
                   justifyContent: 'space-between',
                 }}>
@@ -3389,7 +3289,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                       textAlign: 'center',
                       transition: 'all 0.2s ease',
                       bgcolor: pickupCondition === option.value ? `${option.color}20` : 'rgba(255,255,255,0.03)',
-                      border: `2px solid ${pickupCondition === option.value ? option.color : 'var(--glass-border)'}`,
+                      border: '2px solid var(--glass-border)',
                       '&:hover': { bgcolor: `${option.color}15` },
                     }}
                   >
@@ -3558,6 +3458,8 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
         onSelectAll={selectAllOrders}
         onClearSelection={clearAllSelections}
         onBatchUpdate={() => setBatchStatusDialogOpen(true)}
+        onBatchDelete={() => { void handleBatchDelete(); }}
+        batchDeleteProgress={batchDeleteProgress}
         expanded={expandedOrders}
         onToggleExpand={toggleOrderExpand}
         processingRef={orderProcessingRef}
@@ -3757,7 +3659,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
       }
 
       return imageUrl;
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       console.error('Image upload error:', error);
       throw error; // Re-throw to let caller handle
     }
@@ -4018,7 +3920,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
         {/* Login Card */}
         <div className="relative z-[1] w-full max-w-[440px]">
           <div
-            className="overflow-hidden rounded-[20px] backdrop-blur-xl"
+            className="overflow-hidden rounded-[20px]"
             style={{
               background: ADMIN_THEME.glass,
               border: `1px solid ${ADMIN_THEME.border}`,
@@ -4470,7 +4372,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
 
       {/* Slip Viewer Dialog */}
       <UiDialog open={slipViewerOpen} onOpenChange={setSlipViewerOpen}>
-        <UiDialogContent className="max-w-2xl border-[var(--glass-border)] bg-[var(--glass-bg)] backdrop-blur-xl sm:max-w-2xl">
+        <UiDialogContent className="max-w-2xl border-[var(--glass-border)] bg-[var(--surface)] sm:max-w-2xl">
           <UiDialogHeader className="border-b border-[var(--glass-border)] pb-4">
             <UiDialogTitle className="flex items-center gap-2 text-base font-bold">
               <ImageIcon color="#10b981" />
@@ -4494,7 +4396,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                   const parent = target.parentElement;
                   if (parent && !parent.querySelector('.slip-error-fallback')) {
                     const fallback = document.createElement('div');
-                    fallback.className = 'slip-error-fallback my-4 flex flex-col items-center justify-center gap-2 rounded-xl border border-destructive/20 bg-destructive/10 p-6 text-center text-destructive';
+                    fallback.className = 'slip-error-fallback my-4 flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-destructive/10 p-6 text-center text-destructive';
                     fallback.innerHTML = `
                       <svg class="size-8 opacity-80" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"/><line x1="13.5" y1="13.5" x2="16.5" y2="16.5"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m3 16 5-5c.9-.9 2.1-.9 3 0l.5.5"/></svg>
                       <p class="text-sm font-bold">โหลดรูปไม่สำเร็จ</p>
@@ -4578,7 +4480,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
 
       {/* Batch Status Update Dialog */}
       <UiDialog open={batchStatusDialogOpen} onOpenChange={setBatchStatusDialogOpen}>
-        <UiDialogContent className="border-[var(--glass-border)] bg-[var(--glass-bg)] backdrop-blur-xl sm:max-w-md">
+        <UiDialogContent className="border-[var(--glass-border)] bg-[var(--surface)] sm:max-w-md">
           <UiDialogHeader className="border-b border-[var(--glass-border)] pb-4">
             <UiDialogTitle className="flex items-center gap-2 text-base font-bold">
               <Update color="#0a84ff" />
@@ -4692,7 +4594,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
 
       {/* Logout Confirmation Dialog */}
       <UiDialog open={logoutConfirmOpen} onOpenChange={setLogoutConfirmOpen}>
-        <UiDialogContent className="min-w-[320px] border-[var(--glass-border)] bg-[var(--glass-bg)] backdrop-blur-xl sm:max-w-sm">
+        <UiDialogContent className="min-w-[320px] border-[var(--glass-border)] bg-[var(--surface)] sm:max-w-sm">
           <UiDialogHeader>
             <UiDialogTitle className="flex items-center gap-2">
               <Warning size={22} color="#f59e0b" />

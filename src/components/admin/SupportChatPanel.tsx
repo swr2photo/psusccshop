@@ -373,13 +373,14 @@ export default function SupportChatPanel({ selectedShopId }: { selectedShopId?: 
   }, [fetchChats]);
 
   useEffect(() => {
-    if (realtimeMessages.length > 0 && selectedChat) {
+    // Functional update is a no-op with no chat open — avoids depending on the whole chat object
+    if (realtimeMessages.length > 0) {
       setSelectedChat(prev => prev ? { ...prev, messages: realtimeMessages as ChatMessage[] } : prev);
     }
   }, [realtimeMessages]);
 
   useEffect(() => {
-    if (realtimeSession && selectedChat) {
+    if (realtimeSession) {
       setSelectedChat(prev => prev ? { ...prev, ...realtimeSession } : prev);
     }
   }, [realtimeSession]);
@@ -409,6 +410,7 @@ export default function SupportChatPanel({ selectedShopId }: { selectedShopId?: 
     }
     apiFetch('/api/support-chat/' + selectedChat.id + '/read', { method: 'POST' }).catch(() => {});
     broadcastRead();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on chat id; the chat object changes on every message
   }, [selectedChat?.id, broadcastRead]);
 
   useEffect(() => {
@@ -495,6 +497,7 @@ export default function SupportChatPanel({ selectedShopId }: { selectedShopId?: 
       getChatPollIntervalMs(connectionState, 'messages')
     );
     return () => { cancelled = true; clearInterval(interval); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on chat id; the chat object changes on every message
   }, [selectedChat?.id, selectedChat?.status, setRealtimeMessages, connectionState]);
 
   useEffect(() => {
@@ -598,6 +601,7 @@ export default function SupportChatPanel({ selectedShopId }: { selectedShopId?: 
       }
       prevMessageCountRef.current = currentCount;
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the message count changes, not on every chat object update
   }, [selectedChat?.messages?.length, chatSettings.notification_sound, chatSettings.notification_sound_id, chatSettings.notification_desktop, selectedChat?.id]);
 
   useEffect(() => {
@@ -633,6 +637,7 @@ export default function SupportChatPanel({ selectedShopId }: { selectedShopId?: 
         }
       }, 3000);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on chat id; the chat object changes on every message
   }, [rtSendTyping, chatSettings.admin_display_name, session?.user?.name, connectionState, selectedChat?.id]);
 
   useEffect(() => {
@@ -911,7 +916,7 @@ export default function SupportChatPanel({ selectedShopId }: { selectedShopId?: 
         const data = await res.json();
         if (data.success && data.message) resolveOptimistic(tempId, data.message);
         else resolveOptimistic(tempId, null);
-      } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+      } catch (error: any)   {
         if (error?.name !== 'AbortError') {
           toastError('ส่งสติกเกอร์ไม่สำเร็จ');
         }
@@ -969,7 +974,7 @@ export default function SupportChatPanel({ selectedShopId }: { selectedShopId?: 
         resolveOptimistic(tempId, null);
         toastError(data?.error || 'ส่งข้อความเสียงไม่สำเร็จ');
       }
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       if (error?.name !== 'AbortError') {
         toastError(error?.message || 'ส่งข้อความเสียงไม่สำเร็จ');
       }
@@ -1046,7 +1051,7 @@ export default function SupportChatPanel({ selectedShopId }: { selectedShopId?: 
       } else {
         toastError('ไม่สามารถอัปโหลดรูปภาพได้');
       }
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       if (error?.name === 'AbortError') {
         // cancelled by user
       } else {
@@ -1531,19 +1536,6 @@ ${provider ? `ผู้ให้บริการ: ${provider}` : ''}
               <h2 className="flex items-center text-sm font-bold sm:text-base">
                 <SupportAgentIcon className="mr-2 size-6" />
                 แชทสนับสนุน
-                <span
-                  className={cn(
-                    'ml-2 inline-block size-2 rounded-full align-middle',
-                    listConnectionState === 'connected' && 'bg-[#30d158] shadow-[0_0_4px_#30d158]',
-                    listConnectionState === 'connecting' && 'animate-[pulse-dot_1.2s_ease-in-out_infinite] bg-[#ff9f0a]',
-                    listConnectionState !== 'connected' && listConnectionState !== 'connecting' && 'bg-[#ff453a]'
-                  )}
-                  title={
-                    listConnectionState === 'connected' ? 'เชื่อมต่อแบบ Realtime'
-                      : listConnectionState === 'connecting' ? 'กำลังเชื่อมต่อ...'
-                      : 'ไม่ได้เชื่อมต่อ'
-                  }
-                />
               </h2>
               <div className="flex items-center">
                 <Button variant="ghost" size="icon-sm" onClick={() => setSettingsOpen(true)} className="text-[var(--text-muted)]">
@@ -1703,14 +1695,6 @@ ${provider ? `ผู้ให้บริการ: ${provider}` : ''}
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{selectedChat.customer_name}</p>
                   <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">
-                    <span
-                      className={cn(
-                        'size-1.5 shrink-0 rounded-full',
-                        connectionState === 'connected' && 'bg-[#30d158]',
-                        connectionState === 'connecting' && 'bg-[#ff9f0a]',
-                        connectionState !== 'connected' && connectionState !== 'connecting' && 'bg-[#ff453a]'
-                      )}
-                    />
                     {otherTyping
                       ? (typingDisplay || 'ลูกค้ากำลังพิมพ์...')
                       : selectedChat.subject}
@@ -1758,7 +1742,7 @@ ${provider ? `ผู้ให้บริการ: ${provider}` : ''}
                     size="sm"
                     variant="outline"
                     onClick={() => handleAcceptChat(selectedChat.id, { force: true })}
-                    className="border-primary/35 text-xs text-primary hover:bg-primary/10 dark:border-primary/30 dark:text-primary dark:hover:bg-primary/10"
+                    className="border-border text-xs text-primary hover:bg-primary/10 dark:border-border dark:text-primary dark:hover:bg-primary/10"
                   >
                     <AcceptIcon className="size-4" />
                     โอนเคสมาให้ฉัน
@@ -1970,7 +1954,7 @@ ${provider ? `ผู้ให้บริการ: ${provider}` : ''}
                                       'mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-md px-2 py-0.5 text-[0.7rem] transition',
                                       msg.sender === 'admin'
                                         ? 'bg-primary/15 text-primary hover:bg-primary/25 dark:bg-white/10 dark:text-white/90 dark:hover:bg-white/15'
-                                        : 'bg-success/10 text-success ring-1 ring-success/35 hover:bg-success/10 dark:bg-success/10 dark:text-success dark:ring-success/20 dark:hover:bg-success/15'
+                                        : 'bg-success/10 text-success ring-1 ring-border hover:bg-success/10 dark:bg-success/10 dark:text-success dark:ring-border dark:hover:bg-success/15'
                                     )}
                                   >
                                     <ReceiptIcon className="size-3 shrink-0 opacity-80" />
@@ -2214,11 +2198,11 @@ ${provider ? `ผู้ให้บริการ: ${provider}` : ''}
                 </p>
 
                 <div className="flex flex-wrap justify-center gap-4">
-                  <div className="min-w-[90px] rounded-lg bg-warning/10 px-5 py-3 text-center ring-1 ring-warning/20 dark:border dark:border-warning/30 dark:bg-warning/10 dark:ring-0">
+                  <div className="min-w-[90px] rounded-lg bg-warning/10 px-5 py-3 text-center ring-1 ring-border dark:border dark:border-border dark:bg-warning/10 dark:ring-0">
                     <p className="text-2xl font-bold text-warning dark:text-warning">{stats?.pendingCount || 0}</p>
                     <p className="text-xs text-warning/80 dark:text-warning/80">รอรับเคส</p>
                   </div>
-                  <div className="min-w-[90px] rounded-lg bg-success/10 px-5 py-3 text-center ring-1 ring-success/20 dark:border dark:border-success/30 dark:bg-success/10 dark:ring-0">
+                  <div className="min-w-[90px] rounded-lg bg-success/10 px-5 py-3 text-center ring-1 ring-border dark:border dark:border-border dark:bg-success/10 dark:ring-0">
                     <p className="text-2xl font-bold text-success dark:text-success">{stats?.activeCount || 0}</p>
                     <p className="text-xs text-success/80 dark:text-success/80">กำลังสนทนา</p>
                   </div>

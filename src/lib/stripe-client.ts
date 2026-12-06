@@ -38,15 +38,15 @@ export interface StripeCardElement {
   mount(domElement: string | HTMLElement): void;
   unmount(): void;
   destroy(): void;
-  on(event: string, handler: (event: any) => void): void;
+  on(event: string, handler: (event: { error?: { message?: string }; complete?: boolean; empty?: boolean }) => void): void;
 }
 
 export interface StripeElements {
-  create(elementType: 'card', options?: any): StripeCardElement;
+  create(elementType: 'card', options?: Record<string, unknown>): StripeCardElement;
 }
 
 export interface StripeJS {
-  elements(options?: any): StripeElements;
+  elements(options?: Record<string, unknown>): StripeElements;
   confirmCardPayment(
     clientSecret: string,
     data?: {

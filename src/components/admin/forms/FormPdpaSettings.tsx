@@ -129,7 +129,7 @@ export default function FormPdpaSettings({
                     onClick={() => update({ displayMode: mode })}
                     className={cn(
                       'rounded-xl border px-3 py-2 text-left transition-colors',
-                      active ? 'border-primary bg-primary/10' : 'border-border bg-card hover:bg-muted/50',
+                      active ? 'border-border bg-primary/10' : 'border-border bg-card hover:bg-muted/50',
                     )}
                   >
                     <span className="block text-[0.8rem] font-bold text-foreground">{label}</span>
@@ -150,7 +150,7 @@ export default function FormPdpaSettings({
                 key={tpl.id}
                 type="button"
                 onClick={() => update(tpl.patch)}
-                className="rounded-full border border-border bg-card px-2.5 py-1 text-[0.73rem] font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="rounded-full border border-border bg-card px-2.5 py-1 text-[0.73rem] font-medium text-foreground transition-colors hover:border-foreground/20 hover:text-primary"
               >
                 {tpl.label}
               </button>
@@ -222,7 +222,7 @@ export default function FormPdpaSettings({
                     onClick={() => update({ retentionDays: p.days })}
                     className={cn(
                       'rounded-lg border px-2.5 py-1.5 text-[0.78rem] font-semibold transition-colors',
-                      active ? 'border-primary bg-primary/10 text-primary' : 'border-border bg-card text-muted-foreground hover:text-foreground',
+                      active ? 'border-border bg-primary/10 text-primary' : 'border-border bg-card text-muted-foreground hover:text-foreground',
                     )}
                   >
                     {p.label}

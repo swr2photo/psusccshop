@@ -167,7 +167,7 @@ export async function GET(req: NextRequest) {
       });
 
       return await secureJsonResponse({ orders: ordersList });
-    } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (error: any)   {
       console.error('[Refund API] Admin list error:', error);
       return await secureJsonResponse({ error: error?.message || 'Internal server error' }, { status: 500 });
     }
@@ -203,7 +203,7 @@ export async function GET(req: NextRequest) {
       reasons: REFUND_REASONS,
       banks: THAI_BANKS,
     });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Refund API] GET error:', error);
     return await secureJsonResponse({ error: error?.message || 'Internal server error' }, { status: 500 });
   }
@@ -338,7 +338,7 @@ export async function POST(req: NextRequest) {
       message: 'ส่งคำขอคืนเงินเรียบร้อยแล้ว รอการตรวจสอบจากแอดมิน',
       refundStatus: 'REQUESTED',
     });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Refund API] POST error:', error);
     return await secureJsonResponse({ error: error?.message || 'Internal server error' }, { status: 500 });
   }
@@ -440,7 +440,7 @@ export async function PUT(req: NextRequest) {
     };
 
     return await secureJsonResponse({ success: true, message: actionLabels[action], refundStatus: newRefundStatus });
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Refund API] PUT error:', error);
     return await secureJsonResponse({ error: error?.message || 'Internal server error' }, { status: 500 });
   }

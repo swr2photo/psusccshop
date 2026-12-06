@@ -1,7 +1,7 @@
 'use client';
 
 import { apiFetch } from '@/lib/api-client';
-import { useState, useEffect, useCallback, type ReactNode } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -215,14 +215,6 @@ function StatusDot({ ok, label, tooltip }: { ok: boolean; label: string; tooltip
     <Tooltip>
       <TooltipTrigger asChild>
         <div className="flex cursor-default items-center gap-2">
-          <span
-            className={cn(
-              'size-2 rounded-full',
-              ok
-                ? 'animate-pulse bg-success shadow-[0_0_8px_rgba(34,197,94,0.5)]'
-                : 'bg-destructive shadow-[0_0_8px_rgba(239,68,68,0.5)]',
-            )}
-          />
           <span className="text-[0.8rem] text-[var(--text-muted)]">{label}</span>
         </div>
       </TooltipTrigger>
@@ -241,8 +233,8 @@ function EnvVarRow({ name, isSet, masked }: { name: string; isSet: boolean; mask
       className={cn(
         'flex items-center gap-3 rounded-lg px-3 py-2',
         isSet
-          ? 'border border-success/15 bg-success/[0.06]'
-          : 'border border-destructive/15 bg-destructive/[0.06]',
+          ? 'border border-border bg-success/[0.06]'
+          : 'border border-border bg-destructive/[0.06]',
       )}
     >
       <div
@@ -307,7 +299,7 @@ function CopyButton({ text, label }: { text: string; label?: string }) {
       className={cn(
         'text-[0.72rem] transition-all duration-200',
         copied
-          ? 'border-success text-success'
+          ? 'border-border text-success'
           : 'border-[var(--glass-border)] text-[var(--text-muted)] hover:border-[#635BFF]',
       )}
     >
@@ -500,7 +492,7 @@ export default function StripeSettings({ config, onUpdate, onBack, onSave, savin
             ) : (
               <>
                 {isConnected && status && (
-                  <div className="rounded-xl border border-success/15 bg-gradient-to-br from-success/[0.08] to-success/[0.04] p-4">
+                  <div className="rounded-xl border border-border bg-gradient-to-br from-success/[0.08] to-success/[0.04] p-4">
                     <div className="mb-3 flex items-center gap-3">
                       <CheckCircle size={20} color="#22c55e" />
                       <span className="text-[0.95rem] font-bold text-success">
@@ -543,7 +535,7 @@ export default function StripeSettings({ config, onUpdate, onBack, onSave, savin
                     </div>
 
                     {(status.balanceAvailable.length > 0 || status.balancePending.length > 0) && (
-                      <div className="mt-4 border-t border-success/15 pt-3">
+                      <div className="mt-4 border-t border-border pt-3">
                         <p className="mb-2 text-[0.72rem] text-[var(--text-muted)]">ยอดเงิน</p>
                         <div className="flex gap-6">
                           {status.balanceAvailable.map((b, i) => (
@@ -568,8 +560,8 @@ export default function StripeSettings({ config, onUpdate, onBack, onSave, savin
 
                     {/* Payout Diagnostics Warning */}
                     {status.payoutBlockReasons && status.payoutBlockReasons.length > 0 && (
-                      <div className="mt-4 border-t border-warning/20 pt-3">
-                        <Alert className="border border-warning/30 bg-warning/[0.08] text-[var(--foreground)]">
+                      <div className="mt-4 border-t border-border pt-3">
+                        <Alert className="border border-border bg-warning/[0.08] text-[var(--foreground)]">
                           <Warning className="size-4 text-warning" />
                           <div className="flex-1">
                             <AlertTitle className="text-[0.88rem] font-bold text-warning dark:text-warning">
@@ -594,7 +586,7 @@ export default function StripeSettings({ config, onUpdate, onBack, onSave, savin
                                   setIssueDescription(status.payoutBlockReasons?.join('\n') || '');
                                   setReportModalOpen(true);
                                 }}
-                                className="h-7 border-warning/40 bg-warning/10 text-[0.75rem] font-bold text-warning hover:bg-warning/20 dark:text-warning"
+                                className="h-7 border-border bg-warning/10 text-[0.75rem] font-bold text-warning hover:bg-warning/20 dark:text-warning"
                               >
                                 <LifeBuoy className="mr-1 size-3.5" />
                                 แจ้งปัญหาไปยัง Stripe Support
@@ -682,8 +674,8 @@ export default function StripeSettings({ config, onUpdate, onBack, onSave, savin
               className={cn(
                 'flex items-center justify-between rounded-[10px] p-3',
                 isTestMode
-                  ? 'border border-warning/15 bg-warning/[0.06]'
-                  : 'border border-success/15 bg-success/[0.06]',
+                  ? 'border border-border bg-warning/[0.06]'
+                  : 'border border-border bg-success/[0.06]',
               )}
             >
               <div>
@@ -890,7 +882,7 @@ export default function StripeSettings({ config, onUpdate, onBack, onSave, savin
                 </p>
               </div>
 
-              <Alert className="rounded-[10px] border border-primary/15 bg-primary/[0.06]">
+              <Alert className="rounded-[10px] border border-border bg-primary/[0.06]">
                 <Info className="size-4 text-primary" />
                 <AlertDescription className="text-[0.8rem] text-[var(--foreground)]">
                   💡 เมื่อลูกค้าชำระเงินผ่าน PromptPay QR Code ระบบจะยืนยันการชำระเงินอัตโนมัติทันที
@@ -945,7 +937,7 @@ export default function StripeSettings({ config, onUpdate, onBack, onSave, savin
               </div>
             </div>
 
-            <Alert className="rounded-[10px] border border-warning/15 bg-warning/[0.06]">
+            <Alert className="rounded-[10px] border border-border bg-warning/[0.06]">
               <Warning className="size-4 text-warning" />
               <AlertDescription className="text-[0.78rem] text-[var(--foreground)]">
                 ⚠️ ต้องเพิ่ม events ข้างต้นทั้ง 4 รายการใน Stripe Dashboard → Webhooks เพื่อให้ระบบทำงานได้สมบูรณ์
@@ -1081,7 +1073,7 @@ export default function StripeSettings({ config, onUpdate, onBack, onSave, savin
             accentColor="#ef4444"
             defaultExpanded={true}
           >
-            <div className="flex flex-col gap-3 rounded-xl border border-destructive/20 bg-gradient-to-br from-destructive/[0.04] to-primary/[0.02] p-4">
+            <div className="flex flex-col gap-3 rounded-xl border border-border bg-gradient-to-br from-destructive/[0.04] to-primary/[0.02] p-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="min-w-0 flex-1">
                   <p className="text-[0.95rem] font-bold text-[var(--foreground)]">
@@ -1119,7 +1111,7 @@ export default function StripeSettings({ config, onUpdate, onBack, onSave, savin
 
             {reportResult ? (
               <div className="space-y-4 py-2">
-                <Alert className="border-success/30 bg-success/10 text-success dark:text-success">
+                <Alert className="border-border bg-success/10 text-success dark:text-success">
                   <CheckCircle className="size-4" />
                   <AlertDescription className="font-semibold">
                     {reportResult.message || 'บันทึกรายงานปัญหาสำเร็จ!'}

@@ -2,7 +2,7 @@
 // src/app/api/admin/support-chat/route.ts
 // Admin: Get all chat sessions — Drizzle ORM
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { getSessionFromRequest } from '@/lib/session-from-request';
 import { isAdminEmailAsync, listAssignableAdminEmails } from '@/lib/auth';
 import { db } from '@/lib/db';
@@ -18,7 +18,7 @@ import {
   ChatSession
 } from '@/lib/support-chat';
 import { getStoredSupportChatSettings } from '@/lib/support-chat-settings-db';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -138,7 +138,7 @@ export async function GET(request: NextRequest) {
     
     return await secureJsonResponse({ chats, stats });
     
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[admin/support-chat] GET error:', error);
     return await secureJsonResponse(
       { error: error.message || 'Internal server error' },

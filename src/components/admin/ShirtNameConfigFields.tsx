@@ -72,7 +72,7 @@ export default function ShirtNameConfigFields({ value, onChange, compact }: Shir
         </div>
       </div>
 
-      <div className="rounded-[10px] border border-primary/20 bg-primary/[0.08] p-3">
+      <div className="rounded-[10px] border border-border bg-primary/[0.08] p-3">
         <p className="mb-2 flex items-center gap-1 text-[0.8rem] font-bold text-primary">
           <Users size={14} /> ภาษาที่อนุญาต
         </p>
@@ -127,7 +127,7 @@ export default function ShirtNameConfigFields({ value, onChange, compact }: Shir
         </div>
       )}
 
-      <div className="rounded-[10px] border border-success/20 bg-success/[0.08] p-2.5">
+      <div className="rounded-[10px] border border-border bg-success/[0.08] p-2.5">
         <p className="mb-1 flex items-center gap-1 text-[0.72rem] font-semibold text-success">
           <Shirt size={13} /> ตัวอย่างที่ใช้ได้
         </p>

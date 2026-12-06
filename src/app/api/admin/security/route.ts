@@ -3,7 +3,7 @@
 // Security monitoring dashboard API for admins
 // Provides security metrics, alerts, and threat analysis
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { getSessionFromRequest } from '@/lib/session-from-request';
 import { isAdminEmailAsync } from '@/lib/auth';
 import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
@@ -132,7 +132,7 @@ export async function GET(request: NextRequest) {
           { status: 400 }
         );
     }
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Security API] Error:', error);
     return await secureJsonResponse(
       { status: 'error', message: error.message || 'Internal server error' },
@@ -203,7 +203,7 @@ export async function POST(request: NextRequest) {
           { status: 400 }
         );
     }
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Security API] Error:', error);
     return await secureJsonResponse(
       { status: 'error', message: error.message || 'Internal server error' },

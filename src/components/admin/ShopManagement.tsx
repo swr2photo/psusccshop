@@ -5,7 +5,7 @@ import { apiFetch, uploadImageApi } from '@/lib/api-client';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Store, Plus, Trash2, Edit, Save, Users, ChevronDown, ChevronUp, UserPlus,
-  Image, Upload, ExternalLink, Loader2,
+  Image as ImageIcon, Upload, ExternalLink, Loader2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -418,7 +418,7 @@ export default function ShopManagement({ showToast, isSuperAdmin }: ShopManageme
           <Store className="mx-auto size-12 text-[var(--muted-foreground)]" />
           <p className="mt-2 text-[var(--muted-foreground)]">ยังไม่มีร้านค้า</p>
           {isSuperAdmin && (
-            <Button variant="outline" className="mt-2 rounded-[10px] border-primary text-primary" onClick={() => setCreateOpen(true)}>
+            <Button variant="outline" className="mt-2 rounded-[10px] border-border text-primary" onClick={() => setCreateOpen(true)}>
               <Plus className="size-[18px]" />
               สร้างร้านค้าแรก
             </Button>
@@ -486,7 +486,7 @@ export default function ShopManagement({ showToast, isSuperAdmin }: ShopManageme
                     </div>
 
                     {adminsShopId === shop.id && (
-                      <div className="mt-1 rounded-xl border border-primary/15 bg-[var(--card)] p-2">
+                      <div className="mt-1 rounded-xl border border-border bg-[var(--card)] p-2">
                         <p className="mb-1.5 flex items-center gap-1 text-[0.9rem] font-bold text-primary">
                           <Users className="size-4" /> แอดมินร้าน ({shopAdmins.length})
                         </p>
@@ -531,7 +531,7 @@ export default function ShopManagement({ showToast, isSuperAdmin }: ShopManageme
                                   className={cn(
                                     'h-[22px] cursor-pointer text-[0.65rem] hover:opacity-80',
                                     admin.permissions[key]
-                                      ? 'border-success/30 bg-success/15 text-[var(--success)]'
+                                      ? 'border-border bg-success/15 text-[var(--success)]'
                                       : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]'
                                   )}
                                   onClick={() => handleTogglePermission(shop.id, admin.email, admin.permissions, key)}
@@ -623,15 +623,15 @@ export default function ShopManagement({ showToast, isSuperAdmin }: ShopManageme
               </DialogHeader>
               <div className="flex flex-col gap-2 pt-1">
                 <p className="flex items-center gap-1 text-[0.9rem] font-bold text-primary">
-                  <Image className="size-4" /> รูปภาพร้านค้า
+                  <ImageIcon className="size-4" /> รูปภาพร้านค้า
                 </p>
 
                 <div>
                   <Label className="mb-0.75 text-[0.8rem]">รูปปกร้าน (แบนเนอร์)</Label>
                   <label
                     className={cn(
-                      'relative block h-40 cursor-pointer overflow-hidden rounded-xl border-2 border-dashed bg-[var(--card)] transition-colors hover:border-primary',
-                      editingShop.bannerUrl ? 'border-primary' : 'border-[var(--border)]',
+                      'relative block h-40 cursor-pointer overflow-hidden rounded-xl border-2 border-dashed bg-[var(--card)] transition-colors hover:border-foreground/20',
+                      editingShop.bannerUrl ? 'border-border' : 'border-[var(--border)]',
                       uploadingImage === 'banner' && 'cursor-wait'
                     )}
                     style={editingShop.bannerUrl ? { backgroundImage: `url(${editingShop.bannerUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}

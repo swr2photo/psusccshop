@@ -20,7 +20,7 @@ export async function GET() {
       status: 'up',
       latencyMs: Date.now() - start,
     };
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     checks.db = {
       status: 'down',
       error: error?.message || 'Database connection failed',

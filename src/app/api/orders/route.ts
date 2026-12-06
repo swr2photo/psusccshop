@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getJson, putJson, getOrdersByEmail, getOrderByRef, updateOrderByRef } from '@/lib/filebase';
 import { deleteOrderByRef } from '@/lib/order-lookup';
 import crypto from 'crypto';
-import { requireAuth, isAdminEmailAsync, isResourceOwner, normalizeEmail as authNormalizeEmail } from '@/lib/auth';
+import { requireAuth, isAdminEmailAsync, isResourceOwner } from '@/lib/auth';
 import { assertShopAccess, resolveAdminSession } from '@/lib/admin-context';
 import { triggerSheetSync } from '@/lib/sheet-sync';
 import { sanitizeOrderForUser, sanitizeOrdersForUser, sanitizeObjectUtf8, sanitizeUtf8Input } from '@/lib/sanitize';
@@ -20,7 +20,13 @@ import { dispatchNotification } from '@/lib/notifications';
 import { isValidTransition, dispatchWebhook, OrderStatus } from '@/lib/order-state-machine';
 import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
 import { getOrderWorkerUrl, getQStashClient } from '@/lib/qstash';
-import { deductStockAtomic, restoreStockAtomic } from '@/lib/stock';
+import {
+  deductCatalogStock,
+  deductStockAtomic,
+  restoreCatalogStock,
+  restoreStockAtomic,
+  type StockProduct,
+} from '@/lib/stock';
 import { getRedisClient } from '@/lib/redis';
 import { isProductCurrentlyOpen, isProductOutOfStock } from '@/lib/shop-constants';
 
@@ -146,7 +152,7 @@ export async function GET(req: NextRequest) {
       { status: 'success', data: { history: sanitizedHistory, hasMore, total } },
       { headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Content-Type': 'application/json; charset=utf-8' } }
     );
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[Orders API] GET failed:', error?.message || error);
     // Never mask failures as empty history — clients would wipe a previously loaded list
     return await secureJsonResponse(
@@ -335,7 +341,7 @@ export async function POST(req: NextRequest) {
       const built = buildValidatedCart(cartItems, products);
       validatedCart = built.cart;
       subtotal = built.subtotal;
-    } catch (pricingError: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+    } catch (pricingError: any)   {
       return await secureJsonResponse(
         { status: 'error', message: pricingError?.message || 'ไม่สามารถคำนวณราคาได้' },
         { status: 400, headers: { 'Content-Type': 'application/json; charset=utf-8' } }
@@ -390,7 +396,9 @@ export async function POST(req: NextRequest) {
     const deductedItems: { key: string, qty: number, isFallback?: boolean, prodId?: string, size?: string }[] = [];
     
     for (const item of cartItems) {
-      const size = item.size || 'FREE';
+      // Variant products: the cart shows the variant *name* in `size`, but stock keys
+      // (Redis + catalog) are per variant *id* — prefer options.variantId when present.
+      const size = item.options?.variantId || item.size || 'FREE';
       const qty = Number(item.quantity || item.qty || 1);
       const prodId = item.productId || item.id;
       if (prodId) {
@@ -408,51 +416,26 @@ export async function POST(req: NextRequest) {
           } else if (redisDeduct >= 0) {
             deductedItems.push({ key: stockKey, qty, isFallback: false, prodId, size });
           } else {
-             // Fallback to JSON-based stock
-             const prodIndex = products.findIndex(p => p.id === prodId);
-             if (prodIndex >= 0) {
-               const p = products[prodIndex];
-               let currentStock: number | null | undefined = null;
-               let variantToUpdate: any = null;
-
-               if (p.variants && p.variants.length > 0) {
-                 variantToUpdate = p.variants.find((v: any) => v.id === size || v.name === size);
-                 if (variantToUpdate) {
-                   currentStock = variantToUpdate.stock;
-                 }
-               } else {
-                 currentStock = p.stock;
-               }
-
-               if (currentStock !== null && currentStock !== undefined) {
-                 if (currentStock >= qty || currentStock < 0 /* unlimited */) {
-                   if (currentStock >= 0) {
-                     if (variantToUpdate) variantToUpdate.stock = currentStock - qty;
-                     else p.stock = currentStock - qty;
-                   }
-                   fallbackUsed = true;
-                   deductedItems.push({ key: stockKey, qty, isFallback: true, prodId, size });
-                   // Log
-                   await db.execute(sql`
-                     INSERT INTO inventory_logs (product_id, size, previous_quantity, new_quantity, change_type, order_ref, changed_by)
-                     VALUES (${prodId}, ${size}, ${currentStock}, ${currentStock - qty}, 'ORDER_DEDUCT', ${ref}, ${customerEmail})
-                   `).catch(() => {});
-                 } else {
-                   allStockDeducted = false;
-                   break;
-                 }
-               } else {
-                 // unlimited (null stock)
-                 fallbackUsed = true;
-                 deductedItems.push({ key: stockKey, qty, isFallback: true, prodId, size });
-               }
-             } else {
+             // Fallback to catalog (DB/JSON) stock — Redis unavailable or key not tracked (-2)
+             const result = deductCatalogStock(products as StockProduct[], prodId, size, qty);
+             if (!result.ok) {
                allStockDeducted = false;
                break;
              }
+             fallbackUsed = true;
+             deductedItems.push({ key: stockKey, qty, isFallback: true, prodId, size });
+             if (result.tracked) {
+               await db.execute(sql`
+                 INSERT INTO inventory_logs (product_id, size, previous_quantity, new_quantity, change_type, order_ref, changed_by)
+                 VALUES (${prodId}, ${size}, ${result.previous}, ${result.next}, 'ORDER_DEDUCT', ${ref}, ${customerEmail})
+               `).catch(() => {});
+             }
           }
         } catch (e) {
+          // Never let an item through without a stock decision — roll back and reject instead
           console.error('[Orders API] Error deducting stock:', e);
+          allStockDeducted = false;
+          break;
         }
       }
     }
@@ -461,18 +444,7 @@ export async function POST(req: NextRequest) {
        // Rollback Redis stock
        for (const item of deductedItems) {
           if (item.isFallback && item.prodId && item.size) {
-             const prodIndex = products.findIndex(p => p.id === item.prodId);
-             if (prodIndex >= 0) {
-                const p = products[prodIndex];
-                if (p.variants && p.variants.length > 0) {
-                   const variant = p.variants.find((v: any) => v.id === item.size || v.name === item.size);
-                   if (variant && variant.stock !== null && variant.stock !== undefined) {
-                     variant.stock += item.qty;
-                   }
-                } else if (p.stock !== null && p.stock !== undefined) {
-                   p.stock += item.qty;
-                }
-             }
+             restoreCatalogStock(products as StockProduct[], item.prodId, item.size, item.qty);
           } else {
              await restoreStockAtomic(item.key, item.qty).catch(() => {});
           }
@@ -666,7 +638,7 @@ export async function POST(req: NextRequest) {
       { status: 'success', ref },
       { headers: { 'Content-Type': 'application/json; charset=utf-8' } }
     );
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     recordOrderCreated('failed', Date.now() - start);
     return await secureJsonResponse(
       { status: 'error', message: error?.message || 'submit failed' },
@@ -824,7 +796,7 @@ export async function PUT(req: NextRequest) {
       { status: 'success', data: sanitizedResponse },
       { headers: { 'Content-Type': 'application/json; charset=utf-8' } }
     );
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     return await secureJsonResponse(
       { status: 'error', message: error?.message || 'update failed' },
       { status: 500, headers: { 'Content-Type': 'application/json; charset=utf-8' } }
@@ -943,7 +915,7 @@ export async function DELETE(req: NextRequest) {
       { status: 'success', message: 'cancelled' },
       { headers: { 'Content-Type': 'application/json; charset=utf-8' } }
     );
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     return await secureJsonResponse(
       { status: 'error', message: error?.message || 'cancel failed' },
       { status: 500, headers: { 'Content-Type': 'application/json; charset=utf-8' } }

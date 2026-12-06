@@ -4,7 +4,7 @@
 // POST - Generate registration options or verify registration
 // DELETE - Remove a passkey
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { getSessionFromRequest } from '@/lib/session-from-request';
 import {
   generatePasskeyRegistrationOptions,

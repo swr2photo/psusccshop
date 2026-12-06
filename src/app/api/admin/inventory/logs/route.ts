@@ -3,7 +3,7 @@ import { requireAdminWithPermission } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { inventoryLogs } from '@/db/schema';
 import { desc } from 'drizzle-orm';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

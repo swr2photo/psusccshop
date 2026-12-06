@@ -402,7 +402,7 @@ export default function ProtectedImage({
     const ctx = canvas.getContext('2d', { willReadFrequently: needsReadback });
     if (!ctx) return;
     drawImage(img, ctx, canvas, effectiveProtection);
-  }, [effectiveProtection, drawImage]);
+  }, [effectiveProtection, drawImage, watermark]);
 
   // ==================== PROTECTION ====================
   // Per-image protection via canvas rendering and interaction prevention.

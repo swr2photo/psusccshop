@@ -59,7 +59,7 @@ export function AdminLoadingShell({
       </div>
 
       <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/95 px-3.5 py-2 text-xs text-muted-foreground shadow-md backdrop-blur-sm">
+        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-2 text-xs text-muted-foreground shadow-md">
           <span className="size-3.5 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-muted-foreground" />
           {message}
         </div>

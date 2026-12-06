@@ -518,7 +518,7 @@ export function useShopPageData(email: string | undefined | null) {
   };
 }
 
-export default {
+const pageDataHooks = {
   usePageConfig,
   useShopCatalog,
   useProductReviews,
@@ -529,3 +529,5 @@ export default {
   usePageSubmitOrder,
   useShopPageData,
 };
+
+export default pageDataHooks;

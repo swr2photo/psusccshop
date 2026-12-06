@@ -1,7 +1,7 @@
 // src/app/api/support-chat/[sessionId]/typing/route.ts
 // Typing indicator API — Drizzle ORM
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { isAdminEmailAsync, getSession } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { supportChats } from '@/db/schema';

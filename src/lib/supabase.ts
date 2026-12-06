@@ -8,8 +8,8 @@ import { getRedisClient } from './redis';
 import { db } from './db';
 import { orders, config, carts, profiles, emailLogs, userLogs, dataRequests, keyValueStore, adminPermissions, securityAuditLog, auditTrail } from '../db/schema';
 import { RETENTION_DAYS, retentionCutoff } from '@/lib/retention';
-import { eq, lt, lte, gt, gte, and, desc, inArray, like, or, count } from 'drizzle-orm';
-import { getCached, invalidateCacheKey, CACHE_TTL } from './server-cache';
+import { eq, lt, lte, gte, and, desc, inArray, like, or, count } from 'drizzle-orm';
+import { CACHE_TTL } from './server-cache';
 import { getConfigValueCached, invalidateConfigCache } from './config-db';
 import { withDbRetry } from './db-query';
 
@@ -312,7 +312,7 @@ export async function getJson<T = any>(key: string): Promise<T | null> {
     const data = await db.select().from(keyValueStore).where(eq(keyValueStore.key, key)).limit(1);
     return (data[0]?.value as T) || null;
     
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[drizzle] getJson error', key, error);
     throw error;
   }
@@ -448,7 +448,7 @@ export async function putJson(key: string, data: any): Promise<void> {
         set: { value: data, updatedAt: new Date() },
       });
     
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[drizzle] putJson error', key, error);
     throw error;
   }
@@ -502,7 +502,7 @@ export async function listKeys(prefix: string): Promise<string[]> {
       .where(like(keyValueStore.key, `${prefix}%`));
     return (data || []).map((item: any) => item.key);
     
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[drizzle] listKeys error', prefix, error);
     throw error;
   }
@@ -535,7 +535,7 @@ export async function deleteObject(key: string): Promise<void> {
     // Generic key-value store fallback
     await db.delete(keyValueStore).where(eq(keyValueStore.key, key)).catch(() => {});
     
-  } catch (error: any) /* eslint-disable-line @typescript-eslint/no-explicit-any */ {
+  } catch (error: any)   {
     console.error('[drizzle] deleteObject error', key, error);
     throw error;
   }

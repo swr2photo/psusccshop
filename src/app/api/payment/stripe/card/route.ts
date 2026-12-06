@@ -1,7 +1,7 @@
 // src/app/api/payment/stripe/card/route.ts
 // Stripe Credit/Debit Card Payment API
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { db } from '@/lib/db';
 import { orders, paymentTransactions } from '@/db/schema';
 import { eq, and, desc, isNotNull } from 'drizzle-orm';
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const amountTHB = Number(order.totalAmount ?? (order as any).amount ?? 0);
+    const amountTHB = Number(order.totalAmount ?? (order as { amount?: number }).amount ?? 0);
     if (!amountTHB || amountTHB < 10) {
       return await secureJsonResponse(
         { status: 'error', message: 'ยอดชำระขั้นต่ำสำหรับบัตรเครดิต/เดบิตคือ 10 บาท' },
@@ -250,7 +250,7 @@ export async function GET(req: NextRequest) {
         })
         .where(eq(paymentTransactions.id, tx.id));
 
-      const existingSlip = ((order as any).slip || {}) as Record<string, any>;
+      const existingSlip = ((order as { slip?: Record<string, unknown> }).slip || {}) as Record<string, unknown>;
       const newSlip = mergeStripeReceiptSlipData(
         {
           ...existingSlip,
@@ -270,7 +270,7 @@ export async function GET(req: NextRequest) {
           status: 'PAID',
           paymentVerified: true,
           paymentVerifiedAt: new Date().toISOString(),
-          slipData: newSlip as any,
+          slipData: newSlip as Record<string, unknown>,
           updatedAt: new Date(),
         })
         .where(eq(orders.id, order.id));

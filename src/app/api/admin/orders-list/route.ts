@@ -4,7 +4,7 @@ import { assertShopAccess, resolveAdminSession } from '@/lib/admin-context';
 import { getAllOrdersForAdminList } from '@/lib/filebase';
 import { sanitizeOrdersForAdmin } from '@/lib/sanitize';
 import { formatDbError } from '@/lib/db-query';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

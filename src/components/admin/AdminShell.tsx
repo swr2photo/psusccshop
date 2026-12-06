@@ -150,9 +150,6 @@ function NavButton({
           : 'font-medium text-muted-foreground hover:bg-muted hover:text-foreground',
       )}
     >
-      {active && !collapsed ? (
-        <span className="absolute inset-y-1.5 -left-2 w-[3px] rounded-r-full bg-primary" aria-hidden />
-      ) : null}
       <span
         className="grid size-5 shrink-0 place-items-center [&_svg]:size-[18px]"
         style={{ color: active ? 'var(--primary)' : 'currentColor' }}
@@ -797,7 +794,7 @@ export function AdminShell({
 
         {/* ─── Main column ─── */}
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background/85 px-3 backdrop-blur-xl md:px-6">
+          <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-3 md:px-6">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -819,14 +816,11 @@ export function AdminShell({
                 className={cn(
                   'hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium sm:inline-flex',
                   saving
-                    ? 'border-warning/30 bg-warning/10 text-warning dark:text-warning'
+                    ? 'border-border bg-warning/10 text-warning dark:text-warning'
                     : 'border-border text-muted-foreground',
                 )}
                 aria-live="polite"
               >
-                <span
-                  className={cn('size-1.5 rounded-full', saving ? 'animate-pulse bg-warning' : 'bg-success')}
-                />
                 {statusText}
               </span>
               <button
@@ -872,7 +866,7 @@ export function AdminShell({
 
         {/* ─── Mobile bottom bar ─── */}
         <nav
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
           aria-label={lang === 'en' ? 'Quick navigation' : 'เมนูด่วน'}
         >
           <div className="grid h-16 grid-cols-5">

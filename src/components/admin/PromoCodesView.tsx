@@ -203,7 +203,7 @@ export const PromoCodesView = React.memo(function PromoCodesView({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-8 gap-1 border-primary/30 bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20"
+                      className="h-8 gap-1 border-border bg-primary/10 px-2.5 text-xs text-primary hover:bg-primary/20"
                       onClick={() => setEditingCode(code)}
                     >
                       <Edit className="size-3.5" />
@@ -212,7 +212,7 @@ export const PromoCodesView = React.memo(function PromoCodesView({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-8 gap-1 border-destructive/30 bg-destructive/10 px-2.5 text-xs text-destructive hover:bg-destructive/20 hover:text-destructive"
+                      className="h-8 gap-1 border-border bg-destructive/10 px-2.5 text-xs text-destructive hover:bg-destructive/20 hover:text-destructive"
                       onClick={() => handleDelete(code.id)}
                     >
                       <Trash2 className="size-3.5" />
@@ -287,7 +287,7 @@ export const PromoCodesView = React.memo(function PromoCodesView({
                         className={cn(
                           'rounded-lg font-bold',
                           editingCode.discountType === opt.value
-                            ? 'border-success/40 bg-success/20 text-success'
+                            ? 'border-border bg-success/20 text-success'
                             : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)]',
                         )}
                         onClick={() => setEditingCode({ ...editingCode, discountType: opt.value })}

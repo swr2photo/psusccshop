@@ -1,17 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Box, Typography, Container } from '@mui/material';
-import {
-  AlertTriangle,
-  CheckCircle,
-  Clock,
-  XCircle,
-  Zap,
-  CalendarClock,
-  Store,
-  LucideIcon,
-} from 'lucide-react';
+import { AlertTriangle, CheckCircle, Clock, XCircle, Zap, CalendarClock, LucideIcon } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useCurrentTime } from '@/hooks/useCurrentTime';
 import { parseThailandDateTime } from '@/lib/shop-constants';

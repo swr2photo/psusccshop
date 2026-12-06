@@ -1,10 +1,9 @@
 // Public endpoint for customer-facing chat settings — Drizzle ORM
 
-import { NextResponse } from 'next/server';
 import { API_CACHE } from '@/lib/api-helpers';
 import { formatDbError, getConfigValueCached } from '@/lib/config-db';
 import { CACHE_TTL } from '@/lib/server-cache';
-import { secureJsonRequest, secureJsonResponse } from '@/lib/payload-crypto';
+import { secureJsonResponse } from '@/lib/payload-crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
