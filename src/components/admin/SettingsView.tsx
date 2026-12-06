@@ -233,6 +233,7 @@ interface SettingsViewProps {
   userEmail: string | null | undefined;
   sheetSyncing: boolean;
   isSuperAdminUser: boolean;
+  effectivePermissions?: AdminPermissions;
   isGlobalSettings?: boolean;
   onConfigChange: (newVal: ShopConfig) => void;
   onSave: () => void;
@@ -252,6 +253,7 @@ export const SettingsView = React.memo(function SettingsView({
   userEmail,
   sheetSyncing,
   isSuperAdminUser,
+  effectivePermissions,
   isGlobalSettings = true,
   onConfigChange,
   onSave,
@@ -262,13 +264,15 @@ export const SettingsView = React.memo(function SettingsView({
 }: SettingsViewProps) {
   const [expandedAdmins, setExpandedAdmins] = React.useState<Set<string>>(new Set());
 
-  // Get admin permissions — isSuperAdminUser already comes from parent (server-validated)
+  // Get admin permissions — prefer server-resolved effective permissions from parent
   const hasCustomPerms = !!localConfig.adminPermissions?.[userEmail?.toLowerCase() ?? ''];
-  const adminPerms = hasCustomPerms
-    ? { ...DEFAULT_ADMIN_PERMISSIONS, ...localConfig.adminPermissions![userEmail?.toLowerCase() ?? ''] }
-    : isSuperAdminUser
-      ? Object.fromEntries(Object.keys(DEFAULT_ADMIN_PERMISSIONS).map(k => [k, true]))
-      : { ...DEFAULT_ADMIN_PERMISSIONS };
+  const adminPerms = effectivePermissions
+    ? { ...DEFAULT_ADMIN_PERMISSIONS, ...effectivePermissions }
+    : hasCustomPerms
+      ? { ...DEFAULT_ADMIN_PERMISSIONS, ...localConfig.adminPermissions![userEmail?.toLowerCase() ?? ''] }
+      : isSuperAdminUser
+        ? Object.fromEntries(Object.keys(DEFAULT_ADMIN_PERMISSIONS).map(k => [k, true]))
+        : { ...DEFAULT_ADMIN_PERMISSIONS };
 
   // Super admin has all permissions
   const canManageShop = isSuperAdminUser || adminPerms.canManageShop;

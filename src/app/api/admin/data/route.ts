@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getShopConfig, getAllOrdersForAdminList } from '@/lib/filebase';
 import { ShopConfig } from '@/lib/config';
-import { requireAdmin } from '@/lib/auth';
+import { getAdminPermissions, requireAdmin } from '@/lib/auth';
 import { sanitizeConfigForAdmin, sanitizeOrdersForAdmin } from '@/lib/sanitize';
 import { mergeConfigAdminEmails, resolveAdminSession } from '@/lib/admin-context';
 import { secureJsonResponse } from '@/lib/payload-crypto';
@@ -51,7 +51,10 @@ export async function GET(req: NextRequest) {
     const shopIdParam = url.searchParams.get('shopId')?.trim() || undefined;
     const shopIds = shopIdParam ? [shopIdParam] : undefined;
     
-    const { orders, total } = await getAllOrdersForAdminList({ limit, offset, status, search, shopIds });
+    const [{ orders, total }, adminPermissions] = await Promise.all([
+      getAllOrdersForAdminList({ limit, offset, status, search, shopIds }),
+      session.userRole === 'admin' ? getAdminPermissions(authResult.email) : Promise.resolve(undefined),
+    ]);
     
     const sanitizedConfig = sanitizeConfigForAdmin(mergedCfg as ShopConfig);
     const sanitizedOrders = sanitizeOrdersForAdmin(orders);
@@ -68,6 +71,7 @@ export async function GET(req: NextRequest) {
           userRole: session.userRole,
           userEmail: session.userEmail,
           ...(session.shopAdminPermissions ? { shopAdminPermissions: session.shopAdminPermissions } : {}),
+          ...(adminPermissions ? { adminPermissions } : {}),
         } 
       },
       { headers: { 'Content-Type': 'application/json; charset=utf-8' } }

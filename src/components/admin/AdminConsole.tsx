@@ -534,6 +534,8 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
   const [serverRoleChecked, setServerRoleChecked] = useState(false);
   // Shop-admin-specific permissions (from shop_admins table, merged across shops)
   const [shopAdminPermissions, setShopAdminPermissions] = useState<Record<string, boolean> | null>(null);
+  // Server-resolved effective permissions for global admins (DB -> config JSON -> defaults)
+  const [serverAdminPermissions, setServerAdminPermissions] = useState<Record<string, boolean> | null>(null);
   // Settings state (moved from SettingsView to prevent re-render issues)
   const [settingsLocalConfig, setSettingsLocalConfig] = useState<ShopConfig>(DEFAULT_CONFIG);
   const [settingsHasChanges, setSettingsHasChanges] = useState(false);
@@ -639,9 +641,13 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
   }, [serverUserRole, selectedShopId, myShops]);
 
   const adminPerms = useMemo(() => {
-    // If user has custom permissions in config, use those
-    if (config.adminPermissions?.[userEmail]) {
-      return { ...DEFAULT_ADMIN_PERMISSIONS, ...config.adminPermissions[userEmail] };
+    // Super admin has every permission
+    if (isSuperAdminUser) {
+      const allPerms: AdminPermissions = {};
+      for (const key of Object.keys(DEFAULT_ADMIN_PERMISSIONS) as (keyof AdminPermissions)[]) {
+        allPerms[key] = true;
+      }
+      return allPerms;
     }
     // Shop admin: permissions for the currently selected sub-shop only
     if (serverUserRole === 'shopAdmin') {
@@ -651,18 +657,18 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
       if (shopAdminPermissions) {
         return { ...DEFAULT_ADMIN_PERMISSIONS, ...mapShopPermissionsToAdminPanel(shopAdminPermissions) } as AdminPermissions;
       }
+      return { ...DEFAULT_ADMIN_PERMISSIONS };
     }
-    // Server-validated admins (from ADMIN_EMAILS env var) get all permissions
-    // by default until the super admin explicitly customizes them
-    if (serverUserRole) {
-      const allPerms: AdminPermissions = {};
-      for (const key of Object.keys(DEFAULT_ADMIN_PERMISSIONS) as (keyof AdminPermissions)[]) {
-        allPerms[key] = true;
-      }
-      return allPerms;
+    // Global admin: mirror exact effective permissions enforced by the server
+    if (serverAdminPermissions) {
+      return { ...DEFAULT_ADMIN_PERMISSIONS, ...serverAdminPermissions } as AdminPermissions;
+    }
+    // Fallback before bootstrap completes: config permissions for this user, else server defaults
+    if (config.adminPermissions?.[userEmail]) {
+      return { ...DEFAULT_ADMIN_PERMISSIONS, ...config.adminPermissions[userEmail] };
     }
     return { ...DEFAULT_ADMIN_PERMISSIONS };
-  }, [config.adminPermissions, userEmail, serverUserRole, shopAdminPermissions, selectedShopPerms]);
+  }, [isSuperAdminUser, serverUserRole, selectedShopPerms, shopAdminPermissions, serverAdminPermissions, config.adminPermissions, userEmail]);
 
   // Permission flags - super admin has all permissions
   const canManageShop = isSuperAdminUser || adminPerms.canManageShop;
@@ -728,6 +734,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
     userRole?: string;
     userEmail?: string;
     shopAdminPermissions?: Record<string, boolean>;
+    adminPermissions?: Record<string, boolean>;
   }) => {
     if (payload.section === 'bootstrap') {
       if (payload.userRole) {
@@ -736,6 +743,11 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
       }
       if (payload.shopAdminPermissions) {
         setShopAdminPermissions(payload.shopAdminPermissions);
+      }
+      if (payload.adminPermissions) {
+        setServerAdminPermissions(payload.adminPermissions);
+      } else if (payload.userRole && payload.userRole !== 'admin') {
+        setServerAdminPermissions(null);
       }
       return;
     }
@@ -4344,6 +4356,7 @@ export default function AdminConsole({ section: sectionProp }: AdminConsoleProps
                 userEmail={session?.user?.email}
                 sheetSyncing={sheetSyncing}
                 isSuperAdminUser={isSuperAdminUser}
+                effectivePermissions={adminPerms}
                 isGlobalSettings={!isShopMode}
                 onConfigChange={handleSettingsConfigChange}
                 onSave={handleSettingsSave}

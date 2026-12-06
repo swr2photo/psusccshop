@@ -44,6 +44,8 @@ export interface AdminSectionPayload {
   userRole?: string;
   userEmail?: string;
   shopAdminPermissions?: Record<string, boolean>;
+  /** Effective permissions for global admins, as enforced by the API */
+  adminPermissions?: Record<string, boolean>;
   orderStats?: { byStatus: Record<string, number>; total: number };
   config?: any;
   orders?: any[];
@@ -190,6 +192,7 @@ export function useAdminDataSWR(options: UseAdminDataSWROptions) {
         userRole: bootstrapData.data.userRole,
         userEmail: bootstrapData.data.userEmail,
         shopAdminPermissions: bootstrapData.data.shopAdminPermissions,
+        adminPermissions: bootstrapData.data.adminPermissions,
         orderStats: bootstrapData.data.orderStats,
       });
     }

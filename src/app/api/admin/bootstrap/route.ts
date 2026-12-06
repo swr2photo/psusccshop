@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
+import { getAdminPermissions, requireAdmin } from '@/lib/auth';
 import { assertShopAccess, resolveAdminSession } from '@/lib/admin-context';
 import { getOrderStatusCounts } from '@/lib/filebase';
 import { formatDbError } from '@/lib/db-query';
@@ -37,18 +37,25 @@ export async function GET(req: NextRequest) {
       shopIds = [shopIdParam];
     }
 
-    let orderStats = { byStatus: {} as Record<string, number>, total: 0 };
-    try {
-      orderStats = await getOrderStatusCounts(shopIds);
-    } catch (error) {
-      console.error('[bootstrap] orderStats failed:', formatDbError(error));
-    }
+    const [orderStats, adminPermissions] = await Promise.all([
+      getOrderStatusCounts(shopIds).catch((error) => {
+        console.error('[bootstrap] orderStats failed:', formatDbError(error));
+        return { byStatus: {} as Record<string, number>, total: 0 };
+      }),
+      session.userRole === 'admin'
+        ? getAdminPermissions(authResult.email).catch((error) => {
+            console.error('[bootstrap] adminPermissions failed:', formatDbError(error));
+            return undefined;
+          })
+        : Promise.resolve(undefined),
+    ]);
 
     return await secureJsonResponse(
       {
         status: 'success',
         data: {
           ...session,
+          ...(adminPermissions ? { adminPermissions } : {}),
           orderStats,
         },
       },

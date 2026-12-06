@@ -98,9 +98,10 @@ export async function listAssignableAdminEmails(): Promise<string[]> {
 }
 
 /**
- * Get admin permissions - tries DB first, falls back to config JSON
+ * Get effective permissions for a global admin (DB -> config JSON -> defaults).
+ * Exported so the admin UI can mirror exactly what the API enforces.
  */
-const getAdminPermissions = async (email: string): Promise<AdminPermissions> => {
+export const getAdminPermissions = async (email: string): Promise<AdminPermissions> => {
   const defaultPerms: AdminPermissions = {
     canManageShop: false,
     canManageSheet: false,
